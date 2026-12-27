@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Luqman Weyar — teacher from Jalalabad, Nangarhar. Pashto Fresh, English With Luqman, Englishy Earth, Crickety Boy, Mr Worldwidey and Reab @pashtofresh. Learn English and Pashto, add your sentences.">
+<meta name="keywords" content="Luqman Weyar, Luqman Hakimi Weyar, Pashto Fresh, English With Luqman, Englishy Earth, Crickety Boy, Mr Worldwidey, pashtofresh, Jalalabad, Nangarhar">
+<meta name="author" content="Luqman Weyar">
+<meta property="og:title" content="Luqman Weyar">
+<meta property="og:description" content="Teacher from Jalalabad. English, Pashto, news and cricket — every day.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<title>Luqman Weyar — English, Pashto, News and Cricket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f7f4; --surface:#ffffff; --ink:#10231b; --muted:#52665c;
+    --green:#0b4d33; --green2:#0e6b47; --mint:#dff2e6; --amber:#f2b705;
+    --line:#dbe7de; --shadow:0 10px 30px rgba(11,77,51,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1712; --surface:#14231b; --ink:#eef7f1; --muted:#a9bfb3;
+      --green:#7bd8ab; --green2:#34b37a; --mint:#1b3527; --line:#274335;
+      --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  a{color:inherit}
+  button,input{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .pashto{font-family:"Noto Naskh Arabic",serif}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+  .mark{width:40px;height:40px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
+  @media (prefers-color-scheme: dark){.mark{color:#0c1712}}
+  .nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  .nav a:hover{background:var(--mint)}
+  @media (max-width:560px){
+    .brand{font-size:15px;white-space:nowrap}
+    .mark{width:34px;height:34px;border-radius:10px}
+    .nav{flex-wrap:nowrap}
+    .nav a{font-size:14px;padding:8px 7px;white-space:nowrap}
+  }
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#083c28 0%,#0b4d33 55%,#0e6b47 100%);color:#fff}
+  .hero::after{content:"";position:absolute;inset:0;opacity:.16;
+    background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:26px 26px;pointer-events:none}
+  .hero .wrap{position:relative;z-index:1;padding:56px 20px 64px}
+  .hello{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
+  h1{font-size:clamp(40px,8vw,72px);line-height:1.02;margin:18px 0 14px;letter-spacing:-.03em;font-weight:800}
+  h1 .accent{color:var(--amber)}
+  .hero p.lead{font-size:clamp(17px,2.6vw,21px);max-width:640px;margin:0 0 28px;color:#e6f4ec}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
+    padding:12px 22px;border-radius:999px;border:0;font-weight:700;text-decoration:none;font-size:16px}
+  .btn-amber{background:var(--amber);color:#1c1600}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+  .btn-green{background:var(--green2);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-green{color:#08130d}}
+  .btn-soft{background:var(--mint);color:var(--ink)}
+  .hero-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:38px}
+  .hero-stats div b{display:block;font-size:26px;line-height:1.1}
+  .hero-stats div span{font-size:14px;color:#cfe8da}
+
+  section{padding:52px 0 8px}
+  h2{font-size:clamp(28px,4.5vw,38px);letter-spacing:-.02em;margin:0 0 8px;line-height:1.15}
+  .sub{color:var(--muted);max-width:640px;margin:0 0 26px;font-size:17px}
+
+  /* sentence adder */
+  .adder{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:24px}
+  .adder-row{display:flex;gap:10px;flex-wrap:wrap}
+  .adder-row input{flex:1 1 260px;min-height:52px;padding:12px 16px;border:2px solid var(--line);
+    border-radius:14px;background:var(--bg);color:var(--ink);font-size:17px;outline:none}
+  .adder-row input:focus{border-color:var(--green2)}
+  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .examples span{font-size:14px;color:var(--muted);font-weight:600}
+  .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;
+    padding:8px 14px;font-size:14px;font-weight:600;min-height:40px}
+  .chip:hover{background:var(--mint)}
+  .list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
+  .list-head h3{margin:0;font-size:19px}
+  .count{background:var(--mint);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+  .list-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .small-btn{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-weight:700;font-size:14px}
+  .small-btn:disabled{opacity:.45;cursor:not-allowed}
+  ol.sentences{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  ol.sentences li{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);
+    border-radius:14px;padding:12px 14px}
+  ol.sentences .num{width:32px;height:32px;flex:none;border-radius:50%;background:var(--green2);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:14px}
+  @media (prefers-color-scheme: dark){ol.sentences .num{color:#08130d}}
+  ol.sentences .text{flex:1;overflow-wrap:anywhere;font-size:16px}
+  .del{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:18px;line-height:1}
+  .empty{border:2px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;color:var(--muted)}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:#10231b;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* pages */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .filter{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-weight:700}
+  .filter[aria-pressed="true"]{background:var(--green2);color:#fff;border-color:var(--green2)}
+  @media (prefers-color-scheme: dark){.filter[aria-pressed="true"]{color:#08130d}}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  @media (max-width:380px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+    display:flex;flex-direction:column;gap:10px}
+  .card-top{display:flex;align-items:center;gap:14px}
+  .avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
+    font-weight:800;font-size:19px;flex:none}
+  .card h3{margin:0;font-size:19px;line-height:1.25}
+  .where{font-size:13px;font-weight:700;color:var(--green2);text-transform:uppercase;letter-spacing:.06em}
+  .card p{margin:0;color:var(--muted);flex:1}
+  .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{background:var(--mint);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}
+  .copy-btn{align-self:flex-start}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+  @media (max-width:760px){.about{grid-template-columns:1fr}}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .panel h3{margin:0 0 10px;font-size:20px}
+  .panel p{margin:0 0 12px;color:var(--muted)}
+  .panel p:last-child{margin-bottom:0}
+  ul.ticks{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  ul.ticks li{display:flex;gap:10px;align-items:flex-start}
+  ul.ticks svg{flex:none;margin-top:3px}
+
+  footer{margin-top:60px;background:#083c28;color:#d9eee2}
+  footer .wrap{padding:40px 20px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  footer .big{font-size:26px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.02em}
+  footer p{margin:0;max-width:560px}
+  footer .fine{margin-top:24px;font-size:14px;color:#a9cdb8}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">L</span> Luqman Weyar</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#sentences">Sentences</a>
+      <a href="#pages">Pages</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="hello">Assalamu alaikum — welcome</span>
+    <h1>Luqman <span class="accent">Weyar</span></h1>
+    <p class="lead">Teacher from Jalalabad, Nangarhar. I teach English and tech skills, and I post news, science and cricket in Pashto and simple English — every day.</p>
+    <div class="hero-actions">
+      <a class="btn btn-amber" href="#sentences">Add a sentence</a>
+      <a class="btn btn-ghost" href="#pages">See my Pages</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>6</b><span>Pages &amp; accounts</span></div>
+      <div><b>2</b><span>Languages: Pashto &amp; English</span></div>
+      <div><b>Every day</b><span>New posts</span></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="sentences" aria-labelledby="sentences-title">
+    <h2 id="sentences-title">Sentence Adder</h2>
+    <p class="sub">Write a sentence, tap <strong>Add</strong>, and it goes into your list. Good for English practice. Copy your list or download it when you finish.</p>
+
+    <div class="adder">
+      <form class="adder-row" id="adder-form">
+        <label class="sr-only" for="sentence-input" style="position:absolute;left:-9999px">Your sentence</label>
+        <input id="sentence-input" type="text" placeholder="Write your sentence here…" autocomplete="off" maxlength="300">
+        <button class="btn btn-green" type="submit" id="add-btn">Add sentence</button>
+      </form>
+
+      <div class="examples">
+        <span>Try one:</span>
+        <button class="chip" type="button" data-example="I am learning English every day.">I am learning English every day.</button>
+        <button class="chip" type="button" data-example="My name is Luqman Weyar.">My name is Luqman Weyar.</button>
+        <button class="chip" type="button" data-example="Practice makes you strong.">Practice makes you strong.</button>
+      </div>
+
+      <div class="list-head">
+        <h3>Your sentences <span class="count" id="count">0</span></h3>
+        <div class="list-actions">
+          <button class="small-btn" type="button" id="copy-btn" disabled>Copy all</button>
+          <button class="small-btn" type="button" id="download-btn" disabled>Download</button>
+          <button class="small-btn" type="button" id="clear-btn" disabled>Clear all</button>
+        </div>
+      </div>
+
+      <div class="empty" id="empty">No sentences yet. Write your first sentence above.</div>
+      <ol class="sentences" id="sentence-list"></ol>
+      <p class="note">Your list stays in this visit only — copy or download it before you close the page.</p>
+    </div>
+  </section>
+
+  <section id="pages" aria-labelledby="pages-title">
+    <h2 id="pages-title">My Pages</h2>
+    <p class="sub">Follow me on Facebook and Reab. Tap <strong>Copy name</strong>, then paste the name into Facebook search to find the Page.</p>
+
+    <div class="filters" role="group" aria-label="Filter pages by language">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="pashto" aria-pressed="false">Pashto</button>
+      <button class="filter" type="button" data-filter="english" aria-pressed="false">English</button>
+    </div>
+
+    <div class="grid" id="page-grid"></div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About Luqman</h2>
+    <p class="sub">Simple words, true information, every day.</p>
+    <div class="about">
+      <div class="panel">
+        <h3>Who I am</h3>
+        <p>I am Luqman Hakimi Weyar, from Kama district, Jalalabad, Nangarhar, Afghanistan. I go to school in the morning and I teach tech skills and English.</p>
+        <p>On my Pages I share world news, science, technology and cricket — in real Pashto and in simple English, so everyone can understand.</p>
+      </div>
+      <div class="panel">
+        <h3>What you will find</h3>
+        <ul class="ticks">
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0e6b47"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pashto news and science, 3 posts a day</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0e6b47"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>English lessons in simple Pashto</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0e6b47"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cricket news, with Afghanistan first</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0e6b47"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Funny English wordplay to make you smile</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Luqman Weyar</p>
+    <p>English, Pashto, news and cricket — from Jalalabad, for everyone. Find me on Facebook as Pashto Fresh, English With Luqman, Englishy Earth, Crickety Boy and Mr Worldwidey, and on Reab as <span class="pashto">پښتو تازه</span> @pashtofresh.</p>
+    <p class="fine">© <span id="year"></span> Luqman Weyar</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var toast = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
+  }
+  function copyText(text, doneMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(doneMsg); }
+      catch(e){ showToast("Copy did not work — long-press to copy."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(doneMsg); }, fallback);
+    } else { fallback(); }
+  }
+
+  /* ---------- Sentence adder ---------- */
+  var sentences = [];
+  var form = document.getElementById("adder-form");
+  var input = document.getElementById("sentence-input");
+  var list = document.getElementById("sentence-list");
+  var empty = document.getElementById("empty");
+  var count = document.getElementById("count");
+  var copyBtn = document.getElementById("copy-btn");
+  var downloadBtn = document.getElementById("download-btn");
+  var clearBtn = document.getElementById("clear-btn");
+
+  function render(){
+    list.innerHTML = "";
+    sentences.forEach(function(s, i){
+      var li = document.createElement("li");
+      var num = document.createElement("span"); num.className = "num"; num.textContent = i + 1;
+      var txt = document.createElement("span"); txt.className = "text"; txt.textContent = s;
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del"; del.textContent = "×";
+      del.setAttribute("aria-label", "Delete sentence " + (i + 1));
+      del.addEventListener("click", function(){
+        sentences.splice(i, 1); render(); showToast("Sentence deleted.");
+      });
+      li.appendChild(num); li.appendChild(txt); li.appendChild(del);
+      list.appendChild(li);
+    });
+    empty.style.display = sentences.length ? "none" : "block";
+    count.textContent = sentences.length;
+    var none = sentences.length === 0;
+    copyBtn.disabled = none; downloadBtn.disabled = none; clearBtn.disabled = none;
+  }
+  function addSentence(text){
+    var t = (text || "").trim();
+    if (!t){ showToast("Write a sentence first."); input.focus(); return false; }
+    sentences.push(t); render();
+    showToast("Added. You have " + sentences.length + (sentences.length === 1 ? " sentence." : " sentences."));
+    return true;
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (addSentence(input.value)){ input.value = ""; input.focus(); }
+  });
+  document.querySelectorAll("[data-example]").forEach(function(btn){
+    btn.addEventListener("click", function(){ addSentence(btn.getAttribute("data-example")); });
+  });
+  copyBtn.addEventListener("click", function(){
+    copyText(sentences.map(function(s,i){ return (i+1) + ". " + s; }).join("\n"), "All sentences copied.");
+  });
+  downloadBtn.addEventListener("click", function(){
+    var body = "My sentences — Luqman Weyar\n\n" +
+      sentences.map(function(s,i){ return (i+1) + ". " + s; }).join("\n") + "\n";
+    var blob = new Blob([body], {type:"text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "my-sentences.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    showToast("Download started.");
+  });
+  clearBtn.addEventListener("click", function(){
+    sentences = []; render(); showToast("List cleared."); input.focus();
+  });
+  render();
+
+  /* ---------- Pages ---------- */
+  var pages = [
+    { name:"Pashto Fresh", pashto:"پښتو تازه", where:"Facebook Page", lang:"pashto", color:"#0e6b47", initials:"PF",
+      desc:"World news, science, technology and sports in real Pashto. The main Page — follow this one first.",
+      tags:["Pashto","3 posts a day"] },
+    { name:"English With Luqman", where:"Facebook Page", lang:"english", color:"#1d6fb8", initials:"EL",
+      desc:"English lessons explained in simple Pashto. Learn a little every day, step by step.",
+      tags:["English lessons","2 posts a day"] },
+    { name:"Englishy Earth", where:"Facebook Page", lang:"english", color:"#7a4fb0", initials:"EE",
+      desc:"World news and amazing facts in simple English. Easy words, big stories.",
+      tags:["Simple English","2 posts a day"] },
+    { name:"Crickety Boy", where:"Facebook Page", lang:"pashto", color:"#c2510a", initials:"CB",
+      desc:"Cricket news in Pashto — world cricket, with Afghanistan first when it matters.",
+      tags:["Pashto","Cricket","3 posts a day"] },
+    { name:"Mr Worldwidey", where:"Facebook Page", lang:"english", color:"#b02a5e", initials:"MW",
+      desc:"Funny English wordplay. Short, clever posts that make you smile and think.",
+      tags:["English","Funny","2 posts a day"] },
+    { name:"Pashto Fresh on Reab", pashto:"پښتو تازه", where:"Reab · @pashtofresh", lang:"pashto", color:"#0a7d8c", initials:"PF",
+      desc:"Pashto posts with strong photos, 6 times a day. Follow @pashtofresh on Reab.",
+      tags:["Pashto","6 posts a day","@pashtofresh"] }
+  ];
+  var grid = document.getElementById("page-grid");
+  function renderPages(filter){
+    grid.innerHTML = "";
+    pages.filter(function(p){ return filter === "all" || p.lang === filter; })
+    .forEach(function(p){
+      var card = document.createElement("article"); card.className = "card";
+      var top = document.createElement("div"); top.className = "card-top";
+      var av = document.createElement("span"); av.className = "avatar";
+      av.style.background = p.color; av.textContent = p.initials; av.setAttribute("aria-hidden","true");
+      var head = document.createElement("div");
+      var where = document.createElement("div"); where.className = "where"; where.textContent = p.where;
+      var h = document.createElement("h3");
+      h.textContent = p.name + (p.pashto ? " " : "");
+      if (p.pashto){
+        var ps = document.createElement("span"); ps.className = "pashto"; ps.textContent = p.pashto;
+        h.appendChild(ps);
+      }
+      head.appendChild(where); head.appendChild(h);
+      top.appendChild(av); top.appendChild(head);
+      var desc = document.createElement("p"); desc.textContent = p.desc;
+      var meta = document.createElement("div"); meta.className = "meta";
+      p.tags.forEach(function(t){
+        var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = t;
+        meta.appendChild(tag);
+      });
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "small-btn copy-btn";
+      var copyName = p.where.indexOf("Reab") === 0 ? "@pashtofresh" : p.name;
+      btn.textContent = "Copy name: " + copyName;
+      btn.addEventListener("click", function(){
+        copyText(copyName, "Copied — paste it into search.");
+      });
+      card.appendChild(top); card.appendChild(desc); card.appendChild(meta); card.appendChild(btn);
+      grid.appendChild(card);
+    });
+  }
+  document.querySelectorAll(".filter").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".filter").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      renderPages(btn.getAttribute("data-filter"));
+    });
+  });
+  renderPages("all");
+})();
+</script>
+</body>
+</html>
