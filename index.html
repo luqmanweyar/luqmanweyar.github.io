@@ -246,7 +246,8 @@ footer a{color:var(--green);font-weight:700}
 
 <footer><p><b>Luqman Weyar</b> — Jalalabad, Nangarhar, Afghanistan<br>
 <a href="https://luqmanweyarhue.github.io/">luqmanweyarhue.github.io</a> · <a href="https://luqmanweyarhue.github.io/privacy.html">Privacy</a> · <a href="https://wa.me/93778304146">WhatsApp 0778304146</a><br>
-<span lang="ps">د لیدو لپاره مننه!</span> Thank you for visiting!</p></footer>
+<span lang="ps">د لیدو لپاره مننه!</span> Thank you for visiting!<br>
+👁 Visitors: <b id="visitorCount">…</b></p></footer>
 </div>
 <script>
 var menuBtn=document.getElementById('menuBtn'),drawerNav=document.getElementById('drawerNav');
@@ -310,5 +311,18 @@ function showPage(id){
 function route(){showPage((location.hash||'#home').slice(1));}
 window.addEventListener('hashchange',route);route();
 render();
+/* Free privacy-friendly visitor counter (Abacus, no account, no cookies).
+   Counts 1 per browser session. Read total without adding:
+   https://abacus.jasoncameron.dev/get/luqmanweyarhue.github.io/visits */
+(function(){try{
+  var counted=false;try{counted=!!sessionStorage.getItem('lw_counted');}catch(e){}
+  var verb=counted?'get':'hit';
+  fetch('https://abacus.jasoncameron.dev/'+verb+'/luqmanweyarhue.github.io/visits',{mode:'cors',cache:'no-store'})
+    .then(function(r){return r.json();})
+    .then(function(d){if(d&&typeof d.value==='number'){
+      document.getElementById('visitorCount').textContent=d.value.toLocaleString();
+      try{sessionStorage.setItem('lw_counted','1');}catch(e){}}})
+    .catch(function(){document.getElementById('visitorCount').textContent='—';});
+}catch(e){}})();
 </script>
 </body></html>
