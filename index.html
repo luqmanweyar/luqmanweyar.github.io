@@ -139,7 +139,26 @@ footer a{color:var(--green);font-weight:700}
 [dir=rtl]{text-align:right}.eq{font-family:Georgia,serif;font-style:italic}
 .scoreBig{font-size:2.6rem;font-weight:800;color:var(--green);text-align:center}
 .reviewItem{border-top:1px solid var(--line);padding:13px 0}
-</style></style></head>
+</style></style>
+<style id="pracPremium">
+#practices .pracHero{background:linear-gradient(135deg,#052e21,#0a5c40 55%,#b98512);color:#fff;border-radius:26px;padding:24px;box-shadow:var(--shadow);margin-bottom:16px;position:relative;overflow:hidden}
+#practices .pracHero:after{content:"🎯";position:absolute;right:14px;top:8px;font-size:4.2rem;opacity:.22}
+#practices .pracHero h2{margin:0;font-size:1.7rem}#practices .pracHero p{margin:6px 0 0;color:#e6f3ec;font-weight:700}
+.pracCard{border:0;color:#fff;min-height:150px;position:relative;overflow:hidden;transition:transform .15s}.pracCard:active{transform:scale(.98)}
+.pracCard:nth-child(1){background:linear-gradient(135deg,#0a5c40,#12a06b)}.pracCard:nth-child(2){background:linear-gradient(135deg,#6d28d9,#db2777)}
+.pracCard:nth-child(3){background:linear-gradient(135deg,#0e7490,#2563eb)}.pracCard:nth-child(4){background:linear-gradient(135deg,#92400e,#d9a521)}
+.pracCard p{color:#eef6f1}.pracCard .tag{background:rgba(255,255,255,.2);color:#fff}
+.subCard{border:0;color:#fff;min-height:118px;transition:transform .15s}.subCard:active{transform:scale(.97)}.subCard span{color:#eef6f1}
+.subCard:nth-child(4n+1){background:linear-gradient(135deg,#0a5c40,#12a06b)}.subCard:nth-child(4n+2){background:linear-gradient(135deg,#6d28d9,#9333ea)}
+.subCard:nth-child(4n+3){background:linear-gradient(135deg,#b45309,#f59e0b)}.subCard:nth-child(4n){background:linear-gradient(135deg,#0e7490,#0891b2)}
+.qCard{border:2px solid rgba(185,133,18,.45);animation:qIn .25s ease}@keyframes qIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.optBtn{min-height:56px;font-weight:700;transition:transform .12s}.optBtn:active{transform:scale(.985)}
+.examBar{position:sticky;bottom:10px;display:flex;gap:9px;background:var(--card);border:2px solid var(--gold2);border-radius:18px;padding:10px;box-shadow:var(--shadow);z-index:5}
+.examBar button{flex:1}.mapGrid{display:none}.mapGrid.open{display:grid;max-height:240px;overflow:auto}
+.backBtn{border-radius:999px;background:var(--soft);min-height:46px}
+.formCard{border-left:7px solid var(--gold2)}
+</style>
+</head>
 <body>
 <header class="topbar">
 <button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -283,7 +302,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(fals
 var pages=['home','apps','courses','accounts','practices','soon','about','contact'];
 function showPage(id){
  if(pages.indexOf(id)<0)id='home';
- pages.forEach(function(x){document.getElementById(x).classList.toggle('active',x===id);});
+ pages.forEach(function(x){document.getElementById(x).classList.toggle('active',x===id);});if(id!=='practices'){try{speechSynthesis.cancel();}catch(e){}if(window.quiz&&quiz.timer)clearInterval(quiz.timer);if(window.exam&&exam.timer)clearInterval(exam.timer);}document.body.classList.remove('open');
  window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0);},60);
  document.title='Luqman Weyar — '+id.charAt(0).toUpperCase()+id.slice(1);
 }
@@ -314,7 +333,7 @@ function fmtQ(t){return esc(t).replace(/\n/g,'<br>');}
 var ENG_SUBS=[['words','📚','Words & Meanings'],['sentences','💬','Sentences'],['grammar','✏️','Grammar'],['listening','🔊','Listening'],['reading','📖','Reading'],['idioms','🌟','Idioms & Phrasal'],['proverbs','🏛️','Proverbs'],['verbs','🔁','Irregular Verbs'],['builder','✍️','Sentence Builder']];
 var GAME_SUBS=[['g-match','🃏','Word Match'],['g-opp','↔️','Opposites'],['g-syn','🟰','Synonyms'],['g-missing','🔤','Missing Letter'],['g-correct','✅','Correct Sentence'],['g-true','⚖️','True or False'],['g-speed','⚡','Speed Quiz'],['g-spell','🐝','Spelling Star']];
 function hub(){
- pracView.innerHTML='<div class="pracGrid">'
+ pracView.innerHTML='<div class="pracHero"><h2>🎯 English & Kankor Practices</h2><p>New questions every click · sets of 10 · like my apps ✨</p></div><div class="pracGrid">'
  +'<button class="pracCard" onclick="subList(\'eng\')"><h3>🇬🇧 English Practices</h3><p>Words, sentences, grammar, listening, reading, idioms, proverbs, verbs — like English Premium Learning app.</p><span class="tag">9 subsections · sets of 10 ›</span></button>'
  +'<button class="pracCard" onclick="subList(\'game\')"><h3>🎮 English Games</h3><p>Word Match, Opposites, Synonyms, Missing Letter, Speed Quiz and more fun games.</p><span class="tag">8 games · sets of 10 ›</span></button>'
  +'<button class="pracCard" onclick="formList(\'mixed\')"><h3>📝 Mixed Forms Exam</h3><p>3 mixed Kankor forms FREE — full exam, 160 questions, score /360. More forms locked in app.</p><span class="tag">3 free · exam like app ›</span></button>'
@@ -333,8 +352,12 @@ var quiz=null;
 function startQuiz(key,setIdx){
  if(key==='builder'){builder();return;}
  var bank=BANKS[key]||[]; if(!bank.length){hub();return;}
- var start=(setIdx*10)%bank.length, qs=[];
- for(var i=0;i<10;i++)qs.push(bank[(start+i)%bank.length]);
+ var seen=[];try{seen=JSON.parse(localStorage.getItem('lw_seen_'+key)||'[]');}catch(e){}
+ var pool=bank.map(function(q,i){return i;}).filter(function(i){return seen.indexOf(i)<0;});
+ if(pool.length<10){seen=[];pool=bank.map(function(q,i){return i;});}
+ for(var j=pool.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=pool[j];pool[j]=pool[r];pool[r]=t;}
+ var pick=pool.slice(0,10), qs=pick.map(function(i){return bank[i];});
+ try{localStorage.setItem('lw_seen_'+key,JSON.stringify(seen.concat(pick)));}catch(e){}
  quiz={key:key,set:setIdx,qs:qs,i:0,score:0,answered:false,timer:null,left:60};
  if(key==='g-speed'){quiz.timer=setInterval(function(){quiz.left--;var e=document.getElementById('speedT');if(e)e.textContent='⏱️ '+quiz.left+'s';if(quiz.left<=0){clearInterval(quiz.timer);finishQuiz();}},1000);}
  showQ();
@@ -406,16 +429,17 @@ function formList(kind){
  if(isReal)h+='<p class="sub" style="margin-top:15px">All 32 real forms are in the Kankor app — 3 free + 29 locked. Unlock All: contact Luqman on WhatsApp.</p>';
  pracView.innerHTML=h; window.scrollTo(0,0);
 }
-function readForm(kind,fi){
- var f=KANKOR[kind][fi];
- var h='<button class="backBtn" onclick="formList(\''+kind+'\')">‹ Back</button><h3 lang="ps" dir="auto">'+esc(f.title)+'</h3><p class="sub">160 questions · tap “Show answer” on each. Source: '+esc(f.source)+'</p>';
- f.qs.forEach(function(q){
-  h+='<div class="qCard" style="margin-top:13px"><div class="qMeta"><span>Q'+q[0]+'</span><span lang="ps">'+esc(q[1])+'</span>'+(q[5]?'<span>⚠️ flawed in source</span>':'')+'</div>'
-  +'<div class="qText" dir="auto" lang="ps">'+fmtQ(q[2])+'</div>'
-  +q[3].map(function(o,i){return '<div class="optBtn" dir="auto" lang="ps">'+'abcd'[i]+'. '+esc(o)+'</div>';}).join('')
-  +'<div class="row"><button class="ghost" onclick="this.nextElementSibling.style.display=\'block\';this.style.display=\'none\'">Show answer</button><div class="explain" style="display:none;margin:0">✅ Correct: <b lang="ps" dir="auto">'+esc(q[3][q[4]])+'</b></div></div></div>';
- });
- pracView.innerHTML=h; window.scrollTo(0,0);
+function readForm(kind,fi,qi){
+ var f=KANKOR[kind][fi]; qi=qi||0; var q=f.qs[qi];
+ pracView.innerHTML='<button class="backBtn" onclick="formList(\''+kind+'\')">‹ Back to Forms</button>'
+ +'<div class="qCard"><div class="qMeta"><span lang="ps" dir="auto">'+esc(f.title)+'</span><span>Question '+(qi+1)+' / 160</span><span lang="ps">'+esc(q[1])+'</span></div>'
+ +'<div class="prog"><i style="width:'+((qi+1)/1.6)+'%"></i></div>'
+ +'<div class="qText" dir="auto" lang="ps">'+fmtQ(q[2])+'</div>'
+ +q[3].map(function(o,i){return '<div class="optBtn" dir="auto" lang="ps">'+'abcd'[i]+'. '+esc(o)+'</div>';}).join('')
+ +'<div class="row"><button class="ghost" onclick="this.nextElementSibling.style.display=\'block\';this.style.display=\'none\'">👁️ Show answer</button><div class="explain" style="display:none;margin:0">✅ Correct: <b lang="ps" dir="auto">'+esc(q[3][q[4]])+'</b></div></div>'
+ +'<div class="examBar"><button class="ghost" '+(qi===0?'disabled':'')+' onclick="readForm(\''+kind+'\','+fi+','+(qi-1)+')">‹ Previous</button>'
+ +(qi<159?'<button class="primary" onclick="readForm(\''+kind+'\','+fi+','+(qi+1)+')">Next ›</button>':'<button class="primary" onclick="formList(\''+kind+'\')">🏁 Finish</button>')
+ +'</div></div>'; window.scrollTo(0,0);
 }
 var exam=null;
 function startExam(kind,fi){
@@ -432,10 +456,10 @@ function showExamQ(){
  +'<div class="qMeta"><span>Question '+(exam.i+1)+' / 160</span><span lang="ps">'+esc(q[1])+'</span>'+(q[5]?'<span>⚠️ flawed in source</span>':'')+'</div>'
  +'<div class="qText" dir="auto" lang="ps" style="margin-top:9px">'+fmtQ(q[2])+'</div>'
  +q[3].map(function(o,idx){var sel=exam.ans[exam.i]===idx;return '<button class="optBtn'+(sel?' correct':'')+'" dir="auto" lang="ps" onclick="exam.ans[exam.i]='+idx+';showExamQ()">'+'abcd'[idx]+'. '+esc(o)+(sel?' ✅':'')+'</button>';}).join('')
- +'<div class="row"><button class="ghost" '+(exam.i===0?'disabled':'')+' onclick="exam.i--;showExamQ()">‹ Previous</button>'
+ +'<div class="examBar"><button class="ghost" '+(exam.i===0?'disabled':'')+' onclick="exam.i--;showExamQ()">‹ Previous</button>'
  +(exam.i<159?'<button class="primary" onclick="exam.i++;showExamQ()">Next ›</button>':'')
  +'<button class="primary" onclick="if(confirm(\'Finish exam? Answered '+done+' / 160\'))finishExam()">🏁 Finish Exam</button></div>'
- +'<div class="mapGrid">'+exam.f.qs.map(function(_,i){return '<button class="'+(exam.ans[i]!==undefined?'done':'')+(i===exam.i?' now':'')+'" onclick="exam.i='+i+';showExamQ()">'+(i+1)+'</button>';}).join('')+'</div>'
+ +'<div class="row"><button class="ghost" onclick="document.querySelector(\'.mapGrid\').classList.toggle(\'open\')">🗺️ Question Map</button></div><div class="mapGrid">'+exam.f.qs.map(function(_,i){return '<button class="'+(exam.ans[i]!==undefined?'done':'')+(i===exam.i?' now':'')+'" onclick="exam.i='+i+';showExamQ()">'+(i+1)+'</button>';}).join('')+'</div>'
  +'</div>';
  window.scrollTo(0,0);
 }
