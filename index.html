@@ -1,426 +1,271 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="Luqman Weyar — teacher from Jalalabad, Nangarhar. Pashto Fresh, English With Luqman, Englishy Earth, Crickety Boy, Mr Worldwidey and Reab @pashtofresh. Learn English and Pashto, add your sentences.">
-<meta name="keywords" content="Luqman Weyar, Luqman Hakimi Weyar, Pashto Fresh, English With Luqman, Englishy Earth, Crickety Boy, Mr Worldwidey, pashtofresh, Jalalabad, Nangarhar">
-<meta name="author" content="Luqman Weyar">
-<meta property="og:title" content="Luqman Weyar">
-<meta property="og:description" content="Teacher from Jalalabad. English, Pashto, news and cricket — every day.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:,">
-<title>Luqman Weyar — English, Pashto, News and Cricket</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>Luqman Weyar — Apps, Pages &amp; Simple English</title>
+<meta name="description" content="Luqman Weyar, Jalalabad. Download English Premium Learning v2.40 and Kankor Forms and Practices v6.3. Pashto Fresh, Crickety Boy, Reab and WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f4f7f4; --surface:#ffffff; --ink:#10231b; --muted:#52665c;
-    --green:#0b4d33; --green2:#0e6b47; --mint:#dff2e6; --amber:#f2b705;
-    --line:#dbe7de; --shadow:0 10px 30px rgba(11,77,51,.10);
-    --radius:18px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#0c1712; --surface:#14231b; --ink:#eef7f1; --muted:#a9bfb3;
-      --green:#7bd8ab; --green2:#34b37a; --mint:#1b3527; --line:#274335;
-      --shadow:0 10px 30px rgba(0,0,0,.35); }
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.55;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
-  a{color:inherit}
-  button,input{font:inherit}
-  button{min-height:44px;cursor:pointer}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  .pashto{font-family:"Noto Naskh Arabic",serif}
-
-  /* top bar */
-  .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;min-height:44px}
-  .mark{width:40px;height:40px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
-  @media (prefers-color-scheme: dark){.mark{color:#0c1712}}
-  .nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-  .nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-  .nav a:hover{background:var(--mint)}
-  @media (max-width:560px){
-    .brand{font-size:15px;white-space:nowrap}
-    .mark{width:34px;height:34px;border-radius:10px}
-    .nav{flex-wrap:nowrap}
-    .nav a{font-size:14px;padding:8px 7px;white-space:nowrap}
-  }
-
-  /* hero */
-  .hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#083c28 0%,#0b4d33 55%,#0e6b47 100%);color:#fff}
-  .hero::after{content:"";position:absolute;inset:0;opacity:.16;
-    background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:26px 26px;pointer-events:none}
-  .hero .wrap{position:relative;z-index:1;padding:56px 20px 64px}
-  .hello{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
-    padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
-  h1{font-size:clamp(40px,8vw,72px);line-height:1.02;margin:18px 0 14px;letter-spacing:-.03em;font-weight:800}
-  h1 .accent{color:var(--amber)}
-  .hero p.lead{font-size:clamp(17px,2.6vw,21px);max-width:640px;margin:0 0 28px;color:#e6f4ec}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
-    padding:12px 22px;border-radius:999px;border:0;font-weight:700;text-decoration:none;font-size:16px}
-  .btn-amber{background:var(--amber);color:#1c1600}
-  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
-  .btn-green{background:var(--green2);color:#fff}
-  @media (prefers-color-scheme: dark){.btn-green{color:#08130d}}
-  .btn-soft{background:var(--mint);color:var(--ink)}
-  .hero-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:38px}
-  .hero-stats div b{display:block;font-size:26px;line-height:1.1}
-  .hero-stats div span{font-size:14px;color:#cfe8da}
-
-  section{padding:52px 0 8px}
-  h2{font-size:clamp(28px,4.5vw,38px);letter-spacing:-.02em;margin:0 0 8px;line-height:1.15}
-  .sub{color:var(--muted);max-width:640px;margin:0 0 26px;font-size:17px}
-
-  /* sentence adder */
-  .adder{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:24px}
-  .adder-row{display:flex;gap:10px;flex-wrap:wrap}
-  .adder-row input{flex:1 1 260px;min-height:52px;padding:12px 16px;border:2px solid var(--line);
-    border-radius:14px;background:var(--bg);color:var(--ink);font-size:17px;outline:none}
-  .adder-row input:focus{border-color:var(--green2)}
-  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
-  .examples span{font-size:14px;color:var(--muted);font-weight:600}
-  .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;
-    padding:8px 14px;font-size:14px;font-weight:600;min-height:40px}
-  .chip:hover{background:var(--mint)}
-  .list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
-  .list-head h3{margin:0;font-size:19px}
-  .count{background:var(--mint);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
-  .list-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .small-btn{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);
-    background:var(--surface);color:var(--ink);font-weight:700;font-size:14px}
-  .small-btn:disabled{opacity:.45;cursor:not-allowed}
-  ol.sentences{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-  ol.sentences li{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);
-    border-radius:14px;padding:12px 14px}
-  ol.sentences .num{width:32px;height:32px;flex:none;border-radius:50%;background:var(--green2);color:#fff;
-    display:grid;place-items:center;font-weight:800;font-size:14px}
-  @media (prefers-color-scheme: dark){ol.sentences .num{color:#08130d}}
-  ol.sentences .text{flex:1;overflow-wrap:anywhere;font-size:16px}
-  .del{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
-    background:var(--surface);color:var(--ink);font-size:18px;line-height:1}
-  .empty{border:2px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;color:var(--muted)}
-  .note{font-size:13px;color:var(--muted);margin-top:14px}
-  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    background:#10231b;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;
-    transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-  /* pages */
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-  .filter{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
-    background:var(--surface);color:var(--ink);font-weight:700}
-  .filter[aria-pressed="true"]{background:var(--green2);color:#fff;border-color:var(--green2)}
-  @media (prefers-color-scheme: dark){.filter[aria-pressed="true"]{color:#08130d}}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-  @media (max-width:380px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
-    display:flex;flex-direction:column;gap:10px}
-  .card-top{display:flex;align-items:center;gap:14px}
-  .avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
-    font-weight:800;font-size:19px;flex:none}
-  .card h3{margin:0;font-size:19px;line-height:1.25}
-  .where{font-size:13px;font-weight:700;color:var(--green2);text-transform:uppercase;letter-spacing:.06em}
-  .card p{margin:0;color:var(--muted);flex:1}
-  .meta{display:flex;gap:8px;flex-wrap:wrap}
-  .tag{background:var(--mint);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}
-  .copy-btn{align-self:flex-start}
-
-  /* about */
-  .about{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-  @media (max-width:760px){.about{grid-template-columns:1fr}}
-  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .panel h3{margin:0 0 10px;font-size:20px}
-  .panel p{margin:0 0 12px;color:var(--muted)}
-  .panel p:last-child{margin-bottom:0}
-  ul.ticks{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-  ul.ticks li{display:flex;gap:10px;align-items:flex-start}
-  ul.ticks svg{flex:none;margin-top:3px}
-
-  footer{margin-top:60px;background:#083c28;color:#d9eee2}
-  footer .wrap{padding:40px 20px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  footer .big{font-size:26px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.02em}
-  footer p{margin:0;max-width:560px}
-  footer .fine{margin-top:24px;font-size:14px;color:#a9cdb8}
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.toast{transition:none}}
-</style>
-</head>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#122019;--muted:#55665d;--green:#0a5c40;--deep:#062e21;--gold:#b98512;--gold2:#f0c24b;--line:#dde6df;--soft:#e9f3ee;--danger:#b3261e;--shadow:0 16px 42px rgba(6,46,33,.13)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b130f;--card:#14201a;--ink:#eef6f1;--muted:#a7bcb0;--green:#35c48d;--deep:#0a3d2b;--line:#26382e;--soft:#1a2b22;--danger:#ff8a80;--shadow:0 16px 42px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:13px;padding:11px 15px;background:var(--bg);border-bottom:1px solid var(--line)}
+.menuBtn{width:50px;height:50px;border-radius:15px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none}
+.menuBtn span{display:block;width:23px;height:3px;background:var(--ink);border-radius:2px}
+.brand{font-weight:800;font-size:1.08rem;line-height:1.25}.brand small{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+.topbar .dl{margin-left:auto;background:var(--green);color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:999px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.topbar .dl{color:#05231a}}
+@media(max-width:480px){.topbar .dl{padding:11px 14px;font-size:.92rem}.brand small{display:none}}
+.scrim{position:fixed;inset:0;background:rgba(4,20,14,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(325px,88vw);background:var(--deep);color:#fff;z-index:61;transform:translateX(-106%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s;padding:20px;overflow:auto}
+body.open .drawer{transform:none;visibility:visible;transition:transform .3s ease}body.open .scrim{opacity:1;pointer-events:auto}
+.drawer .close{float:right;background:rgba(255,255,255,.15);color:#fff;border:0;width:44px;height:44px;border-radius:13px;font-size:1.15rem;cursor:pointer}
+.drawer h2{font-family:"Playfair Display",serif;margin:4px 0 2px;font-size:1.65rem}
+.drawer p{color:#cfe6da;margin:0 0 18px;font-size:.95rem}
+.drawer nav a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-weight:700;padding:15px 14px;border-radius:14px;margin-bottom:8px;background:rgba(255,255,255,.08);min-height:52px}
+.drawer .foot{margin-top:20px;color:#b9d6c7;font-size:.9rem}
+.wrap{max-width:1020px;margin:0 auto;padding:20px 15px 54px}
+.hero{background:linear-gradient(140deg,#052e21,#0a5c40 62%,#0d7a52);color:#fff;border-radius:28px;padding:clamp(28px,6vw,54px);box-shadow:var(--shadow)}
+.hero .ps{color:var(--gold2);font-weight:700}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(2.45rem,8vw,4.4rem);line-height:1.04;margin:.14em 0 .28em}
+.hero p{max-width:36em;font-size:1.08rem;margin:0;color:#e6f3ec}
+.heroBtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font-weight:800;padding:15px 22px;border-radius:999px;min-height:52px}
+.btnGold{background:linear-gradient(135deg,var(--gold2),#d9a521);color:#2a1d00}
+.btnLine{border:2px solid rgba(255,255,255,.6);color:#fff}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:21px}
+.badges span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);padding:6px 13px;border-radius:999px;font-size:.9rem;font-weight:700}
+section{margin-top:44px;scroll-margin-top:86px}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.79rem;margin:0}
+h2.title{font-family:"Playfair Display",serif;font-size:clamp(1.8rem,5vw,2.55rem);margin:4px 0 6px;line-height:1.14}
+.sub{color:var(--muted);margin:0 0 19px;max-width:45em}
+.apps{display:grid;gap:17px}@media(min-width:760px){.apps{grid-template-columns:1fr 1fr}}
+.app{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.appIcon{width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Playfair Display",serif;font-size:2rem;font-weight:700;margin-bottom:15px;text-align:center}
+.iconEn{background:linear-gradient(140deg,#0a5c40,#12a06b)}
+.iconKa{background:linear-gradient(140deg,#7a5410,#c9961a);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:800;line-height:1.3;padding:6px}
+.app h3{margin:0 0 4px;font-size:1.38rem}.app .ver{color:var(--gold);font-weight:800;font-size:.92rem}
+.app p{color:var(--muted);margin:10px 0 0}.app ul{margin:13px 0 0;padding-left:1.25em;color:var(--muted)}.app li{margin:5px 0}
+.spacer{flex:1}
+.dlBtn{margin-top:21px;display:flex;justify-content:center;align-items:center;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:1.04rem;padding:16px 12px;border-radius:16px;min-height:58px}
+@media(prefers-color-scheme:dark){.dlBtn{color:#05231a}}
+.meta{text-align:center;color:var(--muted);font-size:.88rem;margin:10px 0 0!important}
+.steps3{display:grid;gap:12px;margin-top:17px}@media(min-width:760px){.steps3{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--soft);border-radius:18px;padding:17px}.step b{color:var(--green)}
+.grid{display:grid;gap:13px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.page{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+a.page:active{border-color:var(--gold)}
+.page h3{margin:0 0 4px;font-size:1.17rem}.page p{margin:0;color:var(--muted)}
+.tag{display:inline-block;margin-top:12px;background:var(--soft);color:var(--green);font-weight:800;font-size:.86rem;padding:6px 13px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:23px;box-shadow:var(--shadow)}
+label{font-weight:800;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:108px;font:inherit;font-size:1.05rem;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--gold2);border-color:var(--green)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:inherit;font-weight:800;border-radius:14px;padding:12px 17px;min-height:50px;cursor:pointer;border:2px solid var(--green)}
+.primary{background:var(--green);color:#fff}@media(prefers-color-scheme:dark){.primary{color:#05231a}}
+.ghost{background:transparent;color:var(--green)}.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}
+.stat{background:var(--soft);border-radius:16px;padding:13px 6px;text-align:center}.stat b{display:block;font-size:1.65rem}.stat span{color:var(--muted);font-size:.88rem}
+ol#list{margin:17px 0 0;padding-left:1.55em;font-size:1.04rem}
+ol#list li{padding:10px 4px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+ol#list li button{float:right;padding:4px 12px;min-height:38px;font-size:.85rem;border-width:1px;margin-left:10px}
+.empty{color:var(--muted);margin:15px 0 0}.msg{font-weight:700;color:var(--green);min-height:1.5em;margin:13px 0 0}
+.soon{display:grid;gap:13px}@media(min-width:760px){.soon{grid-template-columns:repeat(3,1fr)}}
+.soon .item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.soon h3{margin:0 0 6px;font-size:1.12rem}.soon p{margin:0;color:var(--muted)}
+.about{background:linear-gradient(150deg,var(--deep),#0a5c40);color:#fff;border-radius:28px;padding:clamp(26px,6vw,48px);box-shadow:var(--shadow)}
+.aboutGrid{display:grid;gap:26px}@media(min-width:760px){.aboutGrid{grid-template-columns:300px 1fr;align-items:start}}
+.about figure{margin:0}
+.about img{display:block;width:100%;max-width:320px;height:auto;object-fit:contain;border-radius:22px;border:3px solid rgba(240,194,75,.65);background:#fff;margin:0 auto}
+.about figcaption{text-align:center;color:#cfe6da;font-size:.92rem;margin-top:10px;font-weight:700}
+.about h2{font-family:"Playfair Display",serif;font-size:clamp(1.85rem,5vw,2.6rem);margin:4px 0 13px;line-height:1.15}
+.about p{color:#e2f0e8;margin:0 0 13px;font-size:1.04rem}
+.dedication{border:1px solid rgba(240,194,75,.6);background:rgba(240,194,75,.1);border-radius:20px;padding:21px;margin-top:20px}
+.dedication p{margin:0;font-family:"Playfair Display",serif;font-size:1.22rem;line-height:1.6;color:#fff}
+.dedication b{color:var(--gold2)}
+.contact{display:grid;gap:13px}@media(min-width:700px){.contact{grid-template-columns:repeat(3,1fr)}}
+.wa{display:block;text-decoration:none;background:#128c4b;color:#fff;border-radius:20px;padding:22px;font-weight:800;font-size:1.12rem;text-align:center;min-height:64px}
+.wa small{display:block;font-weight:600;font-size:.92rem;opacity:.92;margin-top:4px}
+footer{margin-top:46px;text-align:center;color:var(--muted);font-size:.95rem}
+footer a{color:var(--green);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head>
 <body>
-
 <header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true">L</span> Luqman Weyar</a>
-    <nav class="nav" aria-label="Main">
-      <a href="#sentences">Sentences</a>
-      <a href="#pages">Pages</a>
-      <a href="#about">About</a>
-    </nav>
-  </div>
+<button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="brand">Luqman Weyar<small>Jalalabad · Nangarhar · Afghanistan</small></div>
+<a class="dl" href="#apps">⬇️ Apps</a>
 </header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" aria-label="Menu">
+<span id="closeSlot"></span>
+<h2>Luqman Weyar</h2><p>Simple English, tech skills and free learning apps for Afghanistan.</p>
+<nav id="drawerNav"></nav>
+<p class="foot">luqmanweyarhue.github.io<br><span lang="ps">د لیدو لپاره مننه!</span> Thank you!</p>
+</aside>
 
-<div class="hero" id="top">
-  <div class="wrap">
-    <span class="hello">Assalamu alaikum — welcome</span>
-    <h1>Luqman <span class="accent">Weyar</span></h1>
-    <p class="lead">Teacher from Jalalabad, Nangarhar. I teach English and tech skills, and I post news, science and cricket in Pashto and simple English — every day.</p>
-    <div class="hero-actions">
-      <a class="btn btn-amber" href="#sentences">Add a sentence</a>
-      <a class="btn btn-ghost" href="#pages">See my Pages</a>
-    </div>
-    <div class="hero-stats">
-      <div><b>6</b><span>Pages &amp; accounts</span></div>
-      <div><b>2</b><span>Languages: Pashto &amp; English</span></div>
-      <div><b>Every day</b><span>New posts</span></div>
-    </div>
-  </div>
+<div class="wrap">
+<section class="hero" id="home" style="margin-top:0">
+<div class="ps" lang="ps">ښه راغلاست — Welcome to my official website</div>
+<h1>Luqman Weyar</h1>
+<p>I am from Kama district, Jalalabad, Nangarhar, Afghanistan. I teach simple English and tech skills, build free learning apps, and make Pages for Pashto learning, news and cricket.</p>
+<div class="heroBtns"><a class="btn btnGold" href="#apps">⬇️ Download My Apps</a><a class="btn btnLine" href="#accounts">Follow My Pages</a></div>
+<div class="badges"><span>100% Free</span><span>Simple English</span><span lang="ps">پښتو تازه</span><span>2 Free Apps</span><span>No Pay</span></div>
+</section>
+
+<section id="apps">
+<p class="kicker">My Apps</p><h2 class="title">Download Both Apps — Free</h2>
+<p class="sub">Tap a Download button. The APK file downloads to your Android phone. Open the file and tap Install. If your phone asks, allow install from your browser — this is normal for APK files.</p>
+<div class="apps">
+<article class="app"><div class="appIcon iconEn">E</div>
+<h3>English Premium Learning</h3><div class="ver">Latest version v2.40 · Android</div>
+<p>Learn English step by step, in simple Pashto. Made for Afghan students, from beginner to confident speaking.</p>
+<ul><li>Simple lessons with Pashto meaning</li><li>Listen and practice speaking</li><li>Easy for beginners, free to use</li></ul>
+<div class="spacer"></div>
+<a class="dlBtn" href="apps/English-Premium-Learning.apk" download>⬇️ Download English App APK</a>
+<p class="meta">English-Premium-Learning-v2.40.apk · about 6.4 MB</p></article>
+<article class="app"><div class="appIcon iconKa" lang="ps">کانکور<br>فورمونه</div>
+<h3>Kankor Forms and Practices</h3><div class="ver">Latest version v6.3 · Android · <span lang="ps">کانکور فورمونه او تمرینونه</span></div>
+<p>Real Kankor exam forms and practice questions for Afghan students preparing for the Kankor exam.</p>
+<ul><li>37 forms — 32 real forms + 5 mixed forms</li><li>14,400 practice questions</li><li>Pashto, book-style questions and answers</li></ul>
+<div class="spacer"></div>
+<a class="dlBtn" href="apps/Kankor-Forms-and-Practices.apk" download>⬇️ Download Kankor App APK</a>
+<p class="meta">Kankor-Forms-and-Practices-v6.3.apk · about 15 MB</p></article>
 </div>
+<div class="steps3">
+<div class="step"><b>1st — Download:</b> Tap the green Download button.</div>
+<div class="step"><b>2nd — Open:</b> Open the downloaded APK file.</div>
+<div class="step"><b>3rd — Install:</b> Tap Install, open the app, start learning.</div>
+</div>
+</section>
 
-<main class="wrap">
+<section id="accounts">
+<p class="kicker">Accounts</p><h2 class="title">My Accounts &amp; Pages</h2>
+<p class="sub">Tap any card — it opens in one click. Follow for daily posts.</p>
+<div class="grid">
+<a class="page" href="https://www.facebook.com/profile.php?id=1530848816773999" target="_blank" rel="noopener"><h3>Pashto Fresh <span lang="ps">پښتو تازه</span></h3><p>Pashto news, world, science, tech and sports — 3 posts every day.</p><span class="tag">Facebook · Open ›</span></a>
+<a class="page" href="https://www.facebook.com/profile.php?id=61597344840618" target="_blank" rel="noopener"><h3>Crickety Boy</h3><p>Cricket news in Pashto, Afghanistan cricket first — 3 posts every day.</p><span class="tag">Facebook · Open ›</span></a>
+<a class="page" href="https://www.reab.com/pashtofresh" target="_blank" rel="noopener"><h3>Pashto Fresh on Reab</h3><p>Pashto posts every day on Reab — @pashtofresh.</p><span class="tag">Reab · Open ›</span></a>
+<a class="page" href="https://wa.me/93778304146" target="_blank" rel="noopener"><h3>WhatsApp</h3><p>Message me directly on WhatsApp for apps and courses.</p><span class="tag">WhatsApp 0778304146 · Open ›</span></a>
+<a class="page" href="https://whatsapp.com/channel/0029VaeCpNV17En2vF3JDa41" target="_blank" rel="noopener" style="grid-column:1/-1"><h3>📣 WhatsApp Channel</h3><p>Follow my WhatsApp Channel for app updates, lessons and daily posts — one tap.</p><span class="tag">WhatsApp Channel · Follow ›</span></a>
+<a class="page" href="https://www.facebook.com/profile.php?id=1488640941000075" target="_blank" rel="noopener"><h3>English With Luqman</h3><p>English lessons in simple Pashto, easy for beginners.</p><span class="tag">Facebook · Open ›</span></a>
+<a class="page" href="https://www.facebook.com/profile.php?id=61597085050758" target="_blank" rel="noopener"><h3>Englishy Earth</h3><p>World news in simple, easy English.</p><span class="tag">Facebook · Open ›</span></a>
+<a class="page" href="https://www.facebook.com/profile.php?id=1434121479789392" target="_blank" rel="noopener"><h3>Mr Worldwidey</h3><p>Funny English wordplay to make you smile and learn.</p><span class="tag">Facebook · Open ›</span></a>
+<a class="page" href="https://www.facebook.com/profile.php?id=61597134092945" target="_blank" rel="noopener"><h3>Luqman Weyar — Personal</h3><p>My personal Facebook account — follow me there too.</p><span class="tag">Facebook · Open ›</span></a>
+</div>
+</section>
 
-  <section id="sentences" aria-labelledby="sentences-title">
-    <h2 id="sentences-title">Sentence Adder</h2>
-    <p class="sub">Write a sentence, tap <strong>Add</strong>, and it goes into your list. Good for English practice. Copy your list or download it when you finish.</p>
+<section id="adder">
+<p class="kicker">Free Tool</p><h2 class="title">✍️ Sentences Adder</h2>
+<p class="sub">Write one sentence, press <b>Add Sentence</b>, add many, then copy or download them.</p>
+<div class="card">
+<label for="input">Your sentence</label>
+<textarea id="input" placeholder="Example: I learn English every day." dir="auto"></textarea>
+<div class="row">
+<button class="primary" id="add" type="button">➕ Add Sentence</button>
+<button class="ghost" id="example" type="button">Show Examples</button>
+<button class="ghost" id="copy" type="button">📋 Copy All</button>
+<button class="ghost" id="download" type="button">⬇️ Download</button>
+<button class="danger" id="clear" type="button">Clear All</button>
+</div>
+<div class="stats"><div class="stat"><b id="nSent">0</b><span>Sentences</span></div><div class="stat"><b id="nWord">0</b><span>Words</span></div><div class="stat"><b id="nChar">0</b><span>Letters</span></div></div>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<ol id="list"></ol><p class="empty" id="empty">No sentences yet. Write your first sentence above. 👆</p>
+</div>
+</section>
 
-    <div class="adder">
-      <form class="adder-row" id="adder-form">
-        <label class="sr-only" for="sentence-input" style="position:absolute;left:-9999px">Your sentence</label>
-        <input id="sentence-input" type="text" placeholder="Write your sentence here…" autocomplete="off" maxlength="300">
-        <button class="btn btn-green" type="submit" id="add-btn">Add sentence</button>
-      </form>
+<section id="soon">
+<p class="kicker">Coming Soon</p><h2 class="title">Upcoming Features</h2>
+<p class="sub">New things are coming to my apps and this website, step by step.</p>
+<div class="soon">
+<div class="item"><h3>📚 More English Lessons</h3><p>New lessons, words and speaking practice in English Premium Learning.</p></div>
+<div class="item"><h3>📝 More Kankor Forms</h3><p>More real Kankor forms and practice questions, added in monthly updates.</p></div>
+<div class="item"><h3>🎓 Courses &amp; Lessons Here</h3><p>English lessons and courses on this website, free and simple for everyone.</p></div>
+</div>
+</section>
 
-      <div class="examples">
-        <span>Try one:</span>
-        <button class="chip" type="button" data-example="I am learning English every day.">I am learning English every day.</button>
-        <button class="chip" type="button" data-example="My name is Luqman Weyar.">My name is Luqman Weyar.</button>
-        <button class="chip" type="button" data-example="Practice makes you strong.">Practice makes you strong.</button>
-      </div>
+<section id="about">
+<div class="about"><div class="aboutGrid">
+<figure><img src="data:image/jpeg;base64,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" alt="Luqman Weyar" width="200" height="200"><figcaption>Luqman Weyar — Jalalabad</figcaption></figure>
+<div>
+<p class="kicker" style="color:var(--gold2)">About Me</p>
+<h2>About Luqman Weyar</h2>
+<p>My name is Luqman Hakimi Weyar. I am from Kama district, Jalalabad, Nangarhar, Afghanistan. I graduated in English (DEL) at Hewad Educational Center, and now I teach English and tech skills and build free learning apps for Afghan students.</p>
+<p>My goal is simple: help our young people learn English, pass Kankor, and use technology for a better future — free, in simple words, in our own language.</p>
+<div class="dedication"><p>“This work is dedicated to my beloved <b>parents</b> — my father and my mother. Thank you for your love, your prayers and your sacrifices. Everything I build, I build for you and for our family. May Allah bless you always.”</p></div>
+</div>
+</div></div>
+</section>
 
-      <div class="list-head">
-        <h3>Your sentences <span class="count" id="count">0</span></h3>
-        <div class="list-actions">
-          <button class="small-btn" type="button" id="copy-btn" disabled>Copy all</button>
-          <button class="small-btn" type="button" id="download-btn" disabled>Download</button>
-          <button class="small-btn" type="button" id="clear-btn" disabled>Clear all</button>
-        </div>
-      </div>
+<section id="contact">
+<p class="kicker">Contact</p><h2 class="title">Contact Me</h2>
+<p class="sub">Questions about my apps, courses or Pages? Message me on WhatsApp — one click.</p>
+<div class="contact">
+<a class="wa" href="https://wa.me/93778304146" target="_blank" rel="noopener">💬 WhatsApp: 0778304146<small>Tap to message me now</small></a>
+<a class="wa" href="https://whatsapp.com/channel/0029VaeCpNV17En2vF3JDa41" target="_blank" rel="noopener">📣 WhatsApp Channel<small>Tap to follow my channel</small></a>
+<a class="wa" href="https://luqmanweyarhue.github.io/privacy.html" target="_blank" rel="noopener" style="background:var(--deep)">🔒 Privacy Policy<small>How this website and apps treat your data</small></a>
+</div>
+</section>
 
-      <div class="empty" id="empty">No sentences yet. Write your first sentence above.</div>
-      <ol class="sentences" id="sentence-list"></ol>
-      <p class="note">Your list stays in this visit only — copy or download it before you close the page.</p>
-    </div>
-  </section>
-
-  <section id="pages" aria-labelledby="pages-title">
-    <h2 id="pages-title">My Pages</h2>
-    <p class="sub">Follow me on Facebook and Reab. Tap <strong>Copy name</strong>, then paste the name into Facebook search to find the Page.</p>
-
-    <div class="filters" role="group" aria-label="Filter pages by language">
-      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter" type="button" data-filter="pashto" aria-pressed="false">Pashto</button>
-      <button class="filter" type="button" data-filter="english" aria-pressed="false">English</button>
-    </div>
-
-    <div class="grid" id="page-grid"></div>
-  </section>
-
-  <section id="about" aria-labelledby="about-title">
-    <h2 id="about-title">About Luqman</h2>
-    <p class="sub">Simple words, true information, every day.</p>
-    <div class="about">
-      <div class="panel">
-        <h3>Who I am</h3>
-        <p>I am Luqman Hakimi Weyar, from Kama district, Jalalabad, Nangarhar, Afghanistan. I go to school in the morning and I teach tech skills and English.</p>
-        <p>On my Pages I share world news, science, technology and cricket — in real Pashto and in simple English, so everyone can understand.</p>
-      </div>
-      <div class="panel">
-        <h3>What you will find</h3>
-        <ul class="ticks">
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0e6b47"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pashto news and science, 3 posts a day</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0e6b47"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>English lessons in simple Pashto</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0e6b47"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cricket news, with Afghanistan first</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0e6b47"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Funny English wordplay to make you smile</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <p class="big">Luqman Weyar</p>
-    <p>English, Pashto, news and cricket — from Jalalabad, for everyone. Find me on Facebook as Pashto Fresh, English With Luqman, Englishy Earth, Crickety Boy and Mr Worldwidey, and on Reab as <span class="pashto">پښتو تازه</span> @pashtofresh.</p>
-    <p class="fine">© <span id="year"></span> Luqman Weyar</p>
-  </div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<footer><p><b>Luqman Weyar</b> — Jalalabad, Nangarhar, Afghanistan<br>
+<a href="https://luqmanweyarhue.github.io/">luqmanweyarhue.github.io</a> · <a href="https://luqmanweyarhue.github.io/privacy.html">Privacy</a> · <a href="https://wa.me/93778304146">WhatsApp 0778304146</a><br>
+<span lang="ps">د لیدو لپاره مننه!</span> Thank you for visiting!</p></footer>
+</div>
 <script>
-(function(){
-  "use strict";
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  var toast = document.getElementById("toast"), toastTimer = null;
-  function showToast(msg){
-    toast.textContent = msg;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
-  }
-  function copyText(text, doneMsg){
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); showToast(doneMsg); }
-      catch(e){ showToast("Copy did not work — long-press to copy."); }
-      document.body.removeChild(ta);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ showToast(doneMsg); }, fallback);
-    } else { fallback(); }
-  }
-
-  /* ---------- Sentence adder ---------- */
-  var sentences = [];
-  var form = document.getElementById("adder-form");
-  var input = document.getElementById("sentence-input");
-  var list = document.getElementById("sentence-list");
-  var empty = document.getElementById("empty");
-  var count = document.getElementById("count");
-  var copyBtn = document.getElementById("copy-btn");
-  var downloadBtn = document.getElementById("download-btn");
-  var clearBtn = document.getElementById("clear-btn");
-
-  function render(){
-    list.innerHTML = "";
-    sentences.forEach(function(s, i){
-      var li = document.createElement("li");
-      var num = document.createElement("span"); num.className = "num"; num.textContent = i + 1;
-      var txt = document.createElement("span"); txt.className = "text"; txt.textContent = s;
-      var del = document.createElement("button");
-      del.type = "button"; del.className = "del"; del.textContent = "×";
-      del.setAttribute("aria-label", "Delete sentence " + (i + 1));
-      del.addEventListener("click", function(){
-        sentences.splice(i, 1); render(); showToast("Sentence deleted.");
-      });
-      li.appendChild(num); li.appendChild(txt); li.appendChild(del);
-      list.appendChild(li);
-    });
-    empty.style.display = sentences.length ? "none" : "block";
-    count.textContent = sentences.length;
-    var none = sentences.length === 0;
-    copyBtn.disabled = none; downloadBtn.disabled = none; clearBtn.disabled = none;
-  }
-  function addSentence(text){
-    var t = (text || "").trim();
-    if (!t){ showToast("Write a sentence first."); input.focus(); return false; }
-    sentences.push(t); render();
-    showToast("Added. You have " + sentences.length + (sentences.length === 1 ? " sentence." : " sentences."));
-    return true;
-  }
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    if (addSentence(input.value)){ input.value = ""; input.focus(); }
-  });
-  document.querySelectorAll("[data-example]").forEach(function(btn){
-    btn.addEventListener("click", function(){ addSentence(btn.getAttribute("data-example")); });
-  });
-  copyBtn.addEventListener("click", function(){
-    copyText(sentences.map(function(s,i){ return (i+1) + ". " + s; }).join("\n"), "All sentences copied.");
-  });
-  downloadBtn.addEventListener("click", function(){
-    var body = "My sentences — Luqman Weyar\n\n" +
-      sentences.map(function(s,i){ return (i+1) + ". " + s; }).join("\n") + "\n";
-    var blob = new Blob([body], {type:"text/plain;charset=utf-8"});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url; a.download = "my-sentences.txt";
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-    showToast("Download started.");
-  });
-  clearBtn.addEventListener("click", function(){
-    sentences = []; render(); showToast("List cleared."); input.focus();
-  });
-  render();
-
-  /* ---------- Pages ---------- */
-  var pages = [
-    { name:"Pashto Fresh", pashto:"پښتو تازه", where:"Facebook Page", lang:"pashto", color:"#0e6b47", initials:"PF",
-      desc:"World news, science, technology and sports in real Pashto. The main Page — follow this one first.",
-      tags:["Pashto","3 posts a day"] },
-    { name:"English With Luqman", where:"Facebook Page", lang:"english", color:"#1d6fb8", initials:"EL",
-      desc:"English lessons explained in simple Pashto. Learn a little every day, step by step.",
-      tags:["English lessons","2 posts a day"] },
-    { name:"Englishy Earth", where:"Facebook Page", lang:"english", color:"#7a4fb0", initials:"EE",
-      desc:"World news and amazing facts in simple English. Easy words, big stories.",
-      tags:["Simple English","2 posts a day"] },
-    { name:"Crickety Boy", where:"Facebook Page", lang:"pashto", color:"#c2510a", initials:"CB",
-      desc:"Cricket news in Pashto — world cricket, with Afghanistan first when it matters.",
-      tags:["Pashto","Cricket","3 posts a day"] },
-    { name:"Mr Worldwidey", where:"Facebook Page", lang:"english", color:"#b02a5e", initials:"MW",
-      desc:"Funny English wordplay. Short, clever posts that make you smile and think.",
-      tags:["English","Funny","2 posts a day"] },
-    { name:"Pashto Fresh on Reab", pashto:"پښتو تازه", where:"Reab · @pashtofresh", lang:"pashto", color:"#0a7d8c", initials:"PF",
-      desc:"Pashto posts with strong photos, 6 times a day. Follow @pashtofresh on Reab.",
-      tags:["Pashto","6 posts a day","@pashtofresh"] }
-  ];
-  var grid = document.getElementById("page-grid");
-  function renderPages(filter){
-    grid.innerHTML = "";
-    pages.filter(function(p){ return filter === "all" || p.lang === filter; })
-    .forEach(function(p){
-      var card = document.createElement("article"); card.className = "card";
-      var top = document.createElement("div"); top.className = "card-top";
-      var av = document.createElement("span"); av.className = "avatar";
-      av.style.background = p.color; av.textContent = p.initials; av.setAttribute("aria-hidden","true");
-      var head = document.createElement("div");
-      var where = document.createElement("div"); where.className = "where"; where.textContent = p.where;
-      var h = document.createElement("h3");
-      h.textContent = p.name + (p.pashto ? " " : "");
-      if (p.pashto){
-        var ps = document.createElement("span"); ps.className = "pashto"; ps.textContent = p.pashto;
-        h.appendChild(ps);
-      }
-      head.appendChild(where); head.appendChild(h);
-      top.appendChild(av); top.appendChild(head);
-      var desc = document.createElement("p"); desc.textContent = p.desc;
-      var meta = document.createElement("div"); meta.className = "meta";
-      p.tags.forEach(function(t){
-        var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = t;
-        meta.appendChild(tag);
-      });
-      var btn = document.createElement("button");
-      btn.type = "button"; btn.className = "small-btn copy-btn";
-      var copyName = p.where.indexOf("Reab") === 0 ? "@pashtofresh" : p.name;
-      btn.textContent = "Copy name: " + copyName;
-      btn.addEventListener("click", function(){
-        copyText(copyName, "Copied — paste it into search.");
-      });
-      card.appendChild(top); card.appendChild(desc); card.appendChild(meta); card.appendChild(btn);
-      grid.appendChild(card);
-    });
-  }
-  document.querySelectorAll(".filter").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      document.querySelectorAll(".filter").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
-      btn.setAttribute("aria-pressed","true");
-      renderPages(btn.getAttribute("data-filter"));
-    });
-  });
-  renderPages("all");
-})();
+var menuBtn=document.getElementById('menuBtn'),drawerNav=document.getElementById('drawerNav');
+var menuLinks=[['#home','🏠 Home'],['#apps','📱 My Apps — Download'],['#accounts','👥 Accounts & Pages'],['#adder','✍️ Sentences Adder'],['#soon','🚀 Upcoming Features'],['#about','❤️ About & Family'],['#contact','💬 Contact WhatsApp']];
+function setMenu(open){
+  document.body.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  drawerNav.innerHTML='';var slot=document.getElementById('closeSlot');slot.innerHTML='';
+  if(open){var cb=document.createElement('button');cb.className='close';cb.setAttribute('aria-label','Close menu');cb.textContent='✕';
+    cb.addEventListener('click',function(){setMenu(false);});slot.appendChild(cb);
+    menuLinks.forEach(function(item){var a=document.createElement('a');a.href=item[0];
+    a.appendChild(document.createTextNode(item[1]));var s=document.createElement('span');s.textContent='›';a.appendChild(s);
+    a.addEventListener('click',function(){setMenu(false);});drawerNav.appendChild(a);});}
+}
+menuBtn.addEventListener('click',function(){setMenu(!document.body.classList.contains('open'));});
+document.getElementById('scrim').addEventListener('click',function(){setMenu(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+var sentences=[],input=document.getElementById('input'),list=document.getElementById('list'),msg=document.getElementById('msg');
+function say(t){msg.textContent=t;}
+function render(){list.innerHTML='';
+sentences.forEach(function(s,i){var li=document.createElement('li');li.setAttribute('dir','auto');
+var btn=document.createElement('button');btn.type='button';btn.className='danger';btn.textContent='Delete';
+btn.setAttribute('aria-label','Delete sentence '+(i+1));
+btn.addEventListener('click',function(){sentences.splice(i,1);render();say('Sentence deleted.');});
+li.appendChild(btn);li.appendChild(document.createTextNode(s));list.appendChild(li);});
+document.getElementById('empty').style.display=sentences.length?'none':'block';
+var words=0,chars=0;sentences.forEach(function(s){chars+=s.length;words+=s.trim().split(/\s+/).filter(Boolean).length;});
+document.getElementById('nSent').textContent=sentences.length;
+document.getElementById('nWord').textContent=words;
+document.getElementById('nChar').textContent=chars;}
+function addSentence(text){var parts=text.split(/\n+/).map(function(p){return p.trim();}).filter(Boolean);
+if(!parts.length){say('Please write a sentence first.');input.focus();return;}
+parts.forEach(function(p){sentences.push(p);});input.value='';render();
+say(parts.length===1?'Good! 1 sentence added. Total: '+sentences.length:'Good! '+parts.length+' sentences added. Total: '+sentences.length);input.focus();}
+document.getElementById('add').addEventListener('click',function(){addSentence(input.value);});
+input.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();addSentence(input.value);}});
+document.getElementById('example').addEventListener('click',function(){
+['I learn English every day.','My name is Luqman Weyar.','I live in Jalalabad, Afghanistan.','Practice makes English easy.'].forEach(function(s){sentences.push(s);});
+render();say('4 example sentences added. You can delete them.');});
+document.getElementById('copy').addEventListener('click',function(){
+if(!sentences.length){say('No sentences to copy yet.');return;}
+var text=sentences.map(function(s,i){return (i+1)+'. '+s;}).join('\n');
+function done(){say('Copied! Now paste it anywhere.');}
+function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){say('Copy did not work. Use Download.');}document.body.removeChild(ta);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}});
+document.getElementById('download').addEventListener('click',function(){
+if(!sentences.length){say('No sentences to download yet.');return;}
+var text='My Sentences — Luqman Weyar Website\n\n'+sentences.map(function(s,i){return (i+1)+'. '+s;}).join('\n')+'\n';
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+a.download='my-sentences.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);
+setTimeout(function(){URL.revokeObjectURL(a.href);},1000);say('Downloaded! File name: my-sentences.txt');});
+document.getElementById('clear').addEventListener('click',function(){
+if(!sentences.length){say('Already empty.');return;}sentences=[];render();say('All sentences cleared.');});
+render();
 </script>
-</body>
-</html>
+</body></html>
