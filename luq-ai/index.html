@@ -1911,7 +1911,7 @@ html,body{overflow-x:hidden}
     if(cta && !document.getElementById("luq-apk-btn")){
       var a=document.createElement("a");
       a.id="luq-apk-btn"; a.className="btn";
-      a.href="https://luqmanweyar.github.io/apps/Luq-AI-v1.0.apk";
+      a.href="https://luqmanweyar.github.io/apps/Luq-AI-v1.1.apk";
       a.style.cssText="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)";
       a.textContent="Download Luq AI APK — free";
       cta.appendChild(a);
@@ -1949,5 +1949,134 @@ html,body{overflow-x:hidden}
   }
 })();
 </script>
+
+<style id="luq-shell-css">
+/* ===== Luq AI premium app shell v1.1 (ChatGPT/Claude style) ===== */
+html,body{height:100dvh;overflow:hidden}
+body{padding:0!important}
+.hero,footer,.fab,main>section:not(#ask),#ask>.eyebrow,#ask>h2,#ask>.lead{display:none!important}
+main.wrap{max-width:none;margin:0;padding:0;height:100dvh}
+#ask{padding:0;height:100dvh}
+.chat-card{margin:0;border:0;border-radius:0;box-shadow:none;height:100dvh}
+.premium-app{min-height:0;height:100dvh}
+.chat-main{min-height:0;height:100dvh}
+.chat-sidebar{min-height:0}
+@media(min-width:920px){.chat-sidebar{display:flex;max-height:none;height:100dvh}}
+.old-chats{max-height:none}
+#panel-chat{min-height:0}
+.empty-state{flex:1;overflow-y:auto;padding:26px 18px 10px}
+.premium-app .chat-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.composer-wrap{flex:none;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--sab,0px)))}
+/* premium top bar */
+.chat-topbar{flex:none;flex-wrap:nowrap;gap:8px;padding:calc(8px + var(--sat,0px)) 12px 8px;background:var(--surface);z-index:20}
+.luq-logo{display:flex;align-items:center;gap:9px;flex:none;text-decoration:none;color:var(--ink)}
+.luq-logo .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#ffb020,#ff8a00);display:grid;place-items:center;box-shadow:0 6px 16px rgba(255,138,0,.35)}
+.luq-logo b{font-size:1.12rem;letter-spacing:-.02em;line-height:1.05;display:block}
+.luq-logo small{display:block;color:var(--muted);font-weight:700;font-size:.68rem}
+.chat-title-wrap{min-width:0}
+.chat-title-wrap b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.chat-title-wrap span{display:none}
+.old-toggle{flex:none;padding:9px 13px}
+.luq-new-top{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;background:var(--amber);color:#3d2700;font-weight:800;border-radius:999px;padding:10px 15px;min-height:42px}
+.luq-new-top:hover{background:#ffc14d}
+.luq-apk-top{flex:none;display:inline-flex;align-items:center;border:2px solid var(--line);color:var(--ink);font-weight:800;border-radius:999px;padding:8px 13px;min-height:42px;text-decoration:none;font-size:.88rem;background:var(--surface)}
+.chat-topbar .theme-btn{flex:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 13px;min-height:42px}
+.mode-row .lang-toggle{flex:none;background:var(--surface2);border:1px solid var(--line)}
+.mode-row .lang-toggle button{color:var(--ink);padding:7px 11px;min-height:34px}
+.mode-row .lang-toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.mode-row{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;background:var(--surface)}
+.mode-row::-webkit-scrollbar{display:none}
+.mode-row .mode-switch{flex:none}
+.mode-row .top-icon-btn{flex:none}
+.pills{flex:none;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.chips{flex:none;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.luq-scrim{display:none}
+@media(max-width:919px){
+  .chat-topbar{gap:6px;padding-left:8px;padding-right:8px}
+  .old-toggle{padding:9px 11px}
+  .old-toggle span{display:none}
+  .luq-logo{gap:6px}.luq-logo .mark{width:36px;height:36px}
+  .luq-logo b{font-size:1rem}
+  .luq-new-top{padding:10px 12px}
+  .chat-topbar .theme-btn{padding:8px 10px;font-size:.85rem}
+  .luq-logo small{display:none}
+  .chat-title-wrap{display:none}
+  .luq-apk-top{display:none}
+  .luq-scrim{display:block;position:fixed;inset:0;background:rgba(4,20,32,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+  .luq-scrim.on{opacity:1;pointer-events:auto}
+  .chat-sidebar{transition:transform .22s ease}
+}
+.pills{padding:8px 12px;gap:8px}
+.pills button{min-height:42px!important;padding:8px 16px!important;border-radius:999px!important;white-space:nowrap}
+.chips{padding:6px 12px;gap:8px}
+.chips button{white-space:nowrap;min-height:40px}
+.premium-app .chat-log{padding-bottom:26px}
+.composer-meta .luq-credit{font-weight:800;color:var(--muted)}
+.sidebar-credit{color:#8fb4c6;font-size:.76rem;font-weight:700;margin:0;text-align:center}
+</style>
+<script id="luq-shell-js">
+(function(){
+  function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild;}
+  var topbar=document.querySelector(".chat-topbar");
+  var main=document.querySelector(".chat-main");
+  if(!topbar||!main||document.getElementById("luq-logo"))return;
+  /* Premium logo top-left */
+  var logo=el('<a class="luq-logo" id="luq-logo" href="#" aria-label="Luq AI home"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2l1.8 5.6L19 9l-5.2 1.4L12 16l-1.8-5.6L5 9l5.2-1.4L12 2z" fill="#07263f"/><circle cx="19" cy="17" r="2.4" fill="#07263f"/><circle cx="5" cy="18" r="1.7" fill="#07263f"/></svg></span><span><b>Luq AI</b><small>Premium • Free • پښتو + English</small></span></a>');
+  logo.addEventListener("click",function(e){e.preventDefault();var n=document.getElementById("new-chat-btn");if(n)n.click();});
+  var toggle=document.getElementById("old-toggle");
+  if(toggle){var cnt=document.getElementById("old-count-m");
+    toggle.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+    if(cnt)toggle.appendChild(cnt);
+    toggle.setAttribute("aria-label","Menu — old chats");}
+  topbar.insertBefore(logo,topbar.firstChild);
+  if(toggle)topbar.insertBefore(toggle,logo); /* menu button first, logo beside it */
+  /* Separate New chat button in top bar */
+  var newTop=el('<button type="button" class="luq-new-top" id="new-chat-top" aria-label="New chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span data-en="New chat" data-ps="نوې خبرې">New chat</span></button>');
+  newTop.addEventListener("click",function(){var n=document.getElementById("new-chat-btn");if(n)n.click();});
+  topbar.appendChild(newTop);
+  /* Move Dark + Pashto/English into top bar (separate buttons) */
+  var theme=document.getElementById("theme-btn");
+  var lang=document.querySelector(".lang-toggle");
+  if(theme)topbar.appendChild(theme);
+  /* Small APK download button (desktop; sidebar has it on mobile) */
+  var apk=el('<a class="luq-apk-top" id="luq-apk-top" href="https://luqmanweyar.github.io/apps/Luq-AI-v1.1.apk">APK ↓</a>');
+  topbar.appendChild(apk);
+  /* Modes + text size + download chat: own separate row */
+  var row=el('<div class="mode-row" id="mode-row"></div>');
+  var mode=document.querySelector(".mode-switch");
+  var font=document.getElementById("font-btn");
+  var dl=document.getElementById("download-chat");
+  if(mode)row.appendChild(mode);
+  if(lang)row.appendChild(lang);
+  if(font)row.appendChild(font);
+  if(dl)row.appendChild(dl);
+  main.insertBefore(row,document.getElementById("panel-chat"));
+  /* Sidebar: APK button + credit */
+  var foot=document.querySelector(".sidebar-foot");
+  if(foot&&!document.getElementById("luq-apk-side")){
+    var sa=el('<a class="side-tool" id="luq-apk-side" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://luqmanweyar.github.io/apps/Luq-AI-v1.1.apk">Download Luq AI APK — free</a>');
+    foot.insertBefore(sa,foot.firstChild);
+    foot.appendChild(el('<p class="sidebar-credit">Created by Luqman Hakim Weyar</p>'));
+  }
+  /* Mobile drawer scrim */
+  var scrim=el('<div class="luq-scrim" id="luq-scrim"></div>');
+  document.body.appendChild(scrim);
+  var sb=document.getElementById("chat-sidebar");
+  function sync(){scrim.classList.toggle("on",!!(sb&&sb.classList.contains("open")&&window.innerWidth<920));}
+  if(sb&&window.MutationObserver)new MutationObserver(sync).observe(sb,{attributes:true,attributeFilter:["class"]});
+  scrim.addEventListener("click",function(){if(toggle)toggle.click();});
+  window.addEventListener("resize",sync);
+  var inp=document.getElementById("chat-input");
+  if(inp)inp.placeholder="Message Luq AI…";
+  var meta=document.querySelector(".composer-meta");
+  if(meta&&!meta.querySelector(".luq-credit")){
+    var cr=document.createElement("span");cr.className="luq-credit";
+    cr.textContent="Created by Luqman Hakim Weyar";meta.appendChild(cr);
+  }
+})();
+</script>
+
 </body>
 </html>
