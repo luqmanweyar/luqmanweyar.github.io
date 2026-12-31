@@ -1,0 +1,1953 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Luq AI Premium, all features free: old chats sidebar, new chat, search, pin, rename, export and import chats, Premium/Fast/Study modes, dark mode, copy, voice, saved answers and practice for Pashto, English, Math, Physics and Chemistry.">
+<link rel="icon" href="data:,">
+<title>Luq AI Premium — Old Chats, All Features Free | Pashto &amp; English</title>
+<style>
+:root{
+  --bg:#eef6f4; --surface:#ffffff; --surface2:#e3f1ed; --ink:#0b2436; --muted:#4d6575;
+  --line:#cfe0da; --navy:#07263f; --navy2:#0a3556; --teal:#0b9b84; --teal-dark:#077a68;
+  --amber:#ffb020; --amber-ink:#7a4d00; --wa:#128c4a; --wa-bright:#25d366;
+  --good:#0b7a4b; --bad:#c0392b; --shadow:0 18px 40px rgba(7,38,63,.14);
+  --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#081622;--surface:#0e2436;--surface2:#123044;--ink:#eef7f5;--muted:#a9c0cb;--line:#1f4157;--shadow:0 18px 40px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px)}
+.ps{font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu",serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--teal-dark)}
+@media (prefers-color-scheme:dark){a{color:#3fd6bd}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+section{padding:44px 0 8px}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(1.55rem,4.5vw,2.3rem);font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:42rem;margin:10px 0 0;font-size:1.02rem}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:10px}
+@media (prefers-color-scheme:dark){.eyebrow{color:#3fd6bd}}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--amber)}
+
+/* HERO */
+.hero{background:linear-gradient(150deg,var(--navy) 55%,var(--navy2));color:#fff;overflow:hidden}
+.hero-inner{display:grid;gap:26px;padding:34px 18px 38px}
+@media(min-width:860px){.hero-inner{grid-template-columns:1.05fr .95fr;align-items:center;padding:52px 18px 56px}}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--amber);display:grid;place-items:center;flex:none}
+.lang-toggle{display:flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px}
+.lang-toggle button{border:0;background:transparent;color:#dbeef2;font-weight:700;padding:8px 14px;border-radius:999px;min-height:38px}
+.lang-toggle button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.free-badge{display:inline-flex;gap:8px;align-items:center;background:rgba(37,211,102,.16);border:1px solid rgba(37,211,102,.55);color:#8ff0b3;font-weight:800;font-size:.82rem;padding:7px 13px;border-radius:999px}
+.hero h1{font-size:clamp(2.3rem,8vw,4rem);font-weight:800;letter-spacing:-.03em;margin:16px 0 6px}
+.hero h1 .hl{color:var(--amber)}
+.hero .ps-line{font-size:clamp(1.15rem,4vw,1.5rem);color:#bfe6dd;font-weight:600}
+.hero p.sub{color:#d3e6ee;max-width:34rem;margin:16px 0 0;font-size:1.05rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:14px 24px;font-weight:800;text-decoration:none;min-height:52px;font-size:1rem;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-amber{background:var(--amber);color:#3d2700}
+.btn-amber:hover{background:#ffc14d}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#0e7a3f}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 18px;min-width:104px}
+.stat b{display:block;font-size:1.45rem;line-height:1.1}
+.stat span{font-size:.8rem;color:#bcd6e2;font-weight:600}
+.hero-img{border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);border:3px solid rgba(255,255,255,.18)}
+.hero-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+
+/* SUBJECTS */
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+@media(min-width:760px){.subjects{grid-template-columns:repeat(5,1fr)}}
+.subject{border:2px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:18px 14px;text-align:left;min-height:118px;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,transform .15s}
+.subject:hover{transform:translateY(-2px)}
+.subject[aria-pressed="true"]{border-color:var(--teal);background:var(--surface2)}
+.subject .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:6px}
+.subject b{font-size:1.05rem}
+.subject .ps-name{color:var(--muted);font-weight:600}
+.subject small{color:var(--muted);font-weight:600}
+.subject:last-child{grid-column:span 2}
+@media(min-width:760px){.subject:last-child{grid-column:auto}}
+
+/* CHAT */
+.chat-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;margin-top:24px}
+.chat-head{background:var(--navy);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chat-head .dot{width:11px;height:11px;border-radius:50%;background:var(--wa-bright);flex:none}
+.chat-head b{font-size:1.05rem}
+.chat-head span{color:#bcd6e2;font-size:.88rem;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding:16px 16px 4px}
+.pill{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-weight:700;min-height:42px}
+.pill[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chat-log{padding:18px 16px;display:flex;flex-direction:column;gap:12px;max-height:520px;overflow-y:auto}
+.msg{max-width:88%;padding:13px 16px;border-radius:18px;font-size:.98rem;overflow-wrap:anywhere}
+.msg.ai{align-self:flex-start;background:var(--surface2);border-bottom-left-radius:6px}
+.msg.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
+.msg .who{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:4px}
+.msg .ps-part{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.msg a.wa-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px;min-height:42px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.chip{border:1.5px dashed var(--teal);color:var(--teal-dark);background:transparent;border-radius:999px;padding:9px 14px;font-weight:700;min-height:42px;font-size:.9rem}
+@media (prefers-color-scheme:dark){.chip{color:#3fd6bd}}
+.chat-form{display:flex;gap:10px;padding:14px 16px calc(14px + max(env(safe-area-inset-bottom,0px),0px));border-top:1px solid var(--line);background:var(--surface)}
+.chat-form input{flex:1;min-width:0;border:2px solid var(--line);border-radius:999px;padding:13px 18px;background:var(--bg);min-height:52px;font-size:1rem}
+.chat-form input:focus{outline:3px solid rgba(11,155,132,.35);border-color:var(--teal)}
+.chat-note{padding:0 16px 16px;color:var(--muted);font-size:.88rem;margin:0}
+
+/* LESSONS */
+.lessons{display:grid;gap:14px;margin-top:24px}
+@media(min-width:700px){.lessons{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.lessons{grid-template-columns:repeat(3,1fr)}}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px}
+.lesson .tag{align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;color:#fff}
+.lesson h3{font-size:1.12rem}
+.lesson .ps-title{color:var(--muted);font-weight:600}
+.lesson p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.lesson button{align-self:flex-start;border:0;background:var(--surface2);color:var(--teal-dark);font-weight:800;border-radius:999px;padding:11px 18px;min-height:44px}
+@media (prefers-color-scheme:dark){.lesson button{color:#3fd6bd}}
+
+/* SPEAKING */
+.words{display:grid;gap:12px;margin-top:24px}
+@media(min-width:700px){.words{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.words{grid-template-columns:repeat(4,1fr)}}
+.word{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.word b.en{font-size:1.3rem}
+.word .pron{color:var(--muted);font-weight:600;font-size:.9rem}
+.word .mean{font-size:1.08rem;font-weight:700;margin-top:4px}
+.word p{margin:8px 0 14px;color:var(--muted);font-size:.92rem}
+.listen{border:0;background:var(--amber);color:#3d2700;font-weight:800;border-radius:999px;padding:11px 18px;min-height:44px;display:inline-flex;gap:8px;align-items:center}
+
+/* TOOLS */
+.tool-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tool-panel{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px;margin-top:14px;box-shadow:var(--shadow)}
+.tool-grid{display:grid;gap:18px}
+@media(min-width:820px){.tool-grid{grid-template-columns:repeat(3,1fr)}}
+.tool h3{font-size:1.05rem;margin-bottom:4px}
+.tool p{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.tool label{display:block;font-weight:700;font-size:.85rem;margin:10px 0 5px}
+.tool input,.tool select{width:100%;border:2px solid var(--line);border-radius:13px;padding:12px 14px;background:var(--bg);min-height:50px;font-size:1rem}
+.tool .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.calc-btn{margin-top:14px;width:100%;border:0;background:var(--teal);color:#fff;font-weight:800;border-radius:999px;padding:13px;min-height:50px}
+.calc-btn:hover{background:var(--teal-dark)}
+.result{margin-top:14px;background:var(--surface2);border-radius:14px;padding:13px 16px;font-weight:700;min-height:52px;overflow-wrap:anywhere}
+.result:empty{display:none}
+.elements{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+@media(min-width:700px){.elements{grid-template-columns:repeat(10,1fr)}}
+.el{border:2px solid var(--line);background:var(--bg);border-radius:13px;padding:9px 2px;text-align:center;min-height:58px}
+.el b{display:block;font-size:1.05rem}
+.el small{color:var(--muted);font-weight:700}
+.el[aria-pressed="true"]{border-color:var(--amber);background:rgba(255,176,32,.16)}
+
+/* QUIZ */
+.quiz-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px;margin-top:24px;box-shadow:var(--shadow)}
+.quiz-progress{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:14px 0 20px}
+.quiz-progress i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s ease;width:0}
+.quiz-q{font-size:1.2rem;font-weight:800}
+.quiz-opts{display:grid;gap:10px;margin-top:18px}
+@media(min-width:700px){.quiz-opts{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:15px;padding:15px 18px;font-weight:700;min-height:54px}
+.opt.right{border-color:var(--good);background:rgba(11,122,75,.13)}
+.opt.wrong{border-color:var(--bad);background:rgba(192,57,43,.1)}
+.quiz-feedback{margin-top:16px;font-weight:700;min-height:28px}
+.quiz-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:700}
+
+/* WHATSAPP */
+.wa-card{background:linear-gradient(145deg,#0b6e3c,#128c4a);color:#fff;border-radius:28px;padding:28px 24px;margin-top:24px;box-shadow:var(--shadow)}
+@media(min-width:860px){.wa-card{padding:40px}}
+.wa-card h2{color:#fff}
+.wa-card .lead{color:#d8f3e2}
+.wa-steps{display:grid;gap:12px;margin:24px 0}
+@media(min-width:760px){.wa-steps{grid-template-columns:repeat(3,1fr)}}
+.wa-step{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:18px}
+.wa-step b.num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#0b6e3c;font-size:1.05rem;margin-bottom:10px}
+.wa-step p{margin:0;color:#e6f7ec;font-size:.95rem}
+.wa-form{display:grid;gap:12px}
+@media(min-width:760px){.wa-form{grid-template-columns:220px 1fr auto;align-items:end}}
+.wa-form label{font-weight:800;font-size:.88rem;display:block;margin-bottom:6px}
+.wa-form select,.wa-form textarea{width:100%;border:0;border-radius:14px;padding:13px 15px;min-height:52px;background:#fff;color:#0b2436;font-size:1rem}
+.wa-form textarea{resize:vertical}
+.btn-white{background:#fff;color:#0b6e3c}
+.wa-number{margin-top:18px;font-weight:700;color:#d8f3e2}
+.wa-number b{color:#fff;font-size:1.1rem;letter-spacing:.03em}
+
+footer{padding:44px 0 10px;text-align:center;color:var(--muted)}
+footer b{color:var(--ink)}
+.fab{position:fixed;right:16px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);z-index:50;
+  display:inline-flex;align-items:center;gap:9px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;
+  padding:14px 20px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.3);min-height:54px}
+
+/* ===== PREMIUM upgrade ===== */
+:root[data-theme="dark"]{--bg:#060f18;--surface:#0e2436;--surface2:#14334a;--ink:#eef7f5;--muted:#a9c0cb;--line:#22465e;--shadow:0 18px 40px rgba(0,0,0,.45)}
+:root[data-theme="light"]{--bg:#eef6f4;--surface:#ffffff;--surface2:#e3f1ed;--ink:#0b2436;--muted:#4d6575;--line:#cfe0da;--shadow:0 18px 40px rgba(7,38,63,.14)}
+:root[data-theme="dark"] a{color:#3fd6bd}
+:root[data-theme="light"] a{color:var(--teal-dark)}
+:root[data-theme="dark"] .eyebrow{color:#3fd6bd}
+:root[data-theme="light"] .eyebrow{color:var(--teal-dark)}
+:root[data-theme="dark"] .chip{color:#3fd6bd}
+:root[data-theme="light"] .chip{color:var(--teal-dark)}
+:root[data-theme="dark"] .lesson button{color:#3fd6bd}
+:root[data-theme="light"] .lesson button{color:var(--teal-dark)}
+.top-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.theme-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-weight:800;border-radius:999px;padding:9px 15px;min-height:42px}
+.theme-btn:hover{background:rgba(255,255,255,.22)}
+.premium-badge{display:inline-flex;gap:8px;align-items:center;background:linear-gradient(92deg,#ffb020,#ffd166);color:#3d2700;font-weight:800;font-size:.84rem;padding:8px 15px;border-radius:999px;box-shadow:0 8px 22px rgba(255,176,32,.35);letter-spacing:.02em}
+.feature-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.feature-strip>span{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#e8f4f1;font-weight:700;font-size:.86rem;padding:8px 13px;border-radius:999px}
+:root[data-theme="dark"] .btn-amber,:root[data-theme="light"] .btn-amber{color:#3d2700}
+:root[data-theme="dark"] .btn-wa,:root[data-theme="light"] .btn-wa,:root[data-theme="dark"] .fab,:root[data-theme="light"] .fab,:root[data-theme="dark"] .msg a.wa-link{color:#fff}
+:root[data-theme="dark"] .btn-white{color:#0b6e3c}
+.feature-strip i{width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
+.chat-tabs{display:flex;gap:8px;padding:14px 16px 0;flex-wrap:wrap}
+.chat-tab{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:800;min-height:42px}
+.chat-tab[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chat-tab .count{background:var(--amber);color:#3d2700;border-radius:999px;padding:1px 8px;font-size:.78rem;margin-left:5px}
+.side-panel{padding:18px 16px 20px}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.side-head h3{font-size:1.08rem}
+.side-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:800;min-height:40px;font-size:.9rem}
+.small-btn:hover{border-color:var(--teal)}
+.side-note{color:var(--muted);font-size:.9rem;margin:4px 0 14px}
+.history-list,.saved-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.history-item,.saved-item{border:1px solid var(--line);background:var(--bg);border-radius:15px;padding:13px 15px}
+.history-item button.q{border:0;background:none;padding:0;text-align:left;font-weight:800;color:var(--ink);font-size:.98rem;overflow-wrap:anywhere}
+.history-meta{color:var(--muted);font-size:.8rem;font-weight:700;margin-top:3px}
+.saved-item p{margin:0 0 10px;overflow-wrap:anywhere;font-size:.95rem;white-space:pre-wrap}
+.empty-note{color:var(--muted);font-weight:600;border:1.5px dashed var(--line);border-radius:15px;padding:18px;text-align:center}
+.msg-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.action-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:.83rem;min-height:36px}
+.action-btn:hover{border-color:var(--teal)}
+.action-btn.on{background:var(--amber);border-color:var(--amber);color:#3d2700}
+.mic-btn{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--surface2);color:var(--ink);display:grid;place-items:center}
+.mic-btn.listening{background:#c0392b;border-color:#c0392b;color:#fff;animation:micpulse 1.1s ease-in-out infinite}
+@keyframes micpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px);z-index:80;background:var(--navy);color:#fff;font-weight:800;padding:13px 22px;border-radius:999px;box-shadow:0 16px 36px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.practice-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.word-actions{display:flex;flex-wrap:wrap;gap:8px}
+.save-word{border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;border-radius:999px;padding:10px 16px;min-height:44px}
+.save-word.on{background:var(--amber);border-color:var(--amber);color:#3d2700}
+/* ===== ChatGPT-style premium app: old chats sidebar ===== */
+.premium-app{display:grid;grid-template-columns:1fr;min-height:640px}
+@media(min-width:920px){.premium-app{grid-template-columns:300px 1fr}}
+.chat-sidebar{background:var(--navy);color:#e8f4f1;padding:16px 14px;display:none;flex-direction:column;gap:12px;min-height:0}
+.chat-sidebar.open{display:flex}
+@media(min-width:920px){.chat-sidebar{display:flex;max-height:820px}}
+.new-chat-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;background:var(--amber);color:#3d2700;font-weight:800;border-radius:14px;padding:14px;min-height:52px;font-size:1rem}
+.new-chat-btn:hover{background:#ffc14d}
+.chat-search{width:100%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:12px 14px;min-height:48px}
+.chat-search::placeholder{color:#bcd6e2}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sidebar-head b{font-size:.92rem;letter-spacing:.02em}
+.sidebar-head .count{background:var(--amber);color:#3d2700;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:800}
+.clear-all-btn{border:0;background:transparent;color:#bcd6e2;font-weight:700;font-size:.85rem;padding:6px 4px}
+.clear-all-btn:hover{color:#fff}
+.old-chats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto;flex:1;min-height:120px;max-height:420px}
+@media(min-width:920px){.old-chats{max-height:none}}
+.old-group{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8fb4c6;padding:10px 8px 2px}
+.old-chat{border-radius:13px;padding:11px 12px;background:rgba(255,255,255,.05);border:1px solid transparent}
+.old-chat.active{background:rgba(255,255,255,.14);border-color:rgba(255,176,32,.65)}
+.old-chat-main{border:0;background:none;color:#fff;text-align:left;width:100%;padding:0;display:block}
+.old-chat-title{font-weight:800;font-size:.95rem;overflow-wrap:anywhere;display:block}
+.old-chat-preview{color:#bcd6e2;font-size:.83rem;display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.old-chat-meta{color:#8fb4c6;font-size:.76rem;font-weight:700;display:block;margin-top:4px}
+.old-chat-actions{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.mini-btn{border:1px solid rgba(255,255,255,.3);background:transparent;color:#e8f4f1;border-radius:999px;padding:5px 11px;font-weight:700;font-size:.78rem;min-height:32px}
+.mini-btn:hover{background:rgba(255,255,255,.16)}
+.mini-btn.on{background:var(--amber);border-color:var(--amber);color:#3d2700}
+.rename-input{width:100%;border:2px solid var(--amber);border-radius:9px;padding:8px 10px;background:#fff;color:#0b2436;font-weight:700}
+.sidebar-empty{color:#bcd6e2;border:1.5px dashed rgba(255,255,255,.35);border-radius:13px;padding:16px;text-align:center;font-weight:600;font-size:.9rem}
+.sidebar-foot{border-top:1px solid rgba(255,255,255,.18);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.sidebar-foot .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.side-tool{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:11px;padding:11px 8px;font-weight:800;min-height:46px;font-size:.88rem}
+.side-tool:hover{background:rgba(255,255,255,.17)}
+.sidebar-note{color:#9fc2d4;font-size:.79rem;margin:0;line-height:1.45}
+.chat-main{display:flex;flex-direction:column;min-width:0;min-height:640px}
+@media(min-width:920px){.chat-main{max-height:820px}}
+.chat-topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.old-toggle{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:800;min-height:42px}
+@media(min-width:920px){.old-toggle{display:none}}
+.chat-title-wrap{flex:1;min-width:140px}
+.chat-title-wrap b{display:block;font-size:1.02rem;overflow-wrap:anywhere;line-height:1.25}
+.chat-title-wrap span{color:var(--muted);font-size:.82rem;font-weight:700}
+.mode-switch{display:flex;background:var(--surface2);border-radius:999px;padding:3px;flex-wrap:wrap}
+.mode-switch button{border:0;background:transparent;color:var(--ink);font-weight:800;padding:8px 13px;border-radius:999px;min-height:38px;font-size:.88rem}
+.mode-switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.top-icon-btn{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:800;min-height:42px;font-size:.88rem}
+.top-icon-btn:hover{border-color:var(--teal)}
+.empty-state{padding:30px 20px 8px;text-align:center}
+.empty-state .big-mark{width:58px;height:58px;border-radius:18px;background:var(--amber);display:grid;place-items:center;margin:0 auto 14px}
+.empty-state h3{font-size:clamp(1.35rem,4vw,1.8rem);font-weight:800;letter-spacing:-.02em}
+.empty-state p{color:var(--muted);max-width:30rem;margin:9px auto 0}
+.suggest-grid{display:grid;gap:10px;padding:20px 16px 6px;text-align:left}
+@media(min-width:700px){.suggest-grid{grid-template-columns:1fr 1fr}}
+.suggest{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:15px 17px;text-align:left;min-height:64px}
+.suggest:hover{border-color:var(--teal)}
+.suggest b{display:block;font-size:.98rem}
+.suggest span{color:var(--muted);font-size:.87rem;font-weight:600}
+.premium-app .chat-log{flex:1;max-height:none;min-height:220px;font-size:var(--chat-font,16px)}
+.msg{animation:msgin .28s ease}
+@keyframes msgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg .msg-time{display:block;font-size:.72rem;opacity:.6;font-weight:700;margin-top:7px}
+.msg.me .msg-actions{border-top-color:rgba(255,255,255,.3)}
+.msg.me .action-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.typing{display:inline-flex;gap:5px;align-items:center;padding:4px 2px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:tblink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tblink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.composer-wrap{padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),0px));border-top:1px solid var(--line);background:var(--surface)}
+.composer{display:flex;gap:9px;align-items:flex-end;border:2px solid var(--line);border-radius:24px;padding:8px;background:var(--bg)}
+.composer:focus-within{border-color:var(--teal);outline:3px solid rgba(11,155,132,.25)}
+.composer textarea{flex:1;min-width:0;border:0;background:transparent;resize:none;padding:11px 12px;font-size:1rem;max-height:140px;line-height:1.45}
+.composer textarea:focus{outline:none}
+.send-btn{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center}
+.send-btn:hover{background:var(--teal-dark)}
+.composer-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;font-weight:600;margin-top:8px;padding:0 4px}
+.toast button{border:0;background:var(--amber);color:#3d2700;font-weight:800;border-radius:999px;padding:5px 14px;margin-left:10px;min-height:34px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2l1.8 5.6L19 9l-5.2 1.4L12 16l-1.8-5.6L5 9l5.2-1.4L12 2z" fill="#07263f"/><circle cx="19" cy="17" r="2.4" fill="#07263f"/><circle cx="5" cy="18" r="1.7" fill="#07263f"/></svg>
+          </span>
+          Luq&nbsp;AI
+        </div>
+        <div class="top-controls">
+        <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" aria-label="Dark mode on or off"></button>
+        <div class="lang-toggle" role="group" aria-label="Language / ژبه">
+          <button type="button" id="lang-en" aria-pressed="true">English</button>
+          <button type="button" id="lang-ps" class="ps" aria-pressed="false">پښتو</button>
+        </div>
+        </div>
+      </div>
+
+      <span class="premium-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-en="PREMIUM — ALL FEATURES FREE • no sign-up, no payment" data-ps="پریمیم — ټولې ځانګړتیاوې وړیا • نوم لیکنه نشته، پیسې نشته">PREMIUM — ALL FEATURES FREE • no sign-up, no payment</span>
+      </span>
+
+      <h1><span data-en="Ask. Learn." data-ps="پوښتنه وکړه. زده کړه.">Ask. Learn.</span><br><span class="hl" data-en="Speak English." data-ps="انګلیسي خبرې وکړه.">Speak English.</span></h1>
+      <div class="ps-line ps" dir="rtl" lang="ps">پوښتنه وکړه، زده کړه، انګلیسي خبرې وکړه</div>
+
+      <p class="sub" data-en="Luq AI Premium helps you in Pashto and English: English speaking, Math, Physics and Chemistry — old chats sidebar, new chat, search, pin, rename, export/import, Premium, Fast and Study modes, voice, dark mode, saved answers and practice. Every premium feature is free for every student."
+         data-ps="Luq AI په پښتو او انګلیسي کې مرسته کوي: انګلیسي خبرې، ریاضي، فزیک او کیمیا — په ساده ټکو، ګام په ګام، د هر زده کوونکي لپاره وړیا.">
+        Luq AI Premium helps you in Pashto and English: English speaking, Math, Physics and Chemistry — old chats sidebar, new chat, search, pin, rename, export/import, Premium, Fast and Study modes, voice, dark mode, saved answers and practice. Every premium feature is free for every student.</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="#ask">
+          <span data-en="Start asking — free" data-ps="پوښتنه پیل کړه — وړیا">Start asking — free</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-wa" href="#whatsapp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+          <span data-en="WhatsApp help" data-ps="د واټساپ مرسته">WhatsApp help</span>
+        </a>
+      </div>
+
+
+      <div class="feature-strip" aria-label="Premium features, all free">
+        <span><i></i><span data-en="Old chats sidebar" data-ps="زاړه خبرې">Old chats sidebar</span></span>
+        <span><i></i><span data-en="New chat + search + pin + rename" data-ps="نوې خبرې + لټون + پن">New chat + search + pin + rename</span></span>
+        <span><i></i><span data-en="Export / import chats" data-ps="خبرې ډاونلوډ / راوړه">Export / import chats</span></span>
+        <span><i></i><span data-en="Premium / Fast / Study modes" data-ps="پریمیم / چټک / زده کړه">Premium / Fast / Study modes</span></span>
+        <span><i></i><span data-en="Regenerate + practice" data-ps="بیا ځواب + تمرین">Regenerate + practice</span></span>
+        <span><i></i><span data-en="Copy answers" data-ps="ځوابونه کاپي کړه">Copy answers</span></span>
+        <span><i></i><span data-en="Voice speak + voice ask" data-ps="غږ واوره + په غږ وپوښته">Voice speak + voice ask</span></span>
+        <span><i></i><span data-en="Dark mode" data-ps="تیاره بڼه">Dark mode</span></span>
+        <span><i></i><span data-en="Saved answers" data-ps="خوندي ځوابونه">Saved answers</span></span>
+        <span><i></i><span data-en="Practice quiz" data-ps="تمریني ازموینه">Practice quiz</span></span>
+        <span><i></i><span data-en="Edit question + Good / Not good" data-ps="پوښتنه سم کړه">Edit question + Good / Not good</span></span>
+        <span><i></i><span data-en="Typing indicator + text size" data-ps="د متن اندازه">Typing indicator + text size</span></span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>5</b><span data-en="subjects" data-ps="مضمونونه">subjects</span></div>
+        <div class="stat"><b>2</b><span data-en="languages: Pashto + English" data-ps="ژبې: پښتو + انګلیسي">languages: Pashto + English</span></div>
+        <div class="stat"><b>12</b><span data-en="premium features — all free" data-ps="پریمیم ځانګړتیاوې — ټولې وړیا">premium features — all free</span></div>
+        <div class="stat"><b>0</b><span data-en="Afghani — always free" data-ps="افغانۍ — تل وړیا">Afghani — always free</span></div>
+      </div>
+    </div>
+
+    <div class="hero-img" aria-hidden="true" style="display:grid;place-items:center;min-height:180px;background:linear-gradient(145deg,#0a3556,#0b9b84);border-radius:26px"><svg width="110" height="110" viewBox="0 0 24 24" fill="none"><path d="M12 2l1.8 5.6L19 9l-5.2 1.4L12 16l-1.8-5.6L5 9l5.2-1.4L12 2z" fill="#ffb020"/><circle cx="19" cy="17" r="2.4" fill="#ffb020"/><circle cx="5" cy="18" r="1.7" fill="#fff"/></svg></div></div></header>
+
+<main class="wrap">
+
+  <!-- SUBJECTS -->
+  <section aria-labelledby="subjects-h">
+    <span class="eyebrow" data-en="Choose your subject" data-ps="خپل مضمون وټاکه">Choose your subject</span>
+    <h2 id="subjects-h" data-en="What do you want to learn today?" data-ps="نن څه زده کول غواړې؟">What do you want to learn today?</h2>
+    <div class="subjects" id="subject-cards"></div>
+  </section>
+
+  <!-- ASK -->
+  <section id="ask" aria-labelledby="ask-h">
+    <span class="eyebrow" data-en="Ask Luq AI" data-ps="له Luq AI څخه وپوښته">Ask Luq AI</span>
+    <h2 id="ask-h" data-en="Premium chat with old chats — all free" data-ps="خپله پوښتنه ولیکه. ساده ځواب واخله.">Premium chat with old chats — all free</h2>
+    <p class="lead" data-en="Write in English or Pashto. Example: “What is gravity?” or “Solve 25 × 4 + 10”. If Luq AI does not know your question yet, you can send the same question free on WhatsApp."
+       data-ps="په انګلیسي یا پښتو ولیکه. بېلګه: «جاذبه څه ده؟» که Luq AI ځواب ونه لري، هماغه پوښتنه په وړیا ډول په واټساپ لېږلی شې.">
+       Write in English or Pashto. Example: “What is gravity?” or “Solve 25 × 4 + 10”. If Luq AI does not know your question yet, you can send the same question free on WhatsApp.</p>
+
+    <div class="chat-card premium-app" id="chat-app">
+      <aside class="chat-sidebar" id="chat-sidebar" aria-label="Old chats">
+        <button type="button" class="new-chat-btn" id="new-chat-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <span data-en="New chat" data-ps="نوې خبرې">New chat</span>
+        </button>
+        <label style="position:absolute;left:-9999px" for="chat-search">Search old chats</label>
+        <input class="chat-search" id="chat-search" type="search" autocomplete="off" placeholder="Search old chats…">
+        <div class="sidebar-head">
+          <b><span data-en="Old chats" data-ps="زاړه خبرې">Old chats</span> <span class="count" id="old-count">0</span></b>
+          <button type="button" class="clear-all-btn" id="clear-all-chats" data-en="Clear all" data-ps="ټول پاک کړه">Clear all</button>
+        </div>
+        <ul class="old-chats" id="old-chats"></ul>
+        <div class="sidebar-empty" id="old-empty" hidden data-en="No old chats found. Start a new chat." data-ps="زاړه خبرې ونه موندل شوې. نوې خبرې پیل کړه.">No old chats found. Start a new chat.</div>
+        <div class="sidebar-foot">
+          <button type="button" class="side-tool" id="saved-toggle"><span data-en="Saved answers" data-ps="خوندي ځوابونه">Saved answers</span> (<span id="saved-count">0</span>)</button>
+          <div class="row2">
+            <button type="button" class="side-tool" id="export-chats" data-en="Export chats" data-ps="خبرې ډاونلوډ کړه">Export chats</button>
+            <button type="button" class="side-tool" id="import-chats" data-en="Import chats" data-ps="خبرې راوړه">Import chats</button>
+          </div>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+          <p class="sidebar-note" data-en="Old chats are saved automatically on this phone/browser. Export is your backup file — Import brings chats back any time."
+             data-ps="زاړه خبرې په دې موبایل/براوزر کې خپله خوندي کېږي. ډاونلوډ ستا بیک اپ دی — بیا یې هر وخت راوړلی شې.">Old chats are saved automatically on this phone/browser. Export is your backup file — Import brings chats back any time.</p>
+        </div>
+      </aside>
+
+      <div class="chat-main">
+        <div class="chat-topbar">
+          <button type="button" class="old-toggle" id="old-toggle" aria-expanded="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <span data-en="Old chats" data-ps="زاړه خبرې">Old chats</span> (<span id="old-count-m">0</span>)
+          </button>
+          <div class="chat-title-wrap">
+            <b id="active-chat-title">New chat</b>
+            <span id="active-chat-meta">Luq AI Premium • free</span>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Answer mode">
+            <button type="button" data-mode="premium" aria-pressed="true" data-en="Premium" data-ps="پریمیم">Premium</button>
+            <button type="button" data-mode="fast" aria-pressed="false" data-en="Fast" data-ps="چټک">Fast</button>
+            <button type="button" data-mode="study" aria-pressed="false" data-en="Study" data-ps="زده کړه">Study</button>
+          </div>
+          <button type="button" class="top-icon-btn" id="font-btn" aria-label="Bigger text">A+</button>
+          <button type="button" class="top-icon-btn" id="download-chat" data-en="Download chat" data-ps="خبرې ډاونلوډ کړه">Download chat</button>
+        </div>
+
+        <div id="panel-chat" style="display:flex;flex-direction:column;flex:1;min-height:0">
+          <div class="pills" id="chat-pills" role="group" aria-label="Subject"></div>
+          <div class="empty-state" id="empty-state">
+            <span class="big-mark" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 2l1.8 5.6L19 9l-5.2 1.4L12 16l-1.8-5.6L5 9l5.2-1.4L12 2z" fill="#07263f"/><circle cx="19" cy="17" r="2.4" fill="#07263f"/><circle cx="5" cy="18" r="1.7" fill="#07263f"/></svg>
+            </span>
+            <h3 data-en="Assalamu alaikum! What do you want to learn?" data-ps="السلام علیکم! څه زده کول غواړې؟">Assalamu alaikum! What do you want to learn?</h3>
+            <p data-en="Ask in English or Pashto. Your chats stay in Old chats on the side, like a premium chat app — pin, rename, search and reopen them any time. All free."
+               data-ps="په انګلیسي یا پښتو وپوښته. خبرې دې په زاړه خبرو کې پاتې کېږي — هر وخت یې بیا خلاصولی شې. هر څه وړیا دي.">Ask in English or Pashto. Your chats stay in Old chats on the side, like a premium chat app — pin, rename, search and reopen them any time. All free.</p>
+            <div class="suggest-grid" id="suggest-grid"></div>
+          </div>
+          <div class="chat-log" id="chat-log" aria-live="polite"></div>
+          <div class="chips" id="quick-chips" aria-label="Example questions"></div>
+          <div class="composer-wrap">
+            <form class="composer" id="chat-form">
+              <label style="position:absolute;left:-9999px" for="chat-input">Your question</label>
+              <textarea id="chat-input" rows="1" autocomplete="off" maxlength="2000"
+                placeholder="Message Luq AI… English / پښتو"></textarea>
+              <button type="button" class="mic-btn" id="mic-btn" aria-label="Ask with your voice" title="Ask with your voice">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </button>
+              <button class="send-btn" type="submit" aria-label="Send question" title="Send">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+            <div class="composer-meta">
+              <span data-en="Enter = send • Shift + Enter = new line • Mic = voice ask" data-ps="Enter = ولېږه • مایک = په غږ وپوښته">Enter = send • Shift + Enter = new line • Mic = voice ask</span>
+              <span id="char-count">0 / 2000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-panel" id="panel-saved" hidden style="overflow-y:auto">
+          <div class="side-head">
+            <h3 data-en="Saved answers" data-ps="خوندي ځوابونه">Saved answers</h3>
+            <div class="side-actions">
+              <button type="button" class="small-btn" id="saved-download" data-en="Download all" data-ps="ټول ډاونلوډ کړه">Download all</button>
+              <button type="button" class="small-btn" id="saved-clear" data-en="Clear all" data-ps="ټول پاک کړه">Clear all</button>
+              <button type="button" class="small-btn" id="saved-back" data-en="Back to chat" data-ps="خبرو ته ستون شه">Back to chat</button>
+            </div>
+          </div>
+          <p class="side-note" data-en="Tap Save under any answer or word and it stays here. Download all to keep them forever."
+             data-ps="د هر ځواب یا ټکي لاندې «خوندي کړه» ټک کړه، دلته به پاتې شي. د تل لپاره یې ډاونلوډ کړه.">Tap Save under any answer or word and it stays here. Download all to keep them forever.</p>
+          <ul class="saved-list" id="saved-list"></ul>
+          <div class="empty-note" id="saved-empty" data-en="Nothing saved yet. Tap Save under a good answer." data-ps="لا څه خوندي نه دي. د ښه ځواب لاندې خوندي کړه ټک کړه.">Nothing saved yet. Tap Save under a good answer.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESSONS -->
+  <section id="lessons" aria-labelledby="lessons-h">
+    <span class="eyebrow" data-en="Free lessons" data-ps="وړیا درسونه">Free lessons</span>
+    <h2 id="lessons-h" data-en="Short lessons, simple words" data-ps="لنډ درسونه، ساده ټکي">Short lessons, simple words</h2>
+    <p class="lead" data-en="Tap a lesson and Luq AI will teach it to you in the ask box above — in English and Pashto."
+       data-ps="په یوه درس ټک وکړه، Luq AI به یې په پورتني بکس کې په انګلیسي او پښتو در زده کړي.">
+       Tap a lesson and Luq AI will teach it to you in the ask box above — in English and Pashto.</p>
+    <div class="lessons" id="lesson-grid"></div>
+  </section>
+
+  <!-- SPEAKING -->
+  <section id="speaking" aria-labelledby="speaking-h">
+    <span class="eyebrow" data-en="English speaking" data-ps="انګلیسي خبرې">English speaking</span>
+    <h2 id="speaking-h" data-en="Words to speak with confidence" data-ps="په باور سره د خبرو ټکي">Words to speak with confidence</h2>
+    <p class="lead" data-en="Tap Listen, hear the word, then say it out loud 3 times. Speaking every day is the secret."
+       data-ps="«واوره» ټک کړه، ټکی واوره، بیا یې ۳ ځله په لوړ غږ ووایه. هره ورځ خبرې کول راز دی.">
+       Tap Listen, hear the word, then say it out loud 3 times. Speaking every day is the secret.</p>
+    <div class="words" id="word-grid"></div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools" aria-labelledby="tools-h">
+    <span class="eyebrow" data-en="Free tools" data-ps="وړیا وسایل">Free tools</span>
+    <h2 id="tools-h" data-en="Calculators for Math, Physics &amp; Chemistry" data-ps="د ریاضي، فزیک او کیمیا حساب کوونکي">Calculators for Math, Physics &amp; Chemistry</h2>
+
+    <div class="tool-tabs pills" style="padding:0" role="group" aria-label="Tool subject">
+      <button type="button" class="pill" data-tool="math" aria-pressed="true">Math • <span class="ps">ریاضي</span></button>
+      <button type="button" class="pill" data-tool="physics" aria-pressed="false">Physics • <span class="ps">فزیک</span></button>
+      <button type="button" class="pill" data-tool="chemistry" aria-pressed="false">Chemistry • <span class="ps">کیمیا</span></button>
+    </div>
+
+    <!-- MATH -->
+    <div class="tool-panel" id="panel-math">
+      <div class="tool-grid">
+        <div class="tool">
+          <h3>Calculator</h3>
+          <p>Write any sum. Use + − × ÷ and brackets ( ).</p>
+          <label for="calc-expr">Your sum</label>
+          <input id="calc-expr" type="text" inputmode="text" placeholder="e.g. (12 + 8) × 5 ÷ 4">
+          <button type="button" class="calc-btn" id="calc-go">Calculate</button>
+          <div class="result" id="calc-result" aria-live="polite"></div>
+        </div>
+        <div class="tool">
+          <h3>Quadratic equation</h3>
+          <p>Solve ax² + bx + c = 0.</p>
+          <div class="row">
+            <div><label for="q-a">a</label><input id="q-a" type="number" value="1"></div>
+            <div><label for="q-b">b</label><input id="q-b" type="number" value="-5"></div>
+            <div><label for="q-c">c</label><input id="q-c" type="number" value="6"></div>
+          </div>
+          <button type="button" class="calc-btn" id="quad-go">Solve</button>
+          <div class="result" id="quad-result" aria-live="polite"></div>
+        </div>
+        <div class="tool">
+          <h3>Percentage</h3>
+          <p>What percent is one number of another?</p>
+          <label for="pct-part">Part</label>
+          <input id="pct-part" type="number" placeholder="e.g. 45">
+          <label for="pct-whole">Whole</label>
+          <input id="pct-whole" type="number" placeholder="e.g. 60">
+          <button type="button" class="calc-btn" id="pct-go">Calculate %</button>
+          <div class="result" id="pct-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHYSICS -->
+    <div class="tool-panel" id="panel-physics" hidden>
+      <div class="tool-grid">
+        <div class="tool">
+          <h3>Speed</h3>
+          <p>Speed = distance ÷ time</p>
+          <label for="sp-d">Distance (metres)</label>
+          <input id="sp-d" type="number" placeholder="e.g. 100">
+          <label for="sp-t">Time (seconds)</label>
+          <input id="sp-t" type="number" placeholder="e.g. 20">
+          <button type="button" class="calc-btn" id="speed-go">Calculate speed</button>
+          <div class="result" id="speed-result" aria-live="polite"></div>
+        </div>
+        <div class="tool">
+          <h3>Force — Newton’s 2nd law</h3>
+          <p>Force = mass × acceleration (F = m × a)</p>
+          <label for="f-m">Mass (kg)</label>
+          <input id="f-m" type="number" placeholder="e.g. 10">
+          <label for="f-a">Acceleration (m/s²)</label>
+          <input id="f-a" type="number" placeholder="e.g. 3">
+          <button type="button" class="calc-btn" id="force-go">Calculate force</button>
+          <div class="result" id="force-result" aria-live="polite"></div>
+        </div>
+        <div class="tool">
+          <h3>Electricity — Ohm’s law</h3>
+          <p>Voltage = current × resistance (V = I × R)</p>
+          <label for="o-i">Current I (amps)</label>
+          <input id="o-i" type="number" placeholder="e.g. 2">
+          <label for="o-r">Resistance R (ohms Ω)</label>
+          <input id="o-r" type="number" placeholder="e.g. 6">
+          <button type="button" class="calc-btn" id="ohm-go">Calculate voltage</button>
+          <div class="result" id="ohm-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHEMISTRY -->
+    <div class="tool-panel" id="panel-chemistry" hidden>
+      <div class="tool">
+        <h3>First 20 elements — tap one</h3>
+        <p>Learn the symbol, name and atomic number.</p>
+        <div class="elements" id="element-grid"></div>
+        <div class="result" id="element-result" aria-live="polite">Tap an element above. Example: H = Hydrogen, number 1.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" aria-labelledby="quiz-h">
+    <span class="eyebrow" data-en="Test yourself" data-ps="ځان وازمایه">Test yourself</span>
+    <h2 id="quiz-h" data-en="Practice quiz — choose a subject" data-ps="تمریني ازموینه — مضمون وټاکه">Practice quiz — choose a subject</h2>
+    <p class="lead" data-en="Practice English, Pashto, Math, Physics and Chemistry. Every answer explains why. See your score and best streak at the end."
+       data-ps="انګلیسي، ریاضي، فزیک او کیمیا یو ځای. په پای کې خپله نمره وګوره.">
+       Practice English, Pashto, Math, Physics and Chemistry. Every answer explains why. See your score and best streak at the end.</p>
+    <div class="practice-filters" id="quiz-filters" role="group" aria-label="Practice subject"></div>
+    <div class="quiz-card">
+      <div class="quiz-meta"><span id="quiz-count">Question 1 of 10</span><span id="quiz-score">Score: 0</span><span id="quiz-streak">Streak: 0</span></div>
+      <div class="quiz-progress"><i id="quiz-bar"></i></div>
+      <div class="quiz-q" id="quiz-q"></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+      <button type="button" class="btn btn-amber" id="quiz-next" hidden>Next question</button>
+      <button type="button" class="btn btn-ghost" id="quiz-restart" hidden>Play again</button>
+    </div>
+  </section>
+
+  <!-- WHATSAPP -->
+  <section id="whatsapp" aria-labelledby="wa-h">
+    <div class="wa-card">
+      <span class="eyebrow" style="color:#b9f2cd">WhatsApp • <span class="ps">واټساپ</span></span>
+      <h2 id="wa-h" data-en="Ask on WhatsApp — free" data-ps="په واټساپ وپوښته — وړیا">Ask on WhatsApp — free</h2>
+      <p class="lead" data-en="Your question is hard? Send it on WhatsApp and learn step by step in Pashto or English."
+         data-ps="پوښتنه دې سخته ده؟ په واټساپ یې ولېږه او ګام په ګام په پښتو یا انګلیسي زده کړه.">
+         Your question is hard? Send it on WhatsApp and learn step by step in Pashto or English.</p>
+
+      <div class="wa-steps">
+        <div class="wa-step"><b class="num">1</b><p><strong>Choose subject</strong><br><span class="ps" dir="rtl" lang="ps">مضمون وټاکه</span></p></div>
+        <div class="wa-step"><b class="num">2</b><p><strong>Write your question</strong><br><span class="ps" dir="rtl" lang="ps">خپله پوښتنه ولیکه</span></p></div>
+        <div class="wa-step"><b class="num">3</b><p><strong>Tap the button — WhatsApp opens</strong><br><span class="ps" dir="rtl" lang="ps">تڼۍ ټک کړه — واټساپ به خلاص شي</span></p></div>
+      </div>
+
+      <form class="wa-form" id="wa-form">
+        <div>
+          <label for="wa-subject" data-en="Subject" data-ps="مضمون">Subject</label>
+          <select id="wa-subject">
+            <option>English</option><option>Pashto</option><option>Math</option>
+            <option>Physics</option><option>Chemistry</option><option>Other / بل</option>
+          </select>
+        </div>
+        <div>
+          <label for="wa-question" data-en="Your question" data-ps="ستا پوښتنه">Your question</label>
+          <textarea id="wa-question" rows="2" placeholder="e.g. Please teach me fractions in Pashto"></textarea>
+        </div>
+        <button class="btn btn-white" type="submit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+          <span data-en="Open WhatsApp" data-ps="واټساپ خلاص کړه">Open WhatsApp</span>
+        </button>
+      </form>
+      <p class="wa-number"><span data-en="WhatsApp number:" data-ps="د واټساپ شمېره:">WhatsApp number:</span> <b dir="ltr">0778 304 146</b></p>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Luq AI</b> — <span data-en="free learning for every student. Created by Luqman Hakim Weyar." data-ps="د هر زده کوونکي لپاره وړیا زده کړه. جوړوونکی: لقمان حکیم ویار.">free learning for every student. Created by Luqman Hakim Weyar.</span><br>
+    <span class="ps" dir="rtl" lang="ps">هره ورځ لږ زده کړه، هره ورځ مخکې لاړ شه.</span><br>
+    <a href="https://luqmanweyar.github.io" target="_blank" rel="noopener">luqmanweyar.github.io</a> — English &amp; Kankor apps</p>
+  </footer>
+</main>
+
+<a class="fab" id="fab-wa" href="https://wa.me/93778304146?text=Assalamu%20alaikum!%20I%20have%20a%20question%20for%20Luq%20AI." target="_blank" rel="noopener" aria-label="Ask free on WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+  <span data-en="WhatsApp — free" data-ps="واټساپ — وړیا">WhatsApp — free</span>
+</a>
+
+<script>
+"use strict";
+var WA_NUMBER = "93778304146";
+function waLink(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text).replace(/'/g, "%27"); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(n){ if(!isFinite(n)) return "—"; var r = Math.round(n*10000)/10000; return String(r); }
+
+/* ---------- PREMIUM: toast, copy, voice speak, download, dark, history, saved ---------- */
+var toastEl = document.createElement("div");
+toastEl.className = "toast"; toastEl.setAttribute("role","status");
+document.body.appendChild(toastEl);
+var toastTimer = null;
+function toast(msg, actionLabel, actionFn){
+  toastEl.innerHTML = "";
+  var span = document.createElement("span"); span.textContent = msg;
+  toastEl.appendChild(span);
+  if(actionLabel && actionFn){
+    var b = document.createElement("button"); b.type = "button"; b.textContent = actionLabel;
+    b.addEventListener("click", function(){
+      toastEl.classList.remove("show"); actionFn();
+    });
+    toastEl.appendChild(b);
+  }
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, actionLabel ? 6000 : 2400);
+}
+function plainText(html){
+  var d = document.createElement("div"); d.innerHTML = html;
+  return (d.textContent || "").replace(/\s+/g," ").trim();
+}
+function copyText(text){
+  function done(){ toast(lang==="ps" ? "کاپي شو ✓" : "Copied ✓"); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ toast("Copy: " + text.slice(0,60)); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+var speakingBtn = null;
+function speakText(text, btn){
+  if(!("speechSynthesis" in window)){ toast(lang==="ps" ? "په دې موبایل کې غږ نشته" : "Voice is not available on this device"); return; }
+  if(speakingBtn === btn && window.speechSynthesis.speaking){
+    window.speechSynthesis.cancel();
+    btn.classList.remove("on"); speakingBtn = null; return;
+  }
+  window.speechSynthesis.cancel();
+  if(speakingBtn) speakingBtn.classList.remove("on");
+  var clean = text.replace(/[؀-ۿݐ-ݿ]/g," ").replace(/\s+/g," ").trim();
+  if(!clean){ toast(lang==="ps" ? "د ویلو لپاره انګلیسي متن نشته" : "No English text to speak here"); return; }
+  var u = new SpeechSynthesisUtterance(clean.slice(0, 600));
+  u.lang = "en-US"; u.rate = 0.88;
+  speakingBtn = btn; if(btn) btn.classList.add("on");
+  u.onend = u.onerror = function(){ if(btn) btn.classList.remove("on"); if(speakingBtn===btn) speakingBtn = null; };
+  window.speechSynthesis.speak(u);
+}
+function downloadText(filename, text){
+  var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast(lang==="ps" ? "ډاونلوډ شو ✓" : "Downloaded ✓");
+}
+/* dark mode */
+function effectiveDark(){
+  var t = document.documentElement.getAttribute("data-theme");
+  if(t) return t === "dark";
+  return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function updateThemeBtn(){
+  var btn = document.getElementById("theme-btn");
+  if(!btn) return;
+  var dark = effectiveDark();
+  btn.setAttribute("aria-pressed", dark ? "true" : "false");
+  btn.innerHTML = dark
+    ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' + (lang==="ps" ? "روښانه" : "Light")
+    : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="currentColor"/></svg>' + (lang==="ps" ? "تیاره" : "Dark");
+}
+document.getElementById("theme-btn").addEventListener("click", function(){
+  var next = effectiveDark() ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  updateThemeBtn();
+  toast(next==="dark" ? (lang==="ps" ? "تیاره بڼه روښانه شوه" : "Dark mode on") : (lang==="ps" ? "روښانه بڼه" : "Light mode on"));
+});
+updateThemeBtn();
+/* old chats (like a premium chat app) + saved answers */
+var chats = [];
+var activeChatId = null;
+var chatSeq = 0;
+var answerMode = "premium";
+var savedItems = [];
+function updateCounts(){
+  var sc = document.getElementById("saved-count");
+  if(sc) sc.textContent = savedItems.length;
+  var n = chats.filter(function(c){ return c.messages.length > 0; }).length;
+  var oc = document.getElementById("old-count"); if(oc) oc.textContent = n;
+  var om = document.getElementById("old-count-m"); if(om) om.textContent = n;
+}
+function timeFmt(ts){
+  return new Date(ts).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+}
+function dateGroup(ts){
+  var d = new Date(ts), now = new Date();
+  var day = function(x){ return x.getFullYear()+"-"+x.getMonth()+"-"+x.getDate(); };
+  var yesterday = new Date(now.getTime() - 86400000);
+  if(day(d) === day(now)) return lang==="ps" ? "نن" : "Today";
+  if(day(d) === day(yesterday)) return lang==="ps" ? "پرون" : "Yesterday";
+  return d.toLocaleDateString([], {day:"numeric", month:"short", year:"numeric"});
+}
+function activeChat(){
+  for(var i=0;i<chats.length;i++) if(chats[i].id === activeChatId) return chats[i];
+  return null;
+}
+function chatPreview(c){
+  for(var i=c.messages.length-1;i>=0;i--){
+    if(c.messages[i].who === "me") return c.messages[i].text;
+  }
+  return c.messages.length ? c.messages[c.messages.length-1].text : "";
+}
+function renderOldChats(){
+  var list = document.getElementById("old-chats");
+  if(!list) return;
+  var query = (document.getElementById("chat-search").value || "").toLowerCase().trim();
+  list.innerHTML = "";
+  var visible = chats.filter(function(c){
+    if(!c.messages.length) return false;
+    if(!query) return true;
+    if(c.title.toLowerCase().indexOf(query) !== -1) return true;
+    return c.messages.some(function(m){ return m.text.toLowerCase().indexOf(query) !== -1; });
+  }).sort(function(a,b){
+    if(a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+    return b.updated - a.updated;
+  });
+  document.getElementById("old-empty").hidden = visible.length > 0;
+  var lastGroup = "";
+  visible.forEach(function(c){
+    var group = c.pinned ? (lang==="ps" ? "پن شوي" : "Pinned") : dateGroup(c.updated);
+    if(group !== lastGroup){
+      lastGroup = group;
+      var gh = document.createElement("li"); gh.className = "old-group"; gh.textContent = group;
+      list.appendChild(gh);
+    }
+    var li = document.createElement("li");
+    li.className = "old-chat" + (c.id === activeChatId ? " active" : "");
+    var main = document.createElement("button"); main.type = "button"; main.className = "old-chat-main";
+    var qCount = c.messages.filter(function(m){ return m.who==="me"; }).length;
+    main.innerHTML = '<span class="old-chat-title">' + esc(c.title) + '</span>'
+      + '<span class="old-chat-preview">' + esc(chatPreview(c) || (lang==="ps" ? "نوې خبرې" : "New chat")) + '</span>'
+      + '<span class="old-chat-meta">' + esc(subjectName(c.subject)) + " • " + timeFmt(c.updated) + " • "
+      + qCount + (lang==="ps" ? " پوښتنې" : (qCount===1 ? " question" : " questions")) + "</span>";
+    main.addEventListener("click", function(){ openChat(c.id); });
+    li.appendChild(main);
+    var actions = document.createElement("div"); actions.className = "old-chat-actions";
+    function mini(label, fn, on){
+      var b = document.createElement("button"); b.type="button";
+      b.className = "mini-btn" + (on ? " on" : ""); b.textContent = label;
+      b.addEventListener("click", function(e){ e.stopPropagation(); fn(b); });
+      actions.appendChild(b); return b;
+    }
+    mini(c.pinned ? (lang==="ps" ? "پن لرې کړه" : "Unpin") : (lang==="ps" ? "پن کړه" : "Pin"), function(){
+      c.pinned = !c.pinned; renderOldChats();
+      toast(c.pinned ? (lang==="ps" ? "پن شو ✓" : "Pinned ✓") : (lang==="ps" ? "پن لرې شو" : "Unpinned"));
+    }, c.pinned);
+    mini(lang==="ps" ? "نوم بدل کړه" : "Rename", function(){
+      var input = document.createElement("input");
+      input.className = "rename-input"; input.value = c.title; input.maxLength = 80;
+      input.setAttribute("aria-label", "Chat name");
+      li.replaceChild(input, main); input.focus(); input.select();
+      var done = false;
+      function finish(save){
+        if(done) return; done = true;
+        if(save && input.value.trim()){ c.title = input.value.trim(); toast(lang==="ps" ? "نوم بدل شو ✓" : "Renamed ✓"); }
+        renderOldChats(); updateActiveHeader();
+      }
+      input.addEventListener("keydown", function(e){
+        if(e.key === "Enter") finish(true);
+        if(e.key === "Escape") finish(false);
+      });
+      input.addEventListener("blur", function(){ finish(true); });
+    });
+    mini(lang==="ps" ? "کاپي خبرې" : "Duplicate", function(){
+      var copy = JSON.parse(JSON.stringify(c));
+      copy.id = "c" + (++chatSeq) + "-" + Date.now();
+      copy.title = c.title + " (copy)"; copy.updated = Date.now(); copy.pinned = false;
+      chats.push(copy); renderOldChats();
+      toast(lang==="ps" ? "خبرې کاپي شوې ✓" : "Chat duplicated ✓");
+    });
+    mini(lang==="ps" ? "ړنګ کړه" : "Delete", function(){ deleteChat(c.id); });
+    li.appendChild(actions);
+    list.appendChild(li);
+  });
+  updateCounts();
+}
+function openChat(id){
+  activeChatId = id;
+  var c = activeChat();
+  if(c && typeof setSubject === "function") setSubject(c.subject, false);
+  showSaved(false);
+  renderActiveChat(); renderOldChats();
+  if(window.innerWidth < 920) toggleSidebar(false);
+  document.getElementById("chat-input").focus();
+}
+function newChat(focus){
+  var existing = activeChat();
+  if(existing && !existing.messages.length){
+    renderActiveChat(); renderOldChats();
+    if(focus !== false) document.getElementById("chat-input").focus();
+    return existing;
+  }
+  var c = {id:"c" + (++chatSeq) + "-" + Date.now(),
+    title: lang==="ps" ? "نوې خبرې" : "New chat",
+    subject: (typeof currentSubject !== "undefined" ? currentSubject : "english"),
+    created: Date.now(), updated: Date.now(), pinned:false, messages:[]};
+  chats.push(c); activeChatId = c.id;
+  showSaved(false);
+  renderActiveChat(); renderOldChats();
+  if(focus !== false) document.getElementById("chat-input").focus();
+  return c;
+}
+function deleteChat(id){
+  var idx = -1;
+  chats.forEach(function(c,i){ if(c.id === id) idx = i; });
+  if(idx === -1) return;
+  var removed = chats.splice(idx, 1)[0];
+  if(activeChatId === id){
+    var rest = chats.filter(function(c){ return c.messages.length; })
+      .sort(function(a,b){ return b.updated - a.updated; });
+    if(rest.length){ activeChatId = rest[0].id; }
+    else { activeChatId = null; newChat(false); }
+  }
+  renderActiveChat(); renderOldChats();
+  toast(lang==="ps" ? "خبرې ړنګې شوې" : "Chat deleted", lang==="ps" ? "بېرته راوړه" : "Undo", function(){
+    chats.splice(Math.min(idx, chats.length), 0, removed);
+    activeChatId = removed.id;
+    renderActiveChat(); renderOldChats();
+  });
+}
+function sanitizeHtml(html){
+  var allowed = {BR:1,STRONG:1,B:1,EM:1,I:1,U:1,P:1,SPAN:1,DETAILS:1,SUMMARY:1,UL:1,OL:1,LI:1,A:1};
+  var tpl = document.createElement("template");
+  tpl.innerHTML = String(html || "");
+  function clean(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(child){
+      if(child.nodeType === 3) return;
+      if(child.nodeType !== 1 || !allowed[child.tagName]){
+        child.parentNode.replaceChild(document.createTextNode(child.textContent || ""), child);
+        return;
+      }
+      Array.prototype.slice.call(child.attributes).forEach(function(attr){
+        var n = attr.name.toLowerCase(), v = attr.value;
+        var keep = false;
+        if(child.tagName === "A" && n === "href" && /^https:\/\//i.test(v.trim())) keep = true;
+        if(child.tagName === "SPAN" && n === "class" && /^(ps|ps-part|ps ps-part|ps-part ps)$/.test(v.trim())) keep = true;
+        if(n === "dir" && /^(rtl|ltr)$/.test(v)) keep = true;
+        if(n === "lang" && /^[a-z-]{2,5}$/i.test(v)) keep = true;
+        if(!keep) child.removeAttribute(attr.name);
+      });
+      if(child.tagName === "A"){ child.setAttribute("target","_blank"); child.setAttribute("rel","noopener"); }
+      clean(child);
+    });
+  }
+  clean(tpl.content);
+  var d = document.createElement("div");
+  d.appendChild(tpl.content.cloneNode(true));
+  return d.innerHTML;
+}
+function renderSaved(){
+  var list = document.getElementById("saved-list");
+  list.innerHTML = "";
+  document.getElementById("saved-empty").hidden = savedItems.length > 0;
+  savedItems.slice().reverse().forEach(function(text){
+    var li = document.createElement("li"); li.className = "saved-item";
+    var pEl = document.createElement("p"); pEl.textContent = text;
+    var row = document.createElement("div"); row.className = "side-actions";
+    var copyB = document.createElement("button"); copyB.type="button"; copyB.className="small-btn";
+    copyB.textContent = lang==="ps" ? "کاپي" : "Copy";
+    copyB.addEventListener("click", function(){ copyText(text); });
+    var listenB = document.createElement("button"); listenB.type="button"; listenB.className="small-btn";
+    listenB.textContent = lang==="ps" ? "واوره" : "Listen";
+    listenB.addEventListener("click", function(){ speakText(text, listenB); });
+    var delB = document.createElement("button"); delB.type="button"; delB.className="small-btn";
+    delB.textContent = lang==="ps" ? "لرې کړه" : "Remove";
+    delB.addEventListener("click", function(){
+      savedItems = savedItems.filter(function(x){ return x !== text; });
+      renderSaved(); toast(lang==="ps" ? "لرې شو" : "Removed");
+    });
+    row.appendChild(copyB); row.appendChild(listenB); row.appendChild(delB);
+    li.appendChild(pEl); li.appendChild(row); list.appendChild(li);
+  });
+  updateCounts();
+}
+function saveAnswer(text, btn){
+  text = String(text || "").trim();
+  if(!text) return;
+  if(savedItems.indexOf(text) === -1){
+    savedItems.push(text);
+    renderSaved();
+    toast(lang==="ps" ? "خوندي شو ✓ په Saved کې یې وګوره" : "Saved ✓ See it in Saved");
+  } else {
+    toast(lang==="ps" ? "لا دمخه خوندي دی" : "Already saved");
+  }
+  if(btn){ btn.classList.add("on"); btn.lastChild.textContent = lang==="ps" ? " خوندي شو" : " Saved"; }
+}
+function showSaved(show){
+  document.getElementById("panel-saved").hidden = !show;
+  document.getElementById("panel-chat").style.display = show ? "none" : "flex";
+}
+function toggleSidebar(force){
+  var sb = document.getElementById("chat-sidebar");
+  var open = (typeof force === "boolean") ? force : !sb.classList.contains("open");
+  sb.classList.toggle("open", open);
+  document.getElementById("old-toggle").setAttribute("aria-expanded", open ? "true" : "false");
+}
+document.getElementById("old-toggle").addEventListener("click", function(){ toggleSidebar(); });
+document.getElementById("new-chat-btn").addEventListener("click", function(){
+  newChat(true); toggleSidebar(false);
+  toast(lang==="ps" ? "نوې خبرې پیل شوې ✓" : "New chat started ✓");
+});
+document.getElementById("chat-search").addEventListener("input", renderOldChats);
+document.getElementById("clear-all-chats").addEventListener("click", function(){
+  var withMsgs = chats.filter(function(c){ return c.messages.length; });
+  if(!withMsgs.length){ toast(lang==="ps" ? "زاړه خبرې نشته" : "No old chats yet"); return; }
+  var backup = chats.slice();
+  chats = []; activeChatId = null; newChat(false);
+  renderActiveChat(); renderOldChats();
+  toast(lang==="ps" ? "ټولې خبرې پاکې شوې" : "All chats cleared", lang==="ps" ? "بېرته راوړه" : "Undo", function(){
+    chats = backup;
+    var rest = chats.slice().sort(function(a,b){ return b.updated - a.updated; });
+    activeChatId = rest.length ? rest[0].id : null;
+    renderActiveChat(); renderOldChats();
+  });
+});
+document.getElementById("saved-toggle").addEventListener("click", function(){
+  showSaved(document.getElementById("panel-saved").hidden);
+  toggleSidebar(false);
+});
+document.getElementById("saved-back").addEventListener("click", function(){ showSaved(false); });
+document.getElementById("export-chats").addEventListener("click", function(){
+  var data = chats.filter(function(c){ return c.messages.length; });
+  if(!data.length){ toast(lang==="ps" ? "د ډاونلوډ لپاره خبرې نشته" : "No chats to export yet"); return; }
+  downloadText("luq-ai-old-chats.json", JSON.stringify(
+    {app:"Luq AI Premium", version:2, exported:new Date().toISOString(), chats:data}, null, 2));
+});
+document.getElementById("import-chats").addEventListener("click", function(){
+  document.getElementById("import-file").click();
+});
+document.getElementById("import-file").addEventListener("change", function(e){
+  var file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var parsed = JSON.parse(String(reader.result));
+      var incoming = Array.isArray(parsed) ? parsed : parsed.chats;
+      if(!Array.isArray(incoming) || !incoming.length) throw new Error("empty");
+      var added = 0;
+      incoming.forEach(function(raw){
+        if(!raw || !Array.isArray(raw.messages) || !raw.messages.length) return;
+        var c = {id:"c" + (++chatSeq) + "-" + Date.now() + "-" + added,
+          title:String(raw.title || "Old chat").slice(0,80),
+          subject:["english","pashto","math","physics","chemistry"].indexOf(raw.subject) !== -1 ? raw.subject : "english",
+          created:Number(raw.created) || Date.now(),
+          updated:Number(raw.updated) || Date.now(),
+          pinned:!!raw.pinned,
+          messages:raw.messages.slice(0,500).map(function(m){
+            var html = sanitizeHtml(m.html || esc(m.text || ""));
+            return {who:m.who === "me" ? "me" : "ai", html:html,
+              text:String(m.text || plainText(html)).slice(0,4000),
+              time:Number(m.time) || Date.now(), reaction:m.reaction || ""};
+          })};
+        chats.push(c); added++;
+      });
+      if(!added) throw new Error("none");
+      var rest = chats.slice().sort(function(a,b){ return b.updated - a.updated; });
+      activeChatId = rest[0].id;
+      if(typeof setSubject === "function") setSubject(activeChat().subject, false);
+      showSaved(false); renderActiveChat(); renderOldChats();
+      toast((lang==="ps" ? "خبرې راوړل شوې: " : "Chats imported: ") + added + " ✓");
+    }catch(err){
+      toast(lang==="ps" ? "دا فایل سم نه دی — د Luq AI فایل وټاکه" : "That file is not a Luq AI chats file");
+    }
+  };
+  reader.readAsText(file);
+});
+document.querySelectorAll(".mode-switch button").forEach(function(b){
+  b.addEventListener("click", function(){
+    answerMode = b.dataset.mode;
+    document.querySelectorAll(".mode-switch button").forEach(function(x){
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    toast(answerMode === "fast" ? (lang==="ps" ? "چټک حالت: لنډ ځواب" : "Fast mode: short answers")
+      : answerMode === "study" ? (lang==="ps" ? "د زده کړې حالت: ګام په ګام" : "Study mode: step by step")
+      : (lang==="ps" ? "پریمیم حالت: بشپړ ځواب + ټیپ" : "Premium mode: full answer + tip"));
+  });
+});
+var fontStep = 0;
+document.getElementById("font-btn").addEventListener("click", function(){
+  fontStep = (fontStep + 1) % 3;
+  var sizes = [16, 18, 20];
+  document.getElementById("chat-log").style.setProperty("--chat-font", sizes[fontStep] + "px");
+  this.textContent = fontStep === 2 ? "A−" : "A+";
+  toast((lang==="ps" ? "د متن اندازه: " : "Text size: ") + sizes[fontStep]);
+});
+document.getElementById("download-chat").addEventListener("click", function(){
+  var c = activeChat();
+  if(!c || !c.messages.length){ toast(lang==="ps" ? "دا خبرې تشې دي" : "This chat is empty"); return; }
+  var lines = ["Luq AI Premium — " + c.title, subjectName(c.subject) + " • " + new Date(c.updated).toLocaleString(), ""];
+  c.messages.forEach(function(m){
+    lines.push((m.who === "me" ? "You" : "Luq AI") + " (" + timeFmt(m.time) + "): " + m.text, "");
+  });
+  downloadText("luq-ai-chat.txt", lines.join("\n"));
+});
+document.getElementById("saved-download").addEventListener("click", function(){
+  if(!savedItems.length){ toast(lang==="ps" ? "خوندي شوي تش دي" : "Nothing saved yet"); return; }
+  var lines = ["Luq AI Premium — Saved Answers (free)", "Saved: " + new Date().toLocaleString(), ""];
+  savedItems.forEach(function(text, i){ lines.push((i+1) + ". " + text, ""); });
+  downloadText("luq-ai-saved-answers.txt", lines.join("\n"));
+});
+document.getElementById("saved-clear").addEventListener("click", function(){
+  savedItems = []; renderSaved();
+  toast(lang==="ps" ? "ټول خوندي شوي پاک شول" : "Saved answers cleared");
+});
+/* voice ask */
+(function(){
+  var mic = document.getElementById("mic-btn");
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Rec){
+    mic.addEventListener("click", function(){
+      toast(lang==="ps" ? "په دې براوزر کې غږیز پوښتنه نشته — ولیکه" : "Voice ask is not in this browser — please type");
+    });
+    return;
+  }
+  var rec = new Rec();
+  rec.interimResults = false;
+  var listening = false;
+  rec.onresult = function(e){
+    var text = e.results[0][0].transcript;
+    document.getElementById("chat-input").value = text;
+    ask(text);
+    document.getElementById("chat-input").value = "";
+  };
+  rec.onerror = function(){ toast(lang==="ps" ? "غږ وانه ورېدل شو، بیا هڅه وکړه" : "I could not hear you — try again"); };
+  rec.onend = function(){ listening = false; mic.classList.remove("listening"); };
+  mic.addEventListener("click", function(){
+    if(listening){ rec.stop(); return; }
+    rec.lang = (lang === "ps") ? "ps-AF" : "en-US";
+    try{ rec.start(); listening = true; mic.classList.add("listening");
+      toast(lang==="ps" ? "اورم… خبرې وکړه" : "Listening… speak now"); }
+    catch(e){ toast(lang==="ps" ? "بیا هڅه وکړه" : "Try again"); }
+  });
+})();
+
+
+/* ---------- language toggle ---------- */
+var lang = "en";
+function setLang(l){
+  lang = l;
+  document.getElementById("lang-en").setAttribute("aria-pressed", l==="en" ? "true":"false");
+  document.getElementById("lang-ps").setAttribute("aria-pressed", l==="ps" ? "true":"false");
+  document.querySelectorAll("[data-en]").forEach(function(el){
+    el.textContent = (l==="ps" && el.getAttribute("data-ps")) ? el.getAttribute("data-ps") : el.getAttribute("data-en");
+    if(l==="ps") el.classList.add("ps"); else el.classList.remove("ps");
+  });
+  document.documentElement.lang = (l==="ps" ? "ps" : "en");
+  updateThemeBtn(); renderOldChats(); renderSaved(); renderActiveChat(); if(typeof renderSuggestions==="function") renderSuggestions();
+  if(document.getElementById("lesson-grid").children.length) renderLessons();
+}
+document.getElementById("lang-en").addEventListener("click", function(){ setLang("en"); });
+document.getElementById("lang-ps").addEventListener("click", function(){ setLang("ps"); });
+
+/* ---------- subjects ---------- */
+var SUBJECTS = [
+  {id:"english", en:"English", ps:"انګلیسي", note:"Speaking + grammar", color:"#0b9b84",
+   icon:'<path d="M4 5h16M4 12h10M4 19h13" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'},
+  {id:"pashto", en:"Pashto", ps:"پښتو", note:"Words + sentences", color:"#7c4dbd",
+   icon:'<path d="M5 19c4-1 5-6 5-10M5 19h14M14 5c3 2 5 6 5 14" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>'},
+  {id:"math", en:"Math", ps:"ریاضي", note:"Sums + algebra", color:"#e07b00",
+   icon:'<path d="M12 4v16M6 8h12M7 16l10 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="8" cy="12" r="1.6" fill="#fff"/><circle cx="16" cy="12" r="1.6" fill="#fff"/>'},
+  {id:"physics", en:"Physics", ps:"فزیک", note:"Force + energy", color:"#1565c0",
+   icon:'<circle cx="12" cy="12" r="2.4" fill="#fff"/><ellipse cx="12" cy="12" rx="9" ry="4" stroke="#fff" stroke-width="2" fill="none"/><ellipse cx="12" cy="12" rx="9" ry="4" stroke="#fff" stroke-width="2" fill="none" transform="rotate(60 12 12)"/>'},
+  {id:"chemistry", en:"Chemistry", ps:"کیمیا", note:"Atoms + elements", color:"#c2185b",
+   icon:'<path d="M10 3h4M11 3v6l-5 9a2.4 2.4 0 0 0 2 3.6h8a2.4 2.4 0 0 0 2-3.6l-5-9V3" stroke="#fff" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M8 15h8" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>'}
+];
+var currentSubject = "english";
+var subjectCards = document.getElementById("subject-cards");
+var chatPills = document.getElementById("chat-pills");
+
+SUBJECTS.forEach(function(s){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "subject"; b.dataset.subject = s.id;
+  b.setAttribute("aria-pressed", s.id===currentSubject ? "true":"false");
+  b.innerHTML = '<span class="ic" style="background:'+s.color+'"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">'+s.icon+'</svg></span>'
+    + '<b>'+s.en+'</b><span class="ps-name ps" dir="rtl" lang="ps">'+s.ps+'</span><small>'+s.note+'</small>';
+  b.addEventListener("click", function(){ setSubject(s.id, true); });
+  subjectCards.appendChild(b);
+
+  var p = document.createElement("button");
+  p.type = "button"; p.className = "pill"; p.dataset.subject = s.id;
+  p.setAttribute("aria-pressed", s.id===currentSubject ? "true":"false");
+  p.innerHTML = s.en + ' • <span class="ps">'+s.ps+'</span>';
+  p.addEventListener("click", function(){ setSubject(s.id, false); });
+  chatPills.appendChild(p);
+});
+
+var QUICK = {
+  english:["Teach me present simple","What does achieve mean?","How can I speak English daily?","Past tense teach me"],
+  pashto:["Hello in Pashto?","Thank you in Pashto","Teach me Pashto greetings","Friend in Pashto"],
+  math:["What is a fraction?","Solve 25 × 4 + 10","What is percentage?","Pythagoras theorem"],
+  physics:["What is gravity?","Newton laws teach me","What is speed?","What is energy?"],
+  chemistry:["What is an atom?","Water formula H2O","Acid and base difference","What is oxygen?"]
+};
+function renderSuggestions(){
+  var box = document.getElementById("suggest-grid"); if(!box) return;
+  box.innerHTML = "";
+  var hints = {english:"Grammar, words, speaking",pashto:"Words and sentences",math:"Sums and algebra",physics:"Force, gravity, energy",chemistry:"Atoms and elements"};
+  QUICK[currentSubject].forEach(function(q){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "suggest";
+    b.innerHTML = "<b>" + esc(q) + "</b><span>" + hints[currentSubject] + " • " + (lang==="ps" ? "وړیا" : "free") + "</span>";
+    b.addEventListener("click", function(){ ask(q); });
+    box.appendChild(b);
+  });
+}
+function renderChips(){
+  renderSuggestions();
+  var box = document.getElementById("quick-chips"); box.innerHTML = "";
+  QUICK[currentSubject].forEach(function(q){
+    var c = document.createElement("button");
+    c.type = "button"; c.className = "chip"; c.textContent = q;
+    c.addEventListener("click", function(){ ask(q); });
+    box.appendChild(c);
+  });
+}
+function setSubject(id, scroll){
+  currentSubject = id;
+  document.querySelectorAll("[data-subject]").forEach(function(el){
+    el.setAttribute("aria-pressed", el.dataset.subject===id ? "true":"false");
+  });
+  var ac = (typeof activeChat==="function") ? activeChat() : null;
+  if(ac && !ac.messages.length){ ac.subject = id; }
+  renderChips(); renderLessons();
+  if(typeof updateActiveHeader==="function") updateActiveHeader();
+  var sel = document.getElementById("wa-subject");
+  SUBJECTS.forEach(function(s){ if(s.id===id) sel.value = s.en; });
+  if(scroll) document.getElementById("ask").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------- knowledge bank ---------- */
+var KB = [
+ {k:["present simple","present tense"], en:"<strong>Present simple</strong> = things we do every day.<br>• I learn English every day.<br>• He / She learns English. (add <strong>s</strong> for he/she)<br>• They play cricket on Friday.", ps:"حال ساده = هره ورځ کارونه. له he/she سره په فعل کې s زیاتېږي: He learns."},
+ {k:["past tense","past simple"], en:"<strong>Past simple</strong> = finished time (yesterday, last week).<br>• I learned English yesterday.<br>• She went to school. (go → went)<br>• We played cricket.", ps:"تېر ساده = ختم شوی وخت. بېلګه: I learned yesterday = ما پرون زده کړل."},
+ {k:["future tense","will"], en:"<strong>Future</strong> = tomorrow / next week. Use <strong>will</strong>.<br>• I will learn English.<br>• We will play tomorrow.", ps:"راتلونکی وخت له will سره جوړېږي: I will learn = زه به زده کړم."},
+ {k:["speak english","speaking","speak daily","confidence"], en:"<strong>Speak English daily — 3 easy steps:</strong><br>1st: Learn 5 words every day.<br>2nd: Say 5 sentences out loud.<br>3rd: Do not be shy. Mistakes are normal.<br>Say now: “I can do it. I speak English every day.”", ps:"هره ورځ انګلیسي خبرې وکړه: ۵ ټکي زده کړه، ۵ جملې په لوړ غږ ووایه، مه شرمېږه."},
+ {k:["grammar"], en:"<strong>English grammar, simple:</strong><br>• Noun = person/thing (book, Ali)<br>• Verb = action (learn, play)<br>• Adjective = describes (big book)<br>Sentence order: <strong>Subject + Verb + Object</strong> → I learn English.", ps:"ګرامر: نوم، فعل، صفت. د جملې ترتیب: فاعل + فعل + مفعول."},
+ {k:["greeting","hello in pashto","salam"], en:"<strong>Pashto greetings:</strong><br>• Hello = سلام (salaam)<br>• Good morning = سهار مو ښه (sahaar mo kha)<br>• How are you? = څنګه یې؟ (tsanga ye?)<br>• I am fine = ښه یم (kha yam)", ps:"سلام، سهار مو ښه، څنګه یې؟ ښه یم، مننه."},
+ {k:["thank you in pashto","thank you","manana"], en:"<strong>Thank you</strong> in Pashto = <strong>مننه</strong> (manana).<br>Please = مهرباني وکړئ (mehrabani wakray).<br>Welcome = ښه راغلاست (kha raaghlast).", ps:"مننه = thank you. مهرباني وکړئ = please. ښه راغلاست = welcome."},
+ {k:["fraction","kasar"], en:"<strong>Fraction</strong> = part of a whole. Example: <strong>1/2</strong> means 1 part from 2 equal parts (half).<br>• Top number = numerator (1)<br>• Bottom number = denominator (2)<br>1/2 + 1/2 = 1 whole.", ps:"کسر = د ټول یوه برخه. 1/2 یعنې نیم. پورته عدد صورت، لاندې عدد مخرج دی."},
+ {k:["percentage","percent"], en:"<strong>Percentage</strong> means “from 100”.<br>Formula: (part ÷ whole) × 100<br>Example: 45 from 60 → 45 ÷ 60 × 100 = <strong>75%</strong>.", ps:"سلنه یعنې له ۱۰۰ څخه. فورمول: (برخه ÷ ټول) × ۱۰۰."},
+ {k:["pythagoras","triangle"], en:"<strong>Pythagoras theorem</strong> (right triangle):<br><strong>a² + b² = c²</strong><br>Example: a=3, b=4 → c² = 9 + 16 = 25 → <strong>c = 5</strong>.", ps:"د پیتاګورس قضیه: a² + b² = c². بېلګه: 3 او 4 وي، نو c = 5."},
+ {k:["algebra","equation"], en:"<strong>Algebra:</strong> find the unknown number x.<br>Example: x + 5 = 12<br>x = 12 − 5 → <strong>x = 7</strong><br>Rule: do the same thing on both sides.", ps:"الجبر: نامعلوم عدد x پیدا کړه. x + 5 = 12، نو x = 7."},
+ {k:["gravity","jaziba","جاذبه"], en:"<strong>Gravity</strong> is the force that pulls things to Earth. That is why an apple falls down, not up.<br>On Earth, gravity g ≈ <strong>9.8 m/s²</strong>.", ps:"جاذبه هغه قوه ده چې شیان ځمکې ته راکاږي. په ځمکه کې g ≈ 9.8 m/s² دی."},
+ {k:["newton"], en:"<strong>Newton’s 3 laws:</strong><br>1st: A still thing stays still; a moving thing keeps moving (inertia).<br>2nd: <strong>F = m × a</strong> (force = mass × acceleration).<br>3rd: Every action has an equal opposite reaction.", ps:"د نیوټن درې قوانین: ۱) ساکن شی ساکن پاتې کېږي. ۲) F = m × a. ۳) هر عمل برابر عکس العمل لري."},
+ {k:["speed","velocity"], en:"<strong>Speed = distance ÷ time</strong><br>Example: 100 metres in 20 seconds → 100 ÷ 20 = <strong>5 m/s</strong>.<br>Try the Physics calculator below!", ps:"سرعت = واټن ÷ وخت. بېلګه: ۱۰۰ متره په ۲۰ ثانیو کې = ۵ متره په ثانیه کې."},
+ {k:["energy"], en:"<strong>Energy</strong> is the power to do work.<br>• Kinetic energy = moving energy = ½ m v²<br>• Potential energy = stored energy = m g h<br>Energy never disappears — it only changes form.", ps:"انرژي د کار کولو توان دی. انرژي له منځه نه ځي، یوازې بڼه بدلوي."},
+ {k:["force"], en:"<strong>Force</strong> is a push or a pull. Unit = <strong>newton (N)</strong>.<br>Formula: <strong>F = m × a</strong><br>Example: mass 10 kg, acceleration 3 m/s² → F = 30 N.", ps:"قوه ټېل وهل یا راکاږل دي. واحد یې نیوټن دی. F = m × a."},
+ {k:["electricity","ohm","voltage","current"], en:"<strong>Ohm’s law: V = I × R</strong><br>• V = voltage (volts)<br>• I = current (amps)<br>• R = resistance (ohms Ω)<br>Example: I=2, R=6 → V = 12 volts.", ps:"د اوم قانون: V = I × R. ولټاژ، جریان او مقاومت."},
+ {k:["atom","اتوم"], en:"<strong>Atom</strong> is the smallest part of an element.<br>• Centre = nucleus (protons + neutrons)<br>• Electrons move around the nucleus<br>Example: hydrogen atom has 1 proton and 1 electron.", ps:"اتوم د عنصر تر ټولو کوچنۍ برخه ده. په منځ کې هسته ده، الکترونونه شاوخوا ګرځي."},
+ {k:["water","h2o","اوبه"], en:"<strong>Water = H₂O</strong><br>2 hydrogen atoms + 1 oxygen atom.<br>Water boils at 100°C and freezes at 0°C.", ps:"اوبه = H₂O: دوه هایدروجن او یو اکسیجن. اوبه په ۱۰۰ درجو جوشېږي."},
+ {k:["acid","base","alkali"], en:"<strong>Acid vs Base:</strong><br>• Acid: sour taste, pH less than 7 (lemon, vinegar)<br>• Base/alkali: bitter, slippery, pH more than 7 (soap)<br>• Neutral: pH = 7 (pure water)", ps:"اسید تریو دی، pH له ۷ کم. القلي ترخه ده، pH له ۷ زیات. اوبه pH = 7 دي."},
+ {k:["oxygen"], en:"<strong>Oxygen (O)</strong> — atomic number 8.<br>We breathe oxygen to live. Plants make oxygen. Fire needs oxygen to burn.", ps:"اکسیجن (O) اتومي شمېره ۸ ده. موږ یې تنفس کوو، نباتات یې جوړوي."},
+ {k:["periodic","element"], en:"<strong>Periodic table</strong> = all elements in order of atomic number.<br>H=1 Hydrogen, He=2 Helium, O=8 Oxygen, Fe=26 Iron, Au=79 Gold.<br>Tap the Chemistry tool below to learn the first 20.", ps:"دوري جدول ټول عناصر په ترتیب ښيي. لاندې د کیمیا وسیله وګوره."},
+ {k:["photosynthesis"], en:"<strong>Photosynthesis:</strong> plants use sunlight + water + carbon dioxide to make food and oxygen.<br>6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂", ps:"نباتات د لمر له رڼا، اوبو او کاربن ډای اکساید څخه خواړه او اکسیجن جوړوي."},
+
+ {k:["present continuous","am learning","ing form"], en:"<strong>Present continuous</strong> = happening now. Form: am/is/are + verb-ing.<br>• I am learning English now.<br>• She is reading a book.<br>• They are playing cricket.", ps:"حال جاري = اوس کېږي. بڼه: am/is/are + فعل-ing. بېلګه: I am learning now."},
+ {k:["article","a an the"], en:"<strong>a / an / the</strong><br>• <strong>a</strong> book, a school (consonant sound)<br>• <strong>an</strong> apple, an hour (vowel sound)<br>• <strong>the</strong> sun, the book on the table (one special thing)", ps:"a له consonant سره، an له vowel غږ سره، the د ځانګړي شي لپاره."},
+ {k:["verb forms","go went gone"], en:"<strong>Verb forms</strong> (base – past – past participle):<br>• go – went – gone<br>• learn – learned – learned<br>• speak – spoke – spoken<br>• write – wrote – written<br>Learn 3 verbs every day.", ps:"د فعل درې بڼې زده کړه: go-went-gone, speak-spoke-spoken."},
+ {k:["area","perimeter"], en:"<strong>Area and perimeter</strong><br>• Rectangle area = length × width (5 × 3 = 15)<br>• Square area = side × side<br>• Triangle area = ½ × base × height<br>• Perimeter = add all sides", ps:"مساحت: اوږدوالی × پلنوالی. محیط: ټولې خواوې جمع کړه."},
+ {k:["multiplication","times table","table of"], en:"<strong>Multiplication trick:</strong> 9 × table — digits add to 9.<br>9×2=18 (1+8=9), 9×3=27 (2+7=9), 9×4=36.<br>Practice one table every day, say it out loud.", ps:"د ۹ جدول چل: عددونه یې ۹ کېږي. هره ورځ یو جدول په لوړ غږ ووایه."},
+ {k:["light","sound"], en:"<strong>Light</strong> travels very fast: about 300,000 km every second. That is why we see lightning before we hear thunder.<br><strong>Sound</strong> needs air or water to travel; in empty space there is no sound.", ps:"رڼا ډېره چټکه ده، ځکه برېښنا مخکې وینو او غږ وروسته اورو. غږ هوا ته اړتیا لري."},
+ {k:["states of matter","solid liquid gas"], en:"<strong>3 states of matter:</strong><br>• Solid: fixed shape (ice, stone)<br>• Liquid: takes the shape of its cup (water, milk)<br>• Gas: spreads everywhere (steam, air)<br>Heat can change solid → liquid → gas.", ps:"ماده درې حالته لري: جامد، مایع، ګاز. تودوخه یې بدلولی شي."},
+ {k:["chemical reaction","reaction"], en:"<strong>Chemical reaction</strong> = substances change into new substances.<br>Example: iron + oxygen → rust. Burning wood → ash + smoke + heat.<br>Signs: colour change, bubbles, heat, new smell.", ps:"کیمیاوي تعامل کې نوي مواد جوړېږي، لکه اوسپنه چې زنګ وهي."},
+ {k:["who are you","your name","luq ai"], en:"I am <strong>Luq AI</strong>, your free study helper by <strong>Luqman Weyar</strong>.<br>I help in Pashto and English: English, Math, Physics and Chemistry.<br>Ask me a question, or tap a lesson below!", ps:"زه Luq AI یم، ستا وړیا مرستندوی، د لقمان ویار له خوا. په پښتو او انګلیسي مرسته کوم."},
+ {k:["free","price","cost","پیسې"], en:"Luq AI is <strong>100% free</strong>. No sign-up, no payment.<br>Learn here on the website, or ask free on WhatsApp: <strong>0778 304 146</strong>.", ps:"Luq AI ۱۰۰٪ وړیا دی. نوم لیکنه نشته، پیسې نشته."}
+];
+var WORDS_DICT = {
+  "achieve":"تر لاسه کول — I will achieve my goal.",
+  "improve":"ښه کول — Practice improves English.",
+  "knowledge":"پوهه — Knowledge is power.",
+  "practice":"تمرین — Practice every day.",
+  "success":"بریا — Success needs hard work.",
+  "confidence":"باور — Confidence helps me speak.",
+  "opportunity":"فرصت — Opportunity comes to prepared people.",
+  "experience":"تجربه — Experience teaches me life.",
+  "friend":"ملګری (malgaray)",
+  "book":"کتاب (kitaab)",
+  "school":"ښوونځی (showanzay)",
+  "teacher":"ښوونکی (showonkay)",
+  "student":"زده کوونکی (zda kawonkay)",
+  "water":"اوبه (oba)",
+  "sun":"لمر (lmar)",
+  "moon":"سپوږمۍ (spogmay)",
+  "love":"مینه (meena)",
+  "peace":"سوله (sola)",
+  "good":"ښه (kha)",
+  "happy":"خوشاله (khoshala)",
+  "beautiful":"ښکلی (khkuly)",
+  "home":"کور (kor)",
+  "mother":"مور (mor)",
+  "father":"پلار (plaar)",
+  "brother":"ورور (wror)",
+  "sister":"خور (khor)",
+  "morning":"سهار (sahaar)",
+  "night":"شپه (shpa)",
+  "today":"نن (nan)",
+  "tomorrow":"سبا (sabaa)"
+};
+
+/* ---------- math expression parser (no eval) ---------- */
+function calcExpr(src){
+  var s = String(src).replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/,/g,".").replace(/\s+/g,"");
+  if(!s || !/^[0-9+\-*/^().%]+$/.test(s)) throw new Error("bad");
+  var i = 0;
+  function peek(){ return s[i]; }
+  function parseExpr(){ var v = parseTerm(); while(peek()==="+"||peek()==="-"){ var op=s[i++]; var r=parseTerm(); v = op==="+"?v+r:v-r; } return v; }
+  function parseTerm(){ var v = parseFactor(); while(peek()==="*"||peek()==="/"){ var op=s[i++]; var r=parseFactor(); if(op==="/"&&r===0) throw new Error("zero"); v = op==="*"?v*r:v/r; } return v; }
+  function parseFactor(){ var v = parseBase(); if(peek()==="^"){ i++; v = Math.pow(v, parseFactor()); } if(peek()==="%"){ i++; v = v/100; } return v; }
+  function parseBase(){
+    if(peek()==="-"){ i++; return -parseBase(); }
+    if(peek()==="+"){ i++; return parseBase(); }
+    if(peek()==="("){ i++; var v=parseExpr(); if(peek()!==")") throw new Error("paren"); i++; return v; }
+    var m = /^[0-9]*\.?[0-9]+/.exec(s.slice(i));
+    if(!m) throw new Error("num");
+    i += m[0].length; return parseFloat(m[0]);
+  }
+  var out = parseExpr();
+  if(i !== s.length) throw new Error("trail");
+  return out;
+}
+function looksLikeMath(q){
+  var t = q.replace(/^(solve|calculate|what is|find)\s+/i,"").replace(/(\d)\s*[xX]\s*(\d)/g,"$1×$2").trim();
+  return /^[0-9(]/.test(t) && /[+\-*/×÷^]/.test(t) && /^[0-9+\-*/×÷^().%\s]+$/.test(t) ? t : null;
+}
+
+/* ---------- chat ---------- */
+function answerFor(q){
+  var low = " " + q.toLowerCase().trim() + " ";
+  var math = looksLikeMath(q.trim());
+  if(math){
+    try{
+      var v = calcExpr(math);
+      return "<strong>" + esc(math) + " = " + fmt(v) + "</strong><span class='ps-part ps' dir='rtl' lang='ps'>ځواب: " + fmt(v) + " دی. بل حساب هم راولېږه!</span>";
+    }catch(e){ /* fall through */ }
+  }
+  for(var w in WORDS_DICT){
+    if(low.indexOf(w) !== -1 && (low.indexOf("mean")!==-1 || low.indexOf("pashto")!==-1 || low.trim()===w)){
+      return "<strong>" + esc(w) + "</strong> = <span class='ps' dir='rtl' lang='ps'>" + esc(WORDS_DICT[w]) + "</span>"
+        + "<br>Say it out loud 3 times. You can do it!";
+    }
+  }
+  var best = null, bestScore = 0;
+  KB.forEach(function(entry){
+    var score = 0;
+    entry.k.forEach(function(key){ if(low.indexOf(key) !== -1) score += key.length; });
+    if(score > bestScore){ bestScore = score; best = entry; }
+  });
+  if(best){
+    return best.en + "<span class='ps-part ps' dir='rtl' lang='ps'>" + best.ps + "</span>";
+  }
+  var subjectName = "study";
+  SUBJECTS.forEach(function(s){ if(s.id===currentSubject) subjectName = s.en; });
+  return "Good question! I am still learning this one.<br>"
+    + "Send this same question <strong>free on WhatsApp</strong> and learn it step by step in Pashto or English."
+    + "<span class='ps-part ps' dir='rtl' lang='ps'>ښه پوښتنه ده! دا پوښتنه په وړیا ډول په واټساپ ولېږه، ګام په ګام به یې زده کړې.</span>"
+    + "<a class='wa-link' target='_blank' rel='noopener' href='" + waLink("Assalamu alaikum! Luq AI question (" + subjectName + "): " + q) + "'>Send on WhatsApp — free</a>";
+}
+/* ---------- chat core: messages, typing, modes, practice ---------- */
+var chatLog = document.getElementById("chat-log");
+var PRACTICE = {
+  english:{q:"Say this in English: «زه هره ورځ انګلیسي زده کوم»", a:"I learn English every day."},
+  pashto:{q:"How do you say “thank you” and “friend” in Pashto?", a:"Thank you = مننه (manana). Friend = ملګری (malgaray)."},
+  math:{q:"Solve: 48 ÷ 6 + 7 = ?", a:"48 ÷ 6 = 8, then 8 + 7 = 15."},
+  physics:{q:"A car goes 100 metres in 20 seconds. What is its speed?", a:"Speed = 100 ÷ 20 = 5 m/s."},
+  chemistry:{q:"Water is H₂O. How many hydrogen atoms and how many oxygen atoms?", a:"2 hydrogen atoms + 1 oxygen atom."}
+};
+function updateActiveHeader(){
+  var c = activeChat();
+  var titleEl = document.getElementById("active-chat-title");
+  var metaEl = document.getElementById("active-chat-meta");
+  if(!c){ titleEl.textContent = lang==="ps" ? "نوې خبرې" : "New chat"; return; }
+  titleEl.textContent = c.title;
+  var qCount = c.messages.filter(function(m){ return m.who==="me"; }).length;
+  metaEl.textContent = "Luq AI Premium • " + subjectName(c.subject) + " • "
+    + (answerMode==="fast" ? "Fast" : answerMode==="study" ? "Study" : "Premium")
+    + " • " + qCount + (lang==="ps" ? " پوښتنې • وړیا" : (qCount===1 ? " question • free" : " questions • free"));
+}
+function renderMessage(m, c){
+  var d = document.createElement("div");
+  d.className = "msg " + (m.who==="me" ? "me" : "ai");
+  d.innerHTML = '<span class="who">' + (m.who==="me" ? "You • ته" : "Luq AI") + "</span>" + m.html
+    + '<span class="msg-time">' + timeFmt(m.time) + "</span>";
+  var actions = document.createElement("div"); actions.className = "msg-actions";
+  function actBtn(labelPs, labelEn, fn, on){
+    var b = document.createElement("button"); b.type = "button";
+    b.className = "action-btn" + (on ? " on" : "");
+    b.innerHTML = "<span>" + (lang==="ps" ? labelPs : labelEn) + "</span>";
+    b.addEventListener("click", function(){ fn(b); });
+    actions.appendChild(b); return b;
+  }
+  if(m.who === "me"){
+    actBtn("سم کړه","Edit",function(){
+      var input = document.getElementById("chat-input");
+      input.value = m.text; autoGrow(); input.focus();
+      toast(lang==="ps" ? "پوښتنه دې بدله کړه، بیا یې ولېږه" : "Edit your question, then send again");
+    });
+    actBtn("کاپي","Copy",function(){ copyText(m.text); });
+  } else {
+    actBtn("کاپي","Copy",function(){ copyText(m.text); });
+    actBtn("واوره","Listen",function(b){ speakText(m.text, b); });
+    actBtn("خوندي کړه","Save",function(b){ saveAnswer(m.text, b); });
+    actBtn("ښه دی","Good",function(b){
+      m.reaction = m.reaction === "good" ? "" : "good";
+      renderActiveChat();
+      if(m.reaction) toast(lang==="ps" ? "مننه! ښه ځواب ✓" : "Thank you! Good answer ✓");
+    }, m.reaction === "good");
+    actBtn("ښه نه دی","Not good",function(){
+      m.reaction = m.reaction === "bad" ? "" : "bad";
+      renderActiveChat();
+      if(m.reaction) toast(lang==="ps" ? "بخښنه — بیا هڅه وکړه یا په واټساپ وپوښته" : "Sorry — try Regenerate or ask on WhatsApp");
+    }, m.reaction === "bad");
+    actBtn("تمرین","Practice",function(){ practiceMessage(c); });
+    actBtn("بیا ځواب","Regenerate",function(){ regenerate(c, m); });
+  }
+  d.appendChild(actions);
+  chatLog.appendChild(d);
+  return d;
+}
+function renderActiveChat(){
+  var c = activeChat();
+  chatLog.innerHTML = "";
+  var empty = !c || !c.messages.length;
+  document.getElementById("empty-state").hidden = !empty;
+  chatLog.style.display = empty ? "none" : "flex";
+  document.getElementById("quick-chips").style.display = empty ? "none" : "flex";
+  if(c) c.messages.forEach(function(m){ renderMessage(m, c); });
+  chatLog.scrollTop = chatLog.scrollHeight;
+  updateActiveHeader();
+}
+function pushMessage(c, who, html){
+  var m = {who:who, html:html, text:plainText(html), time:Date.now(), reaction:""};
+  c.messages.push(m);
+  c.updated = Date.now();
+  if(c.id === activeChatId){
+    document.getElementById("empty-state").hidden = true;
+    chatLog.style.display = "flex";
+    document.getElementById("quick-chips").style.display = "flex";
+    renderMessage(m, c);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  renderOldChats(); updateActiveHeader();
+  return m;
+}
+function addMsg(who, html){
+  var c = activeChat() || newChat(false);
+  return pushMessage(c, who, html);
+}
+function showTyping(){
+  var d = document.createElement("div");
+  d.className = "msg ai"; d.id = "typing-msg";
+  d.innerHTML = '<span class="who">Luq AI</span><span class="typing" aria-label="Luq AI is writing"><i></i><i></i><i></i></span>';
+  chatLog.appendChild(d);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  return d;
+}
+function answerWithMode(q, subjectId){
+  var ans = answerFor(q);
+  if(ans.indexOf("wa-link") !== -1) return ans;
+  if(answerMode === "premium"){
+    ans += "<span class='ps-part'><strong>Premium tip:</strong> read the answer out loud once, then tap <strong>Save</strong> to keep it, or <strong>Practice</strong> to test yourself."
+      + "<span class='ps' dir='rtl' lang='ps' style='display:block;margin-top:4px'>ټیپ: ځواب یو ځل په لوړ غږ ولوله، بیا یې خوندي کړه یا تمرین وکړه.</span></span>";
+  } else if(answerMode === "study"){
+    ans += "<span class='ps-part'><strong>Study steps:</strong><br>1st: Read the answer slowly.<br>2nd: Write or say your own example.<br>3rd: Tap <strong>Practice</strong> below and answer the question."
+      + "<span class='ps' dir='rtl' lang='ps' style='display:block;margin-top:4px'>ګامونه: ولوله، خپله بېلګه ووایه، بیا تمرین وکړه.</span></span>";
+  }
+  return ans;
+}
+function practiceMessage(c){
+  var p = PRACTICE[c.subject] || PRACTICE.english;
+  pushMessage(c, "ai", "<strong>Practice — " + esc(subjectName(c.subject)) + "</strong><br>" + esc(p.q)
+    + "<details style='margin-top:10px'><summary style='font-weight:800;cursor:pointer'>"
+    + (lang==="ps" ? "ځواب وګوره" : "Show answer") + "</summary><p style='margin:8px 0 0'>" + esc(p.a) + "</p></details>"
+    + "<span class='ps-part ps' dir='rtl' lang='ps'>لومړی خپله هڅه وکړه، بیا ځواب وګوره. ته کولی شې!</span>");
+}
+function regenerate(c, aiMsg){
+  var idx = c.messages.indexOf(aiMsg);
+  var q = "";
+  for(var i=idx-1;i>=0;i--){ if(c.messages[i].who === "me"){ q = c.messages[i].text; break; } }
+  if(!q){ toast(lang==="ps" ? "پوښتنه ونه موندل شوه" : "No question found to regenerate"); return; }
+  var typing = showTyping();
+  setTimeout(function(){
+    typing.remove();
+    pushMessage(c, "ai", answerWithMode(q, c.subject));
+  }, answerMode === "fast" ? 350 : 700);
+}
+function ask(q, opts){
+  q = String(q || "").trim();
+  if(!q) return;
+  showSaved(false);
+  var c = activeChat() || newChat(false);
+  c.subject = currentSubject;
+  if(!c.messages.length){
+    c.title = q.length > 46 ? q.slice(0,46) + "…" : q;
+  }
+  pushMessage(c, "me", esc(q).replace(/\n/g,"<br>"));
+  var typing = showTyping();
+  setTimeout(function(){
+    typing.remove();
+    pushMessage(c, "ai", answerWithMode(q, c.subject));
+  }, answerMode === "fast" ? 350 : 750);
+}
+function autoGrow(){
+  var input = document.getElementById("chat-input");
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 140) + "px";
+  document.getElementById("char-count").textContent = input.value.length + " / 2000";
+}
+document.getElementById("chat-input").addEventListener("input", autoGrow);
+document.getElementById("chat-input").addEventListener("keydown", function(e){
+  if(e.key === "Enter" && !e.shiftKey){
+    e.preventDefault();
+    document.getElementById("chat-form").requestSubmit();
+  }
+});
+document.getElementById("chat-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var input = document.getElementById("chat-input");
+  if(!input.value.trim()){ input.focus(); return; }
+  ask(input.value);
+  input.value = ""; autoGrow(); input.focus();
+});
+newChat(false);
+renderChips();
+renderOldChats();
+renderSaved();
+autoGrow();
+
+/* ---------- lessons ---------- */
+var LESSONS = [
+ {s:"english", t:"Lesson 1 — Greetings", ps:"لومړی درس — سلام او پېژندنه", d:"Hello, thank you, please, good morning and friend — with Pashto meanings.",
+  body:"<strong>Lesson 1 — Greetings</strong><br>• Hello = سلام (he-LO)<br>• Thank you = مننه (THANK yoo)<br>• Please = مهرباني وکړئ (pleez)<br>• Good morning = سهار مو ښه<br>• Friend = ملګری (frend)<br><br>Practice: Say “Hello, my friend. Good morning!” out loud 3 times.",
+  psBody:"لومړی درس: سلام، مننه، مهرباني وکړئ، سهار مو ښه، ملګری. درې ځله یې په لوړ غږ ووایه."},
+ {s:"english", t:"Lesson 2 — Strong words", ps:"دویم درس — پیاوړي ټکي", d:"Achieve, improve, knowledge, practice and success — words for your goals.",
+  body:"<strong>Lesson 2 — Strong words</strong><br>• Achieve (uh-CHEEV) = تر لاسه کول — I will achieve my goal.<br>• Improve (im-PROOV) = ښه کول — Practice improves English.<br>• Knowledge = پوهه — Knowledge is power.<br>• Practice = تمرین — Practice makes me better.<br>• Success = بریا — Success needs hard work.<br><br>Question: Which word is best for you today?",
+  psBody:"تر لاسه کول، ښه کول، پوهه، تمرین، بریا. کوم ټکی نن ستا لپاره تر ټولو ښه دی؟"},
+ {s:"english", t:"Lesson 3 — Daily sentences", ps:"درېیم درس — ورځنۍ جملې", d:"8 easy sentences to speak every day with confidence.",
+  body:"<strong>Lesson 3 — Daily sentences</strong><br>1. I learn English every day. = زه هره ورځ انګلیسي زده کوم.<br>2. Practice makes me better.<br>3. Knowledge is power.<br>4. I will achieve my goal.<br>5. Success needs hard work.<br>6. Confidence helps me speak.<br>7. Opportunity comes to prepared people.<br>8. Experience teaches me life.",
+  psBody:"هره ورځ دا جملې په لوړ غږ ووایه. باور به دې زیات شي."},
+ {s:"pashto", t:"Pashto greetings", ps:"پښتو سلامونه", d:"Salaam, sahaar mo kha, tsanga ye — speak Pashto with respect.",
+  body:"<strong>Pashto greetings</strong><br>• سلام (salaam) = Hello<br>• سهار مو ښه (sahaar mo kha) = Good morning<br>• څنګه یې؟ (tsanga ye?) = How are you?<br>• ښه یم، مننه (kha yam, manana) = I am fine, thank you<br>• ښه راغلاست (kha raaghlast) = Welcome",
+  psBody:"سلام، سهار مو ښه، څنګه یې؟ ښه یم مننه، ښه راغلاست."},
+ {s:"pashto", t:"Family words", ps:"د کورنۍ ټکي", d:"Mother, father, brother, sister and home in Pashto.",
+  body:"<strong>Family words</strong><br>• Mother = مور (mor)<br>• Father = پلار (plaar)<br>• Brother = ورور (wror)<br>• Sister = خور (khor)<br>• Home = کور (kor)<br>• Friend = ملګری (malgaray)",
+  psBody:"مور، پلار، ورور، خور، کور، ملګری."},
+ {s:"pashto", t:"Numbers 1–10", ps:"شمېرې ۱–۱۰", d:"Count in Pashto: yaw, dwa, dre, tsalor, pinza…",
+  body:"<strong>Pashto numbers</strong><br>1 یو (yaw) • 2 دوه (dwa) • 3 درې (dre) • 4 څلور (tsalor) • 5 پنځه (pinza)<br>6 شپږ (shpag) • 7 اووه (oowa) • 8 اته (ata) • 9 نهه (naha) • 10 لس (las)<br><br>Count your books in Pashto now!",
+  psBody:"یو، دوه، درې، څلور، پنځه، شپږ، اووه، اته، نهه، لس."},
+ {s:"math", t:"Fractions made easy", ps:"کسرونه په اسانه ډول", d:"Half, quarter and adding fractions step by step.",
+  body:"<strong>Fractions</strong> = parts of a whole.<br>• 1/2 = half (نیم)<br>• 1/4 = quarter (څلورمه برخه)<br>• 1/2 + 1/2 = 1<br>• 1/4 + 1/4 = 2/4 = 1/2<br>Rule: add fractions only when the bottom numbers are the same.",
+  psBody:"کسر د ټول برخه ده. نیم 1/2 دی. کله چې لاندې شمېرې یو شان وي، جمع یې کړه."},
+ {s:"math", t:"Percentage in daily life", ps:"په ورځني ژوند کې سلنه", d:"Marks, discount and money — percentage with real examples.",
+  body:"<strong>Percentage</strong> = from 100.<br>• Marks: 45 from 60 = 75%<br>• Discount: 200 Afghani, 10% off → save 20, pay 180<br>Formula: (part ÷ whole) × 100",
+  psBody:"سلنه له ۱۰۰ څخه ده. ۴۵ له ۶۰ څخه ۷۵٪ کېږي."},
+ {s:"math", t:"Algebra — find x", ps:"الجبر — x پیدا کړه", d:"Solve x + 5 = 12 and 2x = 14 with one simple rule.",
+  body:"<strong>Algebra</strong><br>• x + 5 = 12 → x = 12 − 5 = <strong>7</strong><br>• 2x = 14 → x = 14 ÷ 2 = <strong>7</strong><br>• x − 3 = 9 → x = 9 + 3 = <strong>12</strong><br>Rule: do the same thing on both sides of =.",
+  psBody:"د = دواړو خواوو ته یو شان کار وکړه، x به پیدا شي."},
+ {s:"physics", t:"Gravity — why things fall", ps:"جاذبه — شیان ولې لوېږي", d:"Earth pulls everything. g = 9.8 m/s² explained simply.",
+  body:"<strong>Gravity</strong> pulls things to Earth.<br>• An apple falls down because of gravity.<br>• The Moon stays around Earth because of gravity.<br>• On Earth: g ≈ 9.8 m/s² — falling things get faster every second.",
+  psBody:"جاذبه شیان ځمکې ته راکاږي. مڼه ځکه لاندې لوېږي."},
+ {s:"physics", t:"Newton’s 3 laws", ps:"د نیوټن درې قوانین", d:"Inertia, F = m × a, and action–reaction with daily examples.",
+  body:"<strong>Newton’s laws</strong><br>1st (inertia): a ball stays still until you kick it.<br>2nd: <strong>F = m × a</strong> — heavy things need more force.<br>3rd: when you push a wall, the wall pushes you back.",
+  psBody:"۱) شی تر څو چې قوه پرې ونه لګېږي، نه خوځېږي. ۲) F = m × a. ۳) هر عمل عکس العمل لري."},
+ {s:"physics", t:"Speed, distance, time", ps:"سرعت، واټن، وخت", d:"One triangle, three formulas. Never forget again.",
+  body:"<strong>Speed triangle</strong><br>• Speed = distance ÷ time<br>• Distance = speed × time<br>• Time = distance ÷ speed<br>Example: 60 km in 2 hours = 30 km/h.",
+  psBody:"سرعت = واټن ÷ وخت. واټن = سرعت × وخت. وخت = واټن ÷ سرعت."},
+ {s:"chemistry", t:"Atoms and elements", ps:"اتومونه او عناصر", d:"Protons, neutrons, electrons — the building blocks of everything.",
+  body:"<strong>Atom</strong> = smallest part of an element.<br>• Protons (+) and neutrons (0) in the nucleus<br>• Electrons (−) move around<br>• Hydrogen: 1 proton. Oxygen: 8 protons. Gold: 79 protons.",
+  psBody:"اتوم تر ټولو کوچنۍ برخه ده. پروټون، نیوټرون او الکترون لري."},
+ {s:"chemistry", t:"Water — H₂O", ps:"اوبه — H₂O", d:"Why water is special: boiling, freezing and life.",
+  body:"<strong>Water = H₂O</strong> (2 hydrogen + 1 oxygen)<br>• Freezes at 0°C (ice)<br>• Boils at 100°C (steam)<br>• Every living thing needs water.",
+  psBody:"اوبه H₂O دي. په صفر درجو کنګل کېږي، په ۱۰۰ درجو جوشېږي."},
+ {s:"chemistry", t:"Acids and bases", ps:"اسیدونه او القلي", d:"Lemon is acid, soap is base. Learn the pH scale 0–14.",
+  body:"<strong>pH scale 0–14</strong><br>• pH &lt; 7 = acid (lemon juice ≈ 2, vinegar ≈ 3)<br>• pH = 7 = neutral (pure water)<br>• pH &gt; 7 = base (soap ≈ 10)<br>Never taste chemicals in a lab!",
+  psBody:"له ۷ کم اسید، ۷ بې طرفه، له ۷ زیات القلي دي."}
+];
+var lessonGrid = document.getElementById("lesson-grid");
+function subjectColor(id){ var c="#0b9b84"; SUBJECTS.forEach(function(s){ if(s.id===id) c=s.color; }); return c; }
+function subjectName(id){ var n=id; SUBJECTS.forEach(function(s){ if(s.id===id) n=s.en; }); return n; }
+function renderLessons(){
+  lessonGrid.innerHTML = "";
+  LESSONS.filter(function(l){ return l.s===currentSubject; }).forEach(function(l){
+    var card = document.createElement("article");
+    card.className = "lesson";
+    card.innerHTML = '<span class="tag" style="background:'+subjectColor(l.s)+'">'+subjectName(l.s)+'</span>'
+      + "<h3>"+esc(l.t)+'</h3><div class="ps-title ps" dir="rtl" lang="ps">'+esc(l.ps)+"</div>"
+      + "<p>"+esc(l.d)+"</p>";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = lang==="ps" ? "درس پیل کړه" : "Start lesson — free";
+    btn.addEventListener("click", function(){
+      setSubject(l.s, false);
+      var c = newChat(false);
+      if(c.messages.length){ c = {id:"c"+(++chatSeq)+"-"+Date.now(), title:l.t, subject:l.s, created:Date.now(), updated:Date.now(), pinned:false, messages:[]}; chats.push(c); activeChatId = c.id; }
+      c.title = l.t; c.subject = l.s;
+      showSaved(false);
+      pushMessage(c, "me", esc(l.t));
+      var typing = showTyping();
+      setTimeout(function(){
+        typing.remove();
+        pushMessage(c, "ai", l.body + "<span class='ps-part ps' dir='rtl' lang='ps'>" + esc(l.psBody) + "</span>");
+      }, 600);
+      document.getElementById("ask").scrollIntoView({behavior:"smooth"});
+    });
+    card.appendChild(btn);
+    lessonGrid.appendChild(card);
+  });
+}
+renderLessons();
+
+/* ---------- speaking words ---------- */
+var SPEAK = [
+ {w:"Achieve", p:"uh-CHEEV", m:"تر لاسه کول", s:"I will achieve my goal."},
+ {w:"Improve", p:"im-PROOV", m:"ښه کول", s:"Practice improves my English."},
+ {w:"Knowledge", p:"NAH-lij", m:"پوهه", s:"Knowledge is power."},
+ {w:"Practice", p:"PRAK-tis", m:"تمرین", s:"I practice every day."},
+ {w:"Success", p:"suk-SESS", m:"بریا", s:"Success needs hard work."},
+ {w:"Confidence", p:"KON-fi-dens", m:"باور", s:"Confidence helps me speak."},
+ {w:"Opportunity", p:"op-er-TOO-ni-tee", m:"فرصت", s:"Opportunity comes to prepared people."},
+ {w:"Experience", p:"ik-SPEER-ee-ens", m:"تجربه", s:"Experience teaches me life."}
+];
+var wordGrid = document.getElementById("word-grid");
+SPEAK.forEach(function(item){
+  var card = document.createElement("article");
+  card.className = "word";
+  card.innerHTML = '<b class="en">'+esc(item.w)+'</b> <span class="pron">('+esc(item.p)+')</span>'
+    + '<div class="mean ps" dir="rtl" lang="ps">'+esc(item.m)+"</div>"
+    + "<p>“"+esc(item.s)+"”</p>";
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "listen";
+  btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> Listen &amp; repeat';
+  btn.addEventListener("click", function(){
+    if("speechSynthesis" in window){
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(item.w + ". " + item.s);
+      u.lang = "en-US"; u.rate = 0.82;
+      window.speechSynthesis.speak(u);
+    } else {
+      btn.textContent = "Say it: " + item.p;
+    }
+  });
+  var saveBtn = document.createElement("button");
+  saveBtn.type = "button"; saveBtn.className = "save-word";
+  saveBtn.textContent = "Save • خوندي کړه";
+  saveBtn.addEventListener("click", function(){
+    saveAnswer(item.w + " (" + item.p + ") = " + item.m + " — " + item.s, null);
+    saveBtn.classList.add("on"); saveBtn.textContent = "Saved ✓";
+  });
+  var row = document.createElement("div"); row.className = "word-actions";
+  row.appendChild(btn); row.appendChild(saveBtn);
+  card.appendChild(row);
+  wordGrid.appendChild(card);
+});
+
+/* ---------- tools ---------- */
+document.querySelectorAll("[data-tool]").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    document.querySelectorAll("[data-tool]").forEach(function(t){
+      t.setAttribute("aria-pressed", t===tab ? "true":"false");
+    });
+    ["math","physics","chemistry"].forEach(function(id){
+      document.getElementById("panel-"+id).hidden = (id !== tab.dataset.tool);
+    });
+  });
+});
+function num(id){ return parseFloat(document.getElementById(id).value); }
+function show(id, html){ document.getElementById(id).innerHTML = html; }
+
+document.getElementById("calc-go").addEventListener("click", function(){
+  var expr = document.getElementById("calc-expr").value;
+  try{ show("calc-result", esc(expr) + " = <strong>" + fmt(calcExpr(expr)) + "</strong>"); }
+  catch(e){ show("calc-result", "Please write a sum like (12 + 8) × 5 ÷ 4"); }
+});
+document.getElementById("quad-go").addEventListener("click", function(){
+  var a=num("q-a"), b=num("q-b"), c=num("q-c");
+  if(isNaN(a)||isNaN(b)||isNaN(c)||a===0){ show("quad-result","Write a, b and c. a cannot be 0."); return; }
+  var disc = b*b - 4*a*c;
+  if(disc < 0){ show("quad-result","No real answer. b² − 4ac = " + fmt(disc) + " (less than 0)."); return; }
+  var r = Math.sqrt(disc);
+  show("quad-result","x = <strong>"+fmt((-b+r)/(2*a))+"</strong> &nbsp;or&nbsp; x = <strong>"+fmt((-b-r)/(2*a))+"</strong>");
+});
+document.getElementById("pct-go").addEventListener("click", function(){
+  var part=num("pct-part"), whole=num("pct-whole");
+  if(isNaN(part)||isNaN(whole)||whole===0){ show("pct-result","Write part and whole. Whole cannot be 0."); return; }
+  show("pct-result", fmt(part)+" from "+fmt(whole)+" = <strong>"+fmt(part/whole*100)+"%</strong>");
+});
+document.getElementById("speed-go").addEventListener("click", function(){
+  var d=num("sp-d"), t=num("sp-t");
+  if(isNaN(d)||isNaN(t)||t===0){ show("speed-result","Write distance and time. Time cannot be 0."); return; }
+  show("speed-result","Speed = "+fmt(d)+" ÷ "+fmt(t)+" = <strong>"+fmt(d/t)+" m/s</strong> ("+fmt(d/t*3.6)+" km/h)");
+});
+document.getElementById("force-go").addEventListener("click", function(){
+  var m=num("f-m"), a=num("f-a");
+  if(isNaN(m)||isNaN(a)){ show("force-result","Write mass and acceleration."); return; }
+  show("force-result","F = "+fmt(m)+" × "+fmt(a)+" = <strong>"+fmt(m*a)+" newtons (N)</strong>");
+});
+document.getElementById("ohm-go").addEventListener("click", function(){
+  var i=num("o-i"), r=num("o-r");
+  if(isNaN(i)||isNaN(r)){ show("ohm-result","Write current and resistance."); return; }
+  show("ohm-result","V = "+fmt(i)+" × "+fmt(r)+" = <strong>"+fmt(i*r)+" volts</strong>");
+});
+
+/* elements */
+var ELEMENTS = [
+ [1,"H","Hydrogen","هایدروجن"],[2,"He","Helium","هیلیم"],[3,"Li","Lithium","لیتیوم"],[4,"Be","Beryllium","بیریلیوم"],
+ [5,"B","Boron","بورون"],[6,"C","Carbon","کاربن"],[7,"N","Nitrogen","نایتروجن"],[8,"O","Oxygen","اکسیجن"],
+ [9,"F","Fluorine","فلورین"],[10,"Ne","Neon","نیون"],[11,"Na","Sodium","سوډیم"],[12,"Mg","Magnesium","مګنیزیم"],
+ [13,"Al","Aluminium","المونیم"],[14,"Si","Silicon","سیلیکون"],[15,"P","Phosphorus","فاسفورس"],[16,"S","Sulfur","سلفر"],
+ [17,"Cl","Chlorine","کلورین"],[18,"Ar","Argon","ارګون"],[19,"K","Potassium","پوتاشیم"],[20,"Ca","Calcium","کلسیم"]
+];
+var elGrid = document.getElementById("element-grid");
+ELEMENTS.forEach(function(el){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "el"; b.setAttribute("aria-pressed","false");
+  b.setAttribute("aria-label", el[2] + ", symbol " + el[1] + ", atomic number " + el[0]);
+  b.innerHTML = "<small>"+el[0]+"</small><b>"+el[1]+"</b>";
+  b.addEventListener("click", function(){
+    elGrid.querySelectorAll(".el").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    show("element-result","<strong>"+el[1]+" — "+el[2]+"</strong> • Atomic number "+el[0]
+      +" • Protons: "+el[0]+" &nbsp;<span class='ps' dir='rtl' lang='ps'>"+el[3]+"</span>");
+  });
+  elGrid.appendChild(b);
+});
+
+/* ---------- quiz ---------- */
+var QUIZ_ALL = [
+ {cat:"english", q:"English: “I ___ English every day.”", opts:["learn","learns","learning yesterday","learned tomorrow"], a:0, why:"With I, use learn. He/She learns."},
+ {cat:"english", q:"English: Past tense of “go” is…", opts:["goed","went","gone tomorrow","goes"], a:1, why:"Go → went (past simple)."},
+ {cat:"english", q:"English: “She ___ reading now.”", opts:["am","is","are","be"], a:1, why:"She is reading — present continuous."},
+ {cat:"english", q:"English: “___ apple a day is healthy.”", opts:["A","An","The book","Some books"], a:1, why:"An before a vowel sound: an apple."},
+ {cat:"english", q:"English: “Achieve” means…", opts:["تر لاسه کول","خوب کول","منډه وهل","خوراک کول"], a:0, why:"Achieve = تر لاسه کول. I will achieve my goal."},
+ {cat:"pashto", q:"Pashto: مننه means…", opts:["Hello","Please","Thank you","Goodbye"], a:2, why:"مننه (manana) = thank you."},
+ {cat:"pashto", q:"Pashto: “Book” in Pashto is…", opts:["کور","کتاب","لمر","اوبه"], a:1, why:"کتاب (kitaab) = book."},
+ {cat:"pashto", q:"Pashto: سهار مو ښه means…", opts:["Good night","Good morning","Welcome","How are you?"], a:1, why:"سهار مو ښه = good morning."},
+ {cat:"pashto", q:"Pashto: Number 5 is…", opts:["درې","څلور","پنځه","شپږ"], a:2, why:"پنځه (pinza) = 5."},
+ {cat:"pashto", q:"Pashto: “Friend” in Pashto is…", opts:["ملګری","ښوونکی","ورور","پلار"], a:0, why:"ملګری (malgaray) = friend."},
+ {cat:"math", q:"Math: 25 × 4 + 10 = ?", opts:["100","110","90","140"], a:1, why:"25 × 4 = 100, then + 10 = 110."},
+ {cat:"math", q:"Math: 45 from 60 is what percent?", opts:["60%","70%","75%","80%"], a:2, why:"45 ÷ 60 × 100 = 75%."},
+ {cat:"math", q:"Math: x + 5 = 12. x = ?", opts:["17","7","5","12"], a:1, why:"x = 12 − 5 = 7."},
+ {cat:"math", q:"Math: 1/2 + 1/2 = ?", opts:["1/4","2/2 = 1","1/2","2"], a:1, why:"Two halves make one whole."},
+ {cat:"math", q:"Math: Right triangle sides 3 and 4. Longest side = ?", opts:["6","7","5","12"], a:2, why:"3² + 4² = 25, so c = 5."},
+ {cat:"physics", q:"Physics: What pulls an apple to the ground?", opts:["Magnet only","Gravity","Wind","Light"], a:1, why:"Gravity pulls things to Earth."},
+ {cat:"physics", q:"Physics: F = m × a. Mass 10 kg, a = 3. Force = ?", opts:["13 N","30 N","7 N","3 N"], a:1, why:"10 × 3 = 30 newtons."},
+ {cat:"physics", q:"Physics: 100 metres in 20 seconds. Speed = ?", opts:["2 m/s","5 m/s","20 m/s","120 m/s"], a:1, why:"100 ÷ 20 = 5 m/s."},
+ {cat:"physics", q:"Physics: Newton’s 3rd law says…", opts:["Things fall up","Action has equal opposite reaction","Light is slow","Mass disappears"], a:1, why:"Every action has an equal opposite reaction."},
+ {cat:"physics", q:"Physics: Ohm’s law is…", opts:["V = I × R","F = m × a","E = mc² only","Speed = time ÷ distance"], a:0, why:"Voltage = current × resistance."},
+ {cat:"chemistry", q:"Chemistry: Water is…", opts:["CO₂","O₂","H₂O","NaCl"], a:2, why:"H₂O = 2 hydrogen + 1 oxygen."},
+ {cat:"chemistry", q:"Chemistry: Oxygen symbol and number?", opts:["Ox, 8","O, 8","O, 16","Og, 8"], a:1, why:"Oxygen = O, atomic number 8."},
+ {cat:"chemistry", q:"Chemistry: Lemon juice pH is about 2, so it is…", opts:["A base","Neutral","An acid","A metal"], a:2, why:"pH less than 7 = acid."},
+ {cat:"chemistry", q:"Chemistry: Centre of an atom is the…", opts:["Electron","Nucleus","Shell","Molecule"], a:1, why:"Protons and neutrons are in the nucleus."},
+ {cat:"chemistry", q:"Chemistry: Water boils at…", opts:["0°C","50°C","100°C","200°C"], a:2, why:"Water boils at 100°C, freezes at 0°C."}
+];
+var QUIZ = QUIZ_ALL;
+var qIndex = 0, qScore = 0, qAnswered = false, qStreak = 0, qBest = 0;
+(function buildQuizFilters(){
+  var box = document.getElementById("quiz-filters");
+  var cats = [{id:"all",label:"All subjects • ټول"}].concat(SUBJECTS.map(function(x){ return {id:x.id,label:x.en+" • "+x.ps}; }));
+  cats.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pill"; b.textContent = c.label;
+    b.setAttribute("aria-pressed", c.id==="all" ? "true" : "false");
+    b.addEventListener("click", function(){
+      box.querySelectorAll(".pill").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+      QUIZ = (c.id==="all") ? QUIZ_ALL : QUIZ_ALL.filter(function(q){ return q.cat===c.id; });
+      qIndex = 0; qScore = 0; qStreak = 0; qBest = 0;
+      renderQuiz();
+      toast(QUIZ.length + (lang==="ps" ? " پوښتنې — ښه بخت!" : " practice questions — good luck!"));
+    });
+    box.appendChild(b);
+  });
+})();
+function renderQuiz(){
+  var item = QUIZ[qIndex];
+  document.getElementById("quiz-count").textContent = "Question " + (qIndex+1) + " of " + QUIZ.length;
+  document.getElementById("quiz-score").textContent = "Score: " + qScore;
+  document.getElementById("quiz-streak").textContent = "Streak: " + qStreak + " • Best: " + qBest;
+  document.getElementById("quiz-bar").style.width = (qIndex/QUIZ.length*100) + "%";
+  document.getElementById("quiz-q").textContent = item.q;
+  document.getElementById("quiz-feedback").textContent = "";
+  document.getElementById("quiz-next").hidden = true;
+  document.getElementById("quiz-restart").hidden = true;
+  qAnswered = false;
+  var box = document.getElementById("quiz-opts"); box.innerHTML = "";
+  item.opts.forEach(function(opt, idx){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.textContent = opt;
+    b.addEventListener("click", function(){
+      if(qAnswered) return;
+      qAnswered = true;
+      var buttons = box.querySelectorAll(".opt");
+      buttons[item.a].classList.add("right");
+      if(idx === item.a){
+        qScore++; qStreak++; if(qStreak > qBest) qBest = qStreak;
+        document.getElementById("quiz-feedback").textContent = "Correct! ښه کار! " + item.why;
+      } else {
+        qStreak = 0;
+        b.classList.add("wrong");
+        document.getElementById("quiz-feedback").textContent = "Not this one. " + item.why;
+      }
+      document.getElementById("quiz-score").textContent = "Score: " + qScore;
+      document.getElementById("quiz-streak").textContent = "Streak: " + qStreak + " • Best: " + qBest;
+      var next = document.getElementById("quiz-next");
+      next.hidden = false;
+      next.textContent = (qIndex === QUIZ.length-1) ? "See my score" : "Next question";
+    });
+    box.appendChild(b);
+  });
+}
+document.getElementById("quiz-next").addEventListener("click", function(){
+  if(qIndex < QUIZ.length-1){ qIndex++; renderQuiz(); return; }
+  document.getElementById("quiz-bar").style.width = "100%";
+  document.getElementById("quiz-count").textContent = "Finished!";
+  document.getElementById("quiz-q").textContent = "Your score: " + qScore + " / " + QUIZ.length;
+  document.getElementById("quiz-opts").innerHTML = "";
+  document.getElementById("quiz-feedback").textContent =
+    qScore / QUIZ.length >= 0.8 ? "Excellent! ډېر ښه! You are learning fast." :
+    qScore / QUIZ.length >= 0.5 ? "Good work! ښه کار! Practice a little every day." :
+                  "Good start! Do not stop — try the free lessons above, then play again.";
+  document.getElementById("quiz-next").hidden = true;
+  document.getElementById("quiz-streak").textContent = "Best streak: " + qBest;
+  document.getElementById("quiz-restart").hidden = false;
+});
+document.getElementById("quiz-restart").addEventListener("click", function(){
+  qIndex = 0; qScore = 0; qStreak = 0; qBest = 0; renderQuiz();
+});
+renderQuiz();
+
+/* ---------- WhatsApp form ---------- */
+document.getElementById("wa-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var subject = document.getElementById("wa-subject").value;
+  var question = document.getElementById("wa-question").value.trim();
+  var text = "Assalamu alaikum! I have a " + subject + " question for Luq AI."
+    + (question ? "\nMy question: " + question : "\nPlease teach me step by step in Pashto / English. Thank you!");
+  window.open(waLink(text), "_blank", "noopener");
+});
+</script>
+
+<style>
+/* Luq AI app/public copy: safe insets, no blank gutter */
+.hero{padding-top:var(--sat,0px)}
+.fab{bottom:calc(var(--sab,0px) + 16px)}
+.toast{bottom:calc(var(--sab,0px) + 84px)}
+html,body{overflow-x:hidden}
+@media(max-width:919px){
+  .chat-sidebar.open{position:fixed;top:0;bottom:0;left:0;width:min(86vw,340px);z-index:90;overflow-y:auto;
+    padding-top:calc(var(--sat,0px) + 16px);padding-bottom:calc(var(--sab,0px) + 16px);
+    box-shadow:24px 0 60px rgba(0,0,0,.45)}
+}
+@media(max-width:760px){.fab{display:none}}
+</style>
+<script>
+/* ===== Luq AI persistence + native bridges (APK/public copy) ===== */
+(function(){
+  var KEY="luqai.chats.v1", last="";
+  function snapshot(){
+    try{
+      var data={chats:(window.chats||[]).filter(function(c){return c.messages&&c.messages.length;}),
+        saved:window.savedItems||[], active:window.activeChatId||null, seq:window.chatSeq||0};
+      return JSON.stringify(data);
+    }catch(e){ return ""; }
+  }
+  function persist(){
+    var s=snapshot(); if(!s||s===last) return; last=s;
+    try{ localStorage.setItem(KEY,s); }catch(e){}
+  }
+  function restore(){
+    try{
+      var raw=localStorage.getItem(KEY); if(!raw) return false;
+      var d=JSON.parse(raw);
+      if(!d||!Array.isArray(d.chats)||!d.chats.length) return false;
+      window.chats=d.chats.map(function(c){
+        return {id:String(c.id||("c"+Date.now())),title:String(c.title||"Old chat").slice(0,80),
+          subject:c.subject||"english",created:Number(c.created)||Date.now(),
+          updated:Number(c.updated)||Date.now(),pinned:!!c.pinned,
+          messages:(c.messages||[]).map(function(m){
+            var html=(typeof sanitizeHtml==="function")?sanitizeHtml(m.html||""):"";
+            return {who:m.who==="me"?"me":"ai",html:html,
+              text:String(m.text||"").slice(0,4000),time:Number(m.time)||Date.now(),
+              reaction:m.reaction||""};})};
+      }).filter(function(c){return c.messages.length;});
+      if(!window.chats.length) return false;
+      window.savedItems=Array.isArray(d.saved)?d.saved:[];
+      window.chatSeq=Number(d.seq)||window.chats.length;
+      var found=window.chats.some(function(c){return c.id===d.active;});
+      window.activeChatId=found?d.active:window.chats.slice().sort(function(a,b){return b.updated-a.updated;})[0].id;
+      if(typeof setSubject==="function"&&typeof activeChat==="function"&&activeChat())
+        setSubject(activeChat().subject,false);
+      if(typeof showSaved==="function") showSaved(false);
+      if(typeof renderActiveChat==="function") renderActiveChat();
+      if(typeof renderOldChats==="function") renderOldChats();
+      if(typeof renderSaved==="function") renderSaved();
+      last=snapshot();
+      return true;
+    }catch(e){ return false; }
+  }
+  restore();
+  setInterval(persist,700);
+  document.addEventListener("visibilitychange",function(){ if(document.hidden) persist(); });
+  window.addEventListener("beforeunload",persist);
+  window.addEventListener("pagehide",persist);
+  /* APK download button (public site + APK copy) */
+  try{
+    var cta=document.querySelector(".hero-cta");
+    if(cta && !document.getElementById("luq-apk-btn")){
+      var a=document.createElement("a");
+      a.id="luq-apk-btn"; a.className="btn";
+      a.href="https://luqmanweyar.github.io/apps/Luq-AI-v1.0.apk";
+      a.style.cssText="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)";
+      a.textContent="Download Luq AI APK — free";
+      cta.appendChild(a);
+    }
+  }catch(e){}
+  /* Back: close sidebar/saved first, else let native confirm exit */
+  window.__luqBack=function(){
+    var sb=document.getElementById("chat-sidebar");
+    if(sb&&sb.classList.contains("open")){ if(typeof toggleSidebar==="function") toggleSidebar(false); return true; }
+    var sv=document.getElementById("panel-saved");
+    if(sv&&!sv.hidden){ if(typeof showSaved==="function") showSaved(false); return true; }
+    persist(); return false;
+  };
+  /* Native bridges when inside APK */
+  if(window.AndroidLuq){
+    window.downloadText=function(filename,text){
+      try{ window.AndroidLuq.saveFile(String(filename),String(text)); }
+      catch(e){ if(typeof toast==="function") toast("Download failed"); }
+    };
+    var origCopy=window.copyText;
+    window.copyText=function(text){
+      try{ window.AndroidLuq.copy(String(text));
+        if(typeof toast==="function") toast(window.lang==="ps"?"کاپي شو ✓":"Copied ✓"); }
+      catch(e){ if(origCopy) origCopy(text); }
+    };
+    if(!("speechSynthesis" in window)){
+      window.SpeechSynthesisUtterance=function(t){ this.text=t||""; this.rate=0.9; this.lang="en-US"; };
+      window.speechSynthesis={speaking:false,
+        speak:function(u){ this.speaking=true;
+          try{ window.AndroidLuq.speak(String(u.text||""),Number(u.rate)||0.9); }catch(e){}
+          var self=this; setTimeout(function(){self.speaking=false;},1200); },
+        cancel:function(){ this.speaking=false; try{window.AndroidLuq.stopSpeak();}catch(e){} },
+        getVoices:function(){ return []; }};
+    }
+  }
+})();
+</script>
+</body>
+</html>
