@@ -3995,7 +3995,7 @@ wrap.innerHTML='<div id="luq-set-sheet" role="dialog" aria-modal="true" aria-lab
  '<div class="luq-set-card"><p>Luq AI is a free offline learning helper. It can make mistakes — check important answers with your teacher or book. Use it for learning: English, Pashto, math, science and Kankor practice.</p></div>'+
  '<a class="luq-set-row" target="_blank" rel="noopener" href="https://luqmanweyar.github.io/privacy.html"><span>Privacy Policy<small>luqmanweyar.github.io/privacy.html</small></span></a>'+
  '<a class="luq-set-row" target="_blank" rel="noopener" href="https://wa.me/message/KSVVOTE7S3YXH1"><span>Help on WhatsApp<small>Ask Luqman free</small></span></a>'+
- '<p class="sub" style="text-align:center;margin-top:18px">Created by Luqman Hakim Weyar • Luq AI v1.8</p></div>';
+ '<p class="sub" style="text-align:center;margin-top:18px">Created by Luqman Hakim Weyar • Luq AI v1.9</p></div>';
 document.body.appendChild(wrap);
 function openSettings(){
  var p=profile();
@@ -4073,7 +4073,7 @@ window.__luqV17={openSettings:openSettings,profile:profile,topicMap:topicMap,app
 
 <!-- LUQ V18 START -->
 <style id="luq-v18-css">
-/* v1.8 premium Q/A look: specific, compact, not big/boring */
+/* v1.9 premium Q/A look: specific, compact, not big/boring */
 .msg.me{background:linear-gradient(135deg,#2f6bff,#5b7cff)!important;color:#fff!important;border-radius:20px 20px 6px 20px!important;
  padding:11px 15px!important;font-size:.97rem!important;line-height:1.55!important;box-shadow:0 6px 18px rgba(47,107,255,.22)}
 .msg.ai{border-radius:6px 20px 20px 20px!important;padding:14px 16px!important;font-size:.97rem!important;line-height:1.65!important;
@@ -4155,6 +4155,7 @@ function bigAnswer(q){
    ||(m=s.match(/^([a-z][a-z ]*?) (?:meaning|in pashto)$/))){
   var w2=wmap[norm(m[1])]; if(w2)return wordCard(w2);
   var sm=smap[norm(m[1])]; if(sm)return sentCard(sm);
+  var pw=prefixWord(norm(m[1])); if(pw)return pw;
  }
  /* translate */
  if((m=raw.match(/translate[: ]+(.+?)(?: to pashto| in pashto)?$/i))){
@@ -4192,7 +4193,43 @@ function bigAnswer(q){
  QA.forEach(function(r){var score=0;r[1].split(" ").forEach(function(k){if(k.length>2&&s.indexOf(k)>-1)score+=k.length;});
   if(score>bestScore){bestScore=score;best=r;}});
  if(best&&(bestScore>=7||(/^what (is|are) /.test(s)&&bestScore>=4)))return qaCard(best);
+ /* LUQ V19: partial words + bare topics (engl -> English) */
+ var topicCard=bareTopic(s); if(topicCard)return topicCard;
+ var partial=prefixWord(s); if(partial)return partial;
  return null;
+}
+function prefixWord(t){
+ t=norm(t); if(!t||t.indexOf(" ")>-1||t.length<3)return null;
+ var hits=Object.keys(wmap).filter(function(k){return k.indexOf(t)===0;})
+   .sort(function(a,b){return a.length-b.length;});
+ if(!hits.length)return null;
+ var w=wmap[hits[0]];
+ var others=hits.slice(1,6).map(function(k){return wmap[k][0];});
+ return wordCard(w)+(others.length?'<div class="luq-next">Did you mean <strong>'+esc(w[0])+'</strong>? More words: '+others.map(esc).join(", ")+'.</div>':'');
+}
+function bareTopic(s){
+ var topics={
+  engl:["English","انګلیسی","Learn English step by step: words, sentences, pronunciation and Pashto meanings. Try: \u201cmeaning of school\u201d, \u201cgive me an English sentence\u201d, or \u201cpast tense of go\u201d."],
+  english:["English","انګلیسی","Learn English step by step: words, sentences, pronunciation and Pashto meanings. Try: \u201cmeaning of school\u201d, \u201cgive me an English sentence\u201d, or \u201cpast tense of go\u201d."],
+  chem:["Chemistry","کیمیا","Chemistry is the study of substances and how they change. Try: \u201cWhat is H2O?\u201d or \u201cgive me chemistry practice\u201d."],
+  phys:["Physics","فزیک","Physics is the study of matter, energy, force and motion. Try: \u201cWhat is force?\u201d or \u201cgive me physics practice\u201d."],
+  bio:["Biology","بیولوژي","Biology is the study of living things. Try: \u201cWhat is a cell?\u201d or \u201cgive me biology practice\u201d."],
+  math:["Mathematics","ریاضی","Mathematics is numbers, shapes and problem solving. Try: \u201cSolve 25 x 4 + 10\u201d or \u201cgive me math practice\u201d."],
+  kank:["Kankor","کانکور","Kankor is the Afghan university entrance exam. Try: \u201cgive me Kankor physics practice\u201d or ask any subject question."],
+  grav:["Gravity","جاذبه","Gravity pulls objects toward Earth. Try: \u201cWhat is gravity?\u201d"],
+  pasht:["Pashto","پښتو","Pashto is a language of Afghanistan. Ask: \u201cmeaning of school in Pashto\u201d or \u201ctranslate I am a student\u201d."]
+ };
+ var key=null;
+ if(s.indexOf(" ")===-1)Object.keys(topics).forEach(function(k){if(s===k||(s.length>=4&&k.indexOf(s)===0)||(s.length>=4&&s.indexOf(k)===0&&s.length<=k.length+4))key=k;});
+ if(!key && !/^(learn |teach me )?english$/.test(s))return null;
+ var t=topics[key||"english"];
+ var w=wmap[norm(t[0])];
+ return '<div class="luq-card"><div class="luq-kicker">Topic</div><h4>'+esc(t[0])+'</h4>'
+  +'<div class="luq-meaning" dir="rtl" lang="ps">'+esc(t[1])+'</div>'
+  +(w&&w[2]?'<span class="luq-pron">🔊 '+esc(w[2])+'</span>':'')
+  +'<div style="margin-top:8px">'+esc(t[2])+'</div>'
+  +(w&&w[3]?'<div class="luq-sec"><b class="lab">Example</b>'+esc(w[3])+(w[4]?'<div class="ps" dir="rtl" lang="ps">'+esc(w[4])+'</div>':'')+'</div>':'')
+  +'</div>';
 }
 var prev=window.answerFor;
 window.answerFor=function(q){
