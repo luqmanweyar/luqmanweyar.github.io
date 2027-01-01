@@ -1868,7 +1868,7 @@ html,body{overflow-x:hidden}
     if(cta && !document.getElementById("luq-apk-btn")){
       var a=document.createElement("a");
       a.id="luq-apk-btn"; a.className="btn";
-      a.href="https://luqmanweyar.github.io/apps/Luq-AI-v1.6.apk";
+      a.href="https://luqmanweyar.github.io/apps/Luq-AI-v1.7.apk";
       a.style.cssText="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)";
       a.textContent="Download Luq AI APK — free";
       cta.appendChild(a);
@@ -2223,7 +2223,7 @@ main.wrap{max-width:none;margin:0;padding:0;height:100dvh}
     window.__luqStartVoice=startVoiceTyping;
     plus.addEventListener("click",function(){
       openSheet("Luq AI",function(sh){
-        var a=el('<a class="luq-row" href="https://luqmanweyar.github.io/apps/Luq-AI-v1.6.apk"><span>Download Luq AI APK<small>Free Android app, old chats saved on phone</small></span></a>');
+        var a=el('<a class="luq-row" href="https://luqmanweyar.github.io/apps/Luq-AI-v1.7.apk"><span>Download Luq AI APK<small>Free Android app, old chats saved on phone</small></span></a>');
         sh.appendChild(a);
         row(sh,"Saved answers","Your saved answers library",function(){
           closeSheet();var t=document.getElementById("saved-toggle");if(t)t.click();});
@@ -3832,6 +3832,237 @@ body{font-size:15px}
 })();
 </script>
 <!-- LUQ V16 END -->
+
+
+<!-- LUQ V17 START -->
+<style id="luq-v17-css">
+/* v1.7 premium menu: soft, light-weight, not bold/boring */
+.chat-sidebar{background:linear-gradient(180deg,var(--luq-drawer),var(--luq-bg))!important;padding:calc(16px + var(--sat,0px)) 16px calc(12px + var(--sab,0px))!important;display:flex;flex-direction:column}
+.luq-drawer-head{margin-bottom:12px!important}
+.luq-drawer-head b{font-size:1.28rem!important;font-weight:600!important;letter-spacing:-.01em}
+.luq-search-btn{width:40px;height:40px;border-radius:50%;border:0;background:var(--luq-bubble);color:var(--luq-ink);display:grid;place-items:center}
+#chat-search{display:block;width:100%;border:1px solid var(--luq-line);background:var(--luq-bubble);color:var(--luq-ink);
+ border-radius:999px;padding:11px 16px;font-size:.95rem;font-weight:450;outline:none;margin:0 0 10px}
+#chat-search:focus{border-color:#2f6bff;background:var(--luq-drawer)}
+.luq-nav{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.luq-nav button{display:flex;align-items:center;gap:13px;width:100%;border:0;background:transparent;color:var(--luq-ink);
+ font-size:.97rem;font-weight:500;text-align:left;padding:10px 10px;border-radius:13px;min-height:44px}
+.luq-nav button:hover,.luq-nav button:active{background:var(--luq-bubble)}
+.luq-nav button svg{width:21px!important;height:21px!important;flex:none;opacity:.82}
+#old-chats{overflow-y:auto;flex:1;min-height:0;padding-right:2px;scrollbar-width:thin}
+.old-group{font-size:.82rem!important;font-weight:600!important;color:var(--luq-muted)!important;padding:16px 10px 6px!important;letter-spacing:.01em}
+.old-chat{display:flex;align-items:center;border-radius:13px;padding:0 4px 0 0}
+.old-chat.active{background:var(--luq-pill)}
+.old-chat-main{flex:1;min-width:0;border:0;background:transparent;color:var(--luq-ink);text-align:left;
+ padding:10px;font-size:.96rem;font-weight:450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:13px}
+.old-chat-title{font-weight:500!important}
+.cdot{width:8px;height:8px;border-radius:50%;background:#2f6bff;flex:none;margin:0 2px}
+.luq-dots{width:34px!important;height:40px!important;font-size:1.05rem!important}
+.luq-more{font-size:.92rem!important;font-weight:500!important;color:var(--luq-muted)!important;padding:9px 10px!important}
+.sidebar-empty{font-weight:450!important;font-size:.94rem!important;padding:14px 10px!important}
+.luq-drawer-bottom{border-top:1px solid var(--luq-line);padding-top:12px!important;gap:12px!important}
+.new-chat-btn{min-height:48px!important;padding:12px 26px!important;font-size:1rem!important;font-weight:600!important;
+ background:linear-gradient(135deg,#2f6bff,#5b7cff)!important;box-shadow:0 6px 18px rgba(47,107,255,.28)}
+.new-chat-btn svg{width:19px;height:19px}
+.luq-settings-btn{margin-left:auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--luq-line);
+ background:var(--luq-drawer);color:var(--luq-ink);display:grid;place-items:center;flex:none;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.luq-settings-btn svg{width:23px;height:23px}
+.luq-credit-drawer{font-size:.7rem!important;text-align:left;margin:9px 4px 0!important}
+/* settings sheet */
+#luq-set-wrap{position:fixed;inset:0;z-index:220;background:rgba(10,18,40,.45);display:none;align-items:flex-end;justify-content:center}
+#luq-set-wrap.on{display:flex}
+#luq-set-sheet{background:var(--luq-drawer);color:var(--luq-ink);width:100%;max-width:560px;max-height:90dvh;overflow-y:auto;
+ border-radius:24px 24px 0 0;padding:12px 20px calc(20px + env(safe-area-inset-bottom,0px));animation:luqSheet .3s ease}
+#luq-set-sheet h3{margin:6px 2px 2px;font-size:1.22rem;font-weight:650}
+#luq-set-sheet .sub{color:var(--luq-muted);margin:0 2px 8px;font-size:.88rem;font-weight:450}
+.luq-set-sec{color:var(--luq-muted);font-size:.8rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase;margin:20px 2px 8px}
+.luq-set-card{background:var(--luq-bg);border:1px solid var(--luq-line);border-radius:17px;padding:14px}
+.luq-set-card p{margin:0;line-height:1.6;font-size:.94rem;font-weight:450}
+.luq-set-row{display:flex;align-items:center;gap:13px;width:100%;border:0;background:transparent;color:var(--luq-ink);
+ font-size:.97rem;font-weight:500;text-align:left;padding:12px 6px;border-radius:13px;min-height:48px;text-decoration:none}
+.luq-set-row:hover{background:var(--luq-bubble)}
+.luq-set-row small{display:block;color:var(--luq-muted);font-weight:450;font-size:.83rem;margin-top:2px}
+.luq-set-input{width:100%;border:1px solid var(--luq-line);background:var(--luq-drawer);color:var(--luq-ink);
+ border-radius:13px;padding:12px 14px;font-size:1rem;font-weight:450;outline:none;margin-top:8px}
+.luq-set-input:focus{border-color:#2f6bff}
+textarea.luq-set-input{resize:vertical;min-height:64px;font-family:inherit}
+.luq-set-save{width:100%;border:0;border-radius:999px;padding:13px;margin-top:12px;color:#fff;font-weight:650;font-size:.98rem;
+ background:linear-gradient(135deg,#2f6bff,#5b7cff)}
+.luq-set-toggle{margin-left:auto;flex:none;border:0;border-radius:999px;padding:8px 15px;font-weight:650;font-size:.86rem;
+ background:var(--luq-bubble);color:var(--luq-ink)}
+.luq-set-toggle.on{background:var(--luq-pill);color:#2456d6}
+</style>
+<script id="luq-v17-js">
+(function(){
+"use strict";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast2(m){if(typeof toast==="function")toast(m);}
+/* ---------- profile (no account, saved on this phone/browser only) ---------- */
+var PKEY="luq-profile-v1";
+function profile(){try{return JSON.parse(localStorage.getItem(PKEY)||"{}")||{};}catch(e){return{};}}
+function saveProfile(p){try{localStorage.setItem(PKEY,JSON.stringify(p));}catch(e){}}
+window.__luqProfile=profile;
+/* ---------- topic per chat (All default in every new chat) ---------- */
+var TKEY="luq-chat-topics-v1";
+function topicMap(){try{return JSON.parse(localStorage.getItem(TKEY)||"{}")||{};}catch(e){return{};}}
+function saveTopic(id,mode){var m=topicMap();if(mode&&mode!=="all")m[id]=mode;else delete m[id];
+ try{localStorage.setItem(TKEY,JSON.stringify(m));}catch(e){}}
+function curChat(){return (typeof activeChat==="function")?activeChat():null;}
+function applyTopicForChat(){
+ var c=curChat(); if(!c||!window.__luqV15)return;
+ var mode=topicMap()[c.id]||"all";
+ if(window.__luqMode&&window.__luqMode()!==mode)window.__luqV15.setMode(mode);
+}
+/* watch mode changes -> save to THIS chat only */
+var lastMode=window.__luqMode?window.__luqMode():"all", lastChatId=null;
+setInterval(function(){
+ var c=curChat(), id=c?c.id:null, mode=window.__luqMode?window.__luqMode():"all";
+ if(id!==lastChatId){ /* switched/new chat: restore its own topic (All if none) */
+   lastChatId=id; applyTopicForChat();
+   lastMode=window.__luqMode?window.__luqMode():"all"; return;
+ }
+ if(mode!==lastMode){ lastMode=mode; if(id)saveTopic(id,mode); }
+},350);
+/* ---------- personal + context answers ---------- */
+var prevAnswer=window.answerFor;
+window.answerFor=function(q){
+ var s=String(q||""), low=s.toLowerCase().trim(), p=profile(), name=(p.name||"").trim();
+ if(/^(what is my name|who am i|my name|زما نوم څه دی|زه څوک یم)/.test(low)){
+   if(name)return "Your name is <strong>"+esc(name)+"</strong>."+(p.details?"<br>"+esc(p.details):"")+
+     "<br><br>You saved this in Luq AI Settings on this phone. No account is needed.";
+   return "You have not told me your name yet. Open <strong>Settings</strong> in the menu and write your name — then I will answer you by name. No account is needed.";
+ }
+ if(/^(hi|hello|hey|salam|assalamu alaikum|سلام|السلام علیکم)\b/.test(low)&&name){
+   var g=prevAnswer?prevAnswer(q):"";
+   return "Assalamu alaikum, <strong>"+esc(name)+"</strong>! I am Luq AI. How can I help you today?";
+ }
+ var ans=prevAnswer?prevAnswer(q):"";
+ /* follow-up context: short follow-ups use this chat's last topic/question */
+ if(/^(more|more practice|another|another one|next|continue|explain more|why|how|example|give example|نور|بل)$/.test(low.replace(/[?.!]/g,""))){
+   var c=curChat(), prevQ="";
+   if(c&&c.messages){var me=c.messages.filter(function(m){return m.who==="me";}).map(function(m){return m.text;});
+     if(me.length&&me[me.length-1]===s.trim())me.pop(); prevQ=me[me.length-1]||"";}
+   if(prevQ&&!/practice|mcq|quiz/.test(low)){
+     var again=prevAnswer?prevAnswer(prevQ):"";
+     if(again)return (name?"<strong>"+esc(name)+"</strong>, ":"")+"about your last question <em>“"+esc(prevQ)+"”</em>:<br><br>"+again;
+   }
+ }
+ if(/(study plan|how to study|help me study)/.test(low)){
+   return (name?"<strong>"+esc(name)+"</strong>, here":"Here")+" is a simple study plan:<br><br>"+
+   "1. Study <strong>25 minutes</strong>, rest 5 minutes. Repeat 4 times.<br>"+
+   "2. First learn the lesson, then solve <strong>practice questions</strong>.<br>"+
+   "3. Write your <strong>mistakes</strong> in a notebook and revise them next day.<br>"+
+   "4. Revise old lessons every Friday."+
+   (p.details?"<br><br>For you: "+esc(p.details)+".":"")+
+   "<br><br>Ask me: <strong>“Give me Kankor physics practice”</strong> to start now.";
+ }
+ if(name&&/(motivat|i am tired|i feel|thank)/.test(low)){
+   ans="<strong>"+esc(name)+"</strong>, "+ans.charAt(0).toLowerCase()+ans.slice(1);
+   if(p.details&&/study/.test(low))ans+="<br><br>For you: "+esc(p.details)+" — study a little every day, practice questions, and revise your mistakes.";
+ }
+ return ans;
+};
+window.answerWithMode=function(q){return window.answerFor(q);};
+/* ---------- Settings sheet (Luq AI only) ---------- */
+var GEAR='<svg viewBox="0 0 24 24" fill="none"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" stroke="currentColor" stroke-width="1.9"/><circle cx="9" cy="12" r="2.2" stroke="currentColor" stroke-width="1.9"/><circle cx="17" cy="17" r="2.2" stroke="currentColor" stroke-width="1.9"/></svg>';
+var wrap=document.createElement("div");wrap.id="luq-set-wrap";
+wrap.innerHTML='<div id="luq-set-sheet" role="dialog" aria-modal="true" aria-label="Luq AI Settings">'+
+ '<div class="grab" style="width:44px;height:5px;border-radius:99px;background:var(--luq-line);margin:0 auto 8px"></div>'+
+ '<h3>Settings</h3><p class="sub">Luq AI only. No account needed — everything stays on this phone/browser.</p>'+
+ '<div class="luq-set-sec">About Me</div>'+
+ '<div class="luq-set-card"><p>Tell Luq AI your name and a little about you. Answers will use your name.</p>'+
+ '<input class="luq-set-input" id="luq-set-name" type="text" maxlength="40" placeholder="Your name" autocomplete="name">'+
+ '<textarea class="luq-set-input" id="luq-set-details" maxlength="240" placeholder="About you — class, goal, subject… e.g. Class 12, preparing for Kankor"></textarea>'+
+ '<button type="button" class="luq-set-save" id="luq-set-save">Save</button></div>'+
+ '<div class="luq-set-sec">Created by</div>'+
+ '<div class="luq-set-card"><p><strong>Luqman Hakim Weyar</strong><br>Luq AI — free Pashto and English learning, math, science and Kankor practice.</p>'+
+ '<button type="button" class="luq-set-row" id="luq-set-about"><span>About Me<small>Luqman Hakim Weyar, apps and courses</small></span></button>'+
+ '<a class="luq-set-row" target="_blank" rel="noopener" href="https://luqmanweyar.github.io/"><span>My Website<small>luqmanweyar.github.io — apps, courses, practices</small></span></a></div>'+
+ '<div class="luq-set-sec">Privacy</div>'+
+ '<div class="luq-set-card"><p>Your chats, name and settings are saved only on this phone/browser. Luq AI has no account and does not send your chats to a server. Export chats is your own backup file.</p></div>'+
+ '<div class="luq-set-sec">Voice</div>'+
+ '<button type="button" class="luq-set-row" id="luq-set-voice"><span>Voice answers<small>Luq AI speaks answers aloud</small></span><span class="luq-set-toggle" id="luq-set-voice-t">OFF</span></button>'+
+ '<div class="luq-set-card"><p>Voice typing: tap the one blue mic button near the message box and speak. Allow microphone when your phone asks.</p></div>'+
+ '<div class="luq-set-sec">History / Data</div>'+
+ '<button type="button" class="luq-set-row" id="luq-set-export"><span>Export chats<small>Backup file of all old chats</small></span></button>'+
+ '<button type="button" class="luq-set-row" id="luq-set-import"><span>Import chats<small>Bring chats back from backup</small></span></button>'+
+ '<button type="button" class="luq-set-row" id="luq-set-clear"><span>Clear all chats<small>Delete every old chat on this phone</small></span></button>'+
+ '<div class="luq-set-sec">General</div>'+
+ '<button type="button" class="luq-set-row" id="luq-set-theme"><span>Dark / Light<small>Change appearance</small></span></button>'+
+ '<button type="button" class="luq-set-row" id="luq-set-lang"><span>Language / ژبه<small>English or Pashto</small></span></button>'+
+ '<button type="button" class="luq-set-row" id="luq-set-len"><span>Answer length<small id="luq-set-len-s">Medium</small></span><span class="luq-set-toggle" id="luq-set-len-t">Medium</span></button>'+
+ '<div class="luq-set-sec">Help / Terms</div>'+
+ '<div class="luq-set-card"><p>Luq AI is a free offline learning helper. It can make mistakes — check important answers with your teacher or book. Use it for learning: English, Pashto, math, science and Kankor practice.</p></div>'+
+ '<a class="luq-set-row" target="_blank" rel="noopener" href="https://luqmanweyar.github.io/privacy.html"><span>Privacy Policy<small>luqmanweyar.github.io/privacy.html</small></span></a>'+
+ '<a class="luq-set-row" target="_blank" rel="noopener" href="https://wa.me/message/KSVVOTE7S3YXH1"><span>Help on WhatsApp<small>Ask Luqman free</small></span></a>'+
+ '<p class="sub" style="text-align:center;margin-top:18px">Created by Luqman Hakim Weyar • Luq AI v1.7</p></div>';
+document.body.appendChild(wrap);
+function openSettings(){
+ var p=profile();
+ wrap.querySelector("#luq-set-name").value=p.name||"";
+ wrap.querySelector("#luq-set-details").value=p.details||"";
+ paintVoice(); paintLen(); wrap.classList.add("on");
+}
+function closeSettings(){wrap.classList.remove("on");}
+wrap.addEventListener("click",function(e){if(e.target===wrap)closeSettings();});
+window.__luqOpenSettings=openSettings;
+wrap.querySelector("#luq-set-save").addEventListener("click",function(){
+ var p={name:wrap.querySelector("#luq-set-name").value.trim().slice(0,40),
+        details:wrap.querySelector("#luq-set-details").value.trim().slice(0,240)};
+ saveProfile(p); toast2(p.name?("Saved, "+p.name):"Saved"); closeSettings();
+});
+wrap.querySelector("#luq-set-about").addEventListener("click",function(){
+ closeSettings(); if(window.__luqOpenAbout)window.__luqOpenAbout();});
+function paintVoice(){var on=false;try{on=localStorage.getItem("luq-voice-ans")==="on";}catch(e){}
+ var t=wrap.querySelector("#luq-set-voice-t");t.textContent=on?"ON":"OFF";t.classList.toggle("on",on);}
+wrap.querySelector("#luq-set-voice").addEventListener("click",function(){
+ var on=false;try{on=localStorage.getItem("luq-voice-ans")==="on";
+ localStorage.setItem("luq-voice-ans",on?"off":"on");}catch(e){}paintVoice();});
+function clickId(id){closeSettings();var t=document.getElementById(id);if(t)t.click();}
+wrap.querySelector("#luq-set-export").addEventListener("click",function(){clickId("export-chats");});
+wrap.querySelector("#luq-set-import").addEventListener("click",function(){clickId("import-chats");});
+wrap.querySelector("#luq-set-clear").addEventListener("click",function(){clickId("clear-all-chats");});
+wrap.querySelector("#luq-set-theme").addEventListener("click",function(){clickId("theme-btn");});
+wrap.querySelector("#luq-set-lang").addEventListener("click",function(){
+ var b=document.querySelector(".lang-toggle button:not([aria-pressed='true'])")||document.querySelector(".lang-toggle button");
+ closeSettings(); if(b)b.click();});
+function paintLen(){var cur="medium";try{cur=localStorage.getItem("luq-answer-len")||"medium";}catch(e){}
+ var t=wrap.querySelector("#luq-set-len-t");t.textContent=cur==="short"?"Short":"Medium";
+ t.classList.toggle("on",cur==="short");wrap.querySelector("#luq-set-len-s").textContent=cur==="short"?"Short answers":"Medium answers";}
+wrap.querySelector("#luq-set-len").addEventListener("click",function(){
+ var cur="medium";try{cur=localStorage.getItem("luq-answer-len")||"medium";
+ localStorage.setItem("luq-answer-len",cur==="short"?"medium":"short");}catch(e){}paintLen();});
+/* ---------- drawer: LH -> Settings gear, search always visible, New chat label ---------- */
+function fixDrawer(){
+ var prof=document.querySelector(".luq-profile");
+ if(prof&&!prof.getAttribute("data-v17")){
+   var btn=document.createElement("button");btn.type="button";btn.className="luq-settings-btn";
+   btn.setAttribute("data-v17","1");btn.setAttribute("aria-label","Settings");btn.title="Settings";
+   btn.innerHTML=GEAR;btn.addEventListener("click",openSettings);
+   prof.replaceWith(btn);
+ }
+ var search=document.getElementById("chat-search");
+ if(search){search.hidden=false;search.placeholder="Search chats";}
+ var sb=document.getElementById("luq-search-btn");
+ if(sb&&!sb.getAttribute("data-v17")){sb.setAttribute("data-v17","1");
+   sb.addEventListener("click",function(){if(search){search.hidden=false;search.focus();}},true);}
+ var newBtn=document.getElementById("new-chat-btn");
+ if(newBtn){var sp=newBtn.querySelector("span");if(sp&&sp.textContent.trim()==="Chat")sp.textContent="New chat";}
+ /* nav Settings row opens the same Luq AI settings */
+ document.querySelectorAll(".luq-nav button").forEach(function(b){
+   if(b.textContent.trim()==="Settings"&&!b.getAttribute("data-v17")){
+     b.setAttribute("data-v17","1");
+     b.addEventListener("click",function(e){e.stopImmediatePropagation();e.preventDefault();
+       if(window.innerWidth<920&&typeof toggleSidebar==="function")toggleSidebar(false);
+       openSettings();},true);
+   }});
+}
+fixDrawer();setTimeout(fixDrawer,400);setTimeout(fixDrawer,1300);setInterval(fixDrawer,2000);
+applyTopicForChat();
+window.__luqV17={openSettings:openSettings,profile:profile,topicMap:topicMap,applyTopicForChat:applyTopicForChat};
+})();
+</script>
+<!-- LUQ V17 END -->
 
 </body>
 </html>
