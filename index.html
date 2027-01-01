@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light"><link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b130f"><link rel="icon" href="data:,">
 <title>Luqman Weyar — Apps, Pages &amp; Simple English</title>
 <meta name="description" content="Luqman Weyar, Jalalabad. Free English Premium Learning v2.41, Kankor Forms and Practices v6.7 with 52 forms, and Luq AI v1.8 in Pashto and English. Courses, practices and accounts.">
 <link rel="canonical" href="https://luqmanweyar.github.io/">
@@ -191,21 +191,21 @@ footer a{color:var(--green);font-weight:700}
 <style id="premiumV2">
 /* Premium clean upgrade 2026-12-31: light, spacious, few buttons, no tick decorations */
 :root{--bg:#f7f7f5;--card:#ffffff;--ink:#171717;--muted:#5f6b64;--green:#0a5c40;--deep:#0a5c40;--gold:#0a5c40;--gold2:#0a5c40;--line:#e6e8e3;--soft:#f1f4f1;--shadow:0 10px 34px rgba(20,40,30,.06)}
-@media(prefers-color-scheme:dark){:root{--bg:#f7f7f5;--card:#ffffff;--ink:#171717;--muted:#5f6b64;--green:#0a5c40;--deep:#0a5c40;--gold:#0a5c40;--gold2:#0a5c40;--line:#e6e8e3;--soft:#f1f4f1;--shadow:0 10px 34px rgba(20,40,30,.06)}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b130f;--card:#14201a;--ink:#eef6f1;--muted:#a7bcb0;--green:#35c48d;--deep:#35c48d;--gold:#35c48d;--gold2:#35c48d;--line:#26382e;--soft:#1a2b22;--shadow:0 10px 34px rgba(0,0,0,.45)}}
 body{background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 :focus-visible{outline:3px solid rgba(10,92,64,.45);outline-offset:2px}
-.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 18px;gap:14px}
-.menuBtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;box-shadow:none}
+.topbar{background:var(--bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 18px;gap:14px}
+.menuBtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:none}
 .menuBtn span{background:var(--ink);width:20px;height:2px}
 .brand{font-size:1.05rem;letter-spacing:-.01em}.brand small{font-size:.78rem}
-.topbar .dl{background:#171717;color:#fff;padding:11px 20px;font-size:.95rem}
-.drawer{background:#ffffff;color:var(--ink);border-right:1px solid var(--line);width:min(320px,88vw);padding:26px 20px}
+.topbar .dl{background:var(--ink);color:var(--bg);padding:11px 20px;font-size:.95rem}
+.drawer{background:var(--card);color:var(--ink);border-right:1px solid var(--line);width:min(320px,88vw);padding:26px 20px}
 .drawer h2{font-family:Manrope,system-ui,sans-serif;font-size:1.35rem;letter-spacing:-.02em}
 .drawer p{color:var(--muted)}
 .drawer .close{background:var(--soft);color:var(--ink)}
 .drawer nav a{background:transparent;border:0;border-radius:14px;padding:15px 14px;margin-bottom:2px;font-size:1.02rem;font-weight:650}
-.drawer nav a:hover,.drawer nav a:active{background:#f1f1ee;transform:none}
+.drawer nav a:hover,.drawer nav a:active{background:var(--soft);transform:none}
 .drawer nav a span{color:#9aa39d}
 .drawer .foot{color:var(--muted)}
 .scrim{background:rgba(20,25,22,.38)}
@@ -219,13 +219,13 @@ section.page{margin-top:0}
 .hero p.lead b{color:var(--ink)}
 .heroBtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{padding:15px 26px;min-height:54px;font-size:1rem}
-.btnDark{background:#171717;color:#fff}
-.btnLine{border:1px solid #d8dcd6;color:var(--ink);background:#fff}
+.btnDark{background:var(--ink);color:var(--bg)}
+.btnLine{border:1px solid var(--line);color:var(--ink);background:var(--card)}
 .trustStats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px;border-top:1px solid var(--line);padding-top:22px}
 .trustStat{background:transparent;border:0;border-radius:0;padding:0;text-align:left;box-shadow:none;backdrop-filter:none}
 .trustStat b{color:var(--ink);font-size:clamp(1.35rem,5vw,1.8rem);letter-spacing:-.02em}
 .trustStat span{color:var(--muted);font-size:.86rem;font-weight:650}
-.luqCard{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,38px);margin-top:38px;box-shadow:var(--shadow)}
+.luqCard{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,38px);margin-top:38px;box-shadow:var(--shadow)}
 .luqLogo{display:flex;align-items:center;gap:11px;font-size:1.45rem;font-weight:820;letter-spacing:-.02em;color:var(--ink)}
 .luqLogoApp{margin-bottom:18px;font-size:1.3rem}
 .luqCard h2{font-size:clamp(1.55rem,5vw,2.1rem);letter-spacing:-.025em;line-height:1.15;margin:18px 0 8px}
@@ -238,37 +238,37 @@ section.page{margin-top:0}
 h2.title{font-family:Manrope,system-ui,sans-serif;font-weight:820;letter-spacing:-.028em;font-size:clamp(1.9rem,6vw,2.6rem);margin:8px 0 8px}
 .sub{font-size:1.02rem;margin-bottom:26px}
 .apps{gap:18px}@media(min-width:900px){.apps{grid-template-columns:repeat(3,1fr)}}
-.app,.course,a.page,.soon .item,.card{background:#fff;border:1px solid var(--line);border-top:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
-.course:nth-child(n){border-top-color:var(--line);background:#fff}
+.app,.course,a.page,.soon .item,.card{background:var(--card);border:1px solid var(--line);border-top:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
+.course:nth-child(n){border-top-color:var(--line);background:var(--card)}
 .appIcon{width:86px;height:86px;border-radius:22px;border:1px solid var(--line);box-shadow:none;margin-bottom:20px}
 .app h3,.course h3{font-size:1.3rem;letter-spacing:-.015em}
 .app .ver{color:var(--green)}
 .app ul{padding-left:1.15em}
-.dlBtn{background:#171717;color:#fff;border-radius:999px;box-shadow:none;padding:16px 14px}
+.dlBtn{background:var(--ink);color:var(--bg);border-radius:999px;box-shadow:none;padding:16px 14px}
 .meta a{color:var(--green);font-weight:700}
 .steps3{gap:14px;margin-top:20px}
-.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;color:var(--muted)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;color:var(--muted)}
 .step b{color:var(--ink)}
 .courses,.grid,.soon,.contact{gap:16px}
 .course .badge{background:var(--soft);color:var(--green)}
 .course .join{background:transparent;color:var(--green);padding:0;margin-top:18px}
 a.page h3{font-size:1.15rem}
 .tag{background:var(--soft);color:var(--green)}
-#practices .pracHero{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
+#practices .pracHero{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
 #practices .pracHero:after{content:""}
 #practices .pracHero p{color:var(--muted)}
-.pracCard,.subCard{background:#fff!important;color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);min-height:0}
+.pracCard,.subCard{background:var(--card)!important;color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);min-height:0}
 .pracCard p,.subCard span{color:var(--muted)}
 .pracCard .tag{background:var(--soft);color:var(--green)}
 .qCard{border:1px solid var(--line);border-radius:24px}
 .examBar{border:1px solid var(--line)}
 .formCard{border-left:1px solid var(--line)}
-.about{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
+.about{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
 .about h2{font-family:Manrope,system-ui,sans-serif;font-weight:820;letter-spacing:-.025em}
 .about p{color:var(--muted)}
 .about img{border:1px solid var(--line);border-radius:22px}
 .about figcaption{color:var(--muted)}
-.wa{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:26px 22px;box-shadow:var(--shadow);text-align:left}
+.wa{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:26px 22px;box-shadow:var(--shadow);text-align:left}
 .wa small{color:var(--muted);opacity:1}
 footer{margin-top:64px;border-top:1px solid var(--line);padding-top:28px}
 .downloadDock{display:none!important}
