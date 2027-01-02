@@ -122,3 +122,96 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
 button{cursor:pointer}
 button:active,a:active{transform:scale(.98)}
 @media(max-width:480px){.wrap{padding:24px 16px 32px}.topbar .dl{padding:11px 16px}}
+
+/* === Small smooth premium buttons, every section/subsection; phone-safe text === */
+*{box-sizing:border-box}
+html,body{overflow-x:hidden!important;max-width:100%}
+img,video,iframe{max-width:100%!important;height:auto}
+h1,h2,h3,p,li,a,button,span,b{overflow-wrap:break-word;word-break:normal}
+#apps,#practices,#courses,#about,#contact{max-width:1020px;margin-inline:auto;padding-inline:18px;width:100%}
+.wrap{max-width:1020px;width:100%}
+/* Header: My Apps style, smaller */
+.topbar .dl{display:inline-flex;align-items:center;gap:6px;padding:8px 15px!important;font-size:.86rem;font-weight:800;line-height:1.2;border-radius:999px;background:linear-gradient(135deg,#0a7a52,#075c3e)!important;color:#fff!important;box-shadow:0 6px 16px rgba(10,107,74,.28);transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;white-space:nowrap}
+.menuBtn{width:40px!important;height:40px!important;border-radius:13px!important;transition:transform .25s ease,background .25s ease}
+/* Menu: small unique pills, two per row */
+.drawer{width:min(86vw,330px)!important;padding:20px 16px!important}
+.drawer nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.drawer nav a{flex:1 1 43%;display:inline-flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 13px!important;margin:0!important;font-size:.88rem!important;font-weight:750;line-height:1.25;border-radius:999px!important;border:1px solid #dce8df!important;background:linear-gradient(135deg,#f4faf6,#e9f4ee)!important;color:#17211b!important;box-shadow:0 3px 10px rgba(23,33,27,.06);transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.drawer nav a:nth-child(2){background:linear-gradient(135deg,#eef6ff,#e2efff)!important;border-color:#d3e3f8!important}
+.drawer nav a:nth-child(3){background:linear-gradient(135deg,#fff8e8,#ffefc9)!important;border-color:#f0dfae!important}
+.drawer nav a:nth-child(4){background:linear-gradient(135deg,#f3efff,#e7defc)!important;border-color:#ddd2f7!important}
+.drawer nav a:nth-child(5){background:linear-gradient(135deg,#fff0f3,#ffe0e8)!important;border-color:#f6ccd8!important}
+.drawer nav a:nth-child(6){background:linear-gradient(135deg,#eafaf7,#d5f2ea)!important;border-color:#bfe6da!important}
+.drawer nav a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(23,33,27,.12)}
+.drawer nav a span{font-size:.82em;opacity:.75}
+.drawer .close{width:36px;height:36px;border-radius:50%}
+/* Shared small premium button */
+.dlBtn,.primary,.ghost,.backBtn,.btnGold,.course .join,a.page .open,.open,.join,#contact a.wa,.wa{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;width:auto!important;max-width:100%;min-height:40px;padding:9px 17px!important;font-size:.9rem!important;font-weight:800;line-height:1.25;text-align:center;text-decoration:none;border-radius:999px!important;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease,background .25s ease}
+.dlBtn,.primary{background:linear-gradient(135deg,#0b8457,#075c3e)!important;color:#fff!important;border:0!important;box-shadow:0 7px 18px rgba(10,107,74,.30)!important}
+.btnGold{background:linear-gradient(135deg,#f2c14e,#d99a1f)!important;color:#2a1d00!important;border:0!important;box-shadow:0 7px 18px rgba(217,154,31,.32)!important}
+.ghost,.backBtn{background:#fff!important;color:#0a6b4a!important;border:1.5px solid #b9d6c5!important;box-shadow:0 4px 12px rgba(23,33,27,.07)!important}
+.course .join,a.page .open,.open,.join{background:linear-gradient(135deg,#123f31,#0a6b4a)!important;color:#fff!important;border:0!important;box-shadow:0 7px 18px rgba(10,107,74,.28)!important}
+.wa{background:linear-gradient(135deg,#22b45e,#128c4b)!important;color:#fff!important;border:0!important;box-shadow:0 7px 18px rgba(18,140,75,.30)!important}
+.dlBtn:hover,.primary:hover,.ghost:hover,.backBtn:hover,.btnGold:hover,.join:hover,.open:hover,.wa:hover,.topbar .dl:hover{transform:translateY(-2px);filter:brightness(1.06)}
+button:active,a:active{transform:scale(.97)}
+/* My Apps cards + download */
+.apps{gap:14px}.app{padding:20px 16px!important;border-radius:20px!important}
+.appIcon{width:72px!important;height:72px!important;border-radius:19px!important}
+.app h3{font-size:1.12rem;margin:10px 0 4px}.app p,.app ul{font-size:.93rem;line-height:1.55}
+#apps article a:not(.dlBtn){display:inline-flex;align-items:center;padding:9px 17px;border-radius:999px;background:linear-gradient(135deg,#2b3a67,#16244d);color:#fff!important;font-size:.9rem;font-weight:800;text-decoration:none;box-shadow:0 7px 18px rgba(22,36,77,.30);transition:transform .25s ease,filter .25s ease}
+.step{padding:14px!important;border-radius:16px!important;font-size:.92rem}
+/* Practices hub + subsections: compact unique cards, not giant blocks */
+#practices .pracHero{padding:20px 18px!important;border-radius:20px!important;margin-bottom:14px}
+.pracGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px!important;width:100%}
+.pracCard,.subCard{width:100%;min-height:0!important;padding:16px 17px!important;border-radius:19px!important;text-align:left;color:#fff!important;border:0!important;cursor:pointer;box-shadow:0 10px 24px rgba(7,63,45,.22)!important;transition:transform .28s ease,box-shadow .28s ease,filter .28s ease}
+.pracCard{background:linear-gradient(135deg,#0b8457,#064e35)!important}
+.pracCard:nth-child(2),.subCard:nth-child(2){background:linear-gradient(135deg,#0e7490,#164e63)!important}
+.pracCard:nth-child(3),.subCard:nth-child(3){background:linear-gradient(135deg,#6d4fc2,#3f2a7a)!important}
+.pracCard:nth-child(4),.subCard:nth-child(4){background:linear-gradient(135deg,#b7791f,#7a4d08)!important}
+.pracCard:nth-child(5),.subCard:nth-child(5){background:linear-gradient(135deg,#be3a5b,#7c1d3a)!important}
+.pracCard:nth-child(6),.subCard:nth-child(6){background:linear-gradient(135deg,#2563eb,#1e3a8a)!important}
+.subCard{background:linear-gradient(135deg,#0f766e,#134e4a)!important;padding:14px 16px!important;border-radius:17px!important}
+.pracCard:hover,.subCard:hover{transform:translateY(-3px);filter:brightness(1.07);box-shadow:0 16px 32px rgba(7,63,45,.28)!important}
+.pracCard h3,.subCard h3,.subCard b{font-size:1.04rem!important;line-height:1.3;margin:0 0 5px;color:#fff!important}
+.pracCard p,.subCard p,.subCard span{font-size:.88rem!important;line-height:1.5;margin:0 0 10px;color:#e6f4ec!important}
+.pracCard .tag,.subCard .tag{display:inline-block;padding:4px 11px!important;font-size:.76rem!important;font-weight:800;border-radius:999px;background:rgba(255,255,255,.94)!important;color:#075c3e!important}
+.qCard,.card,.formCard{padding:16px!important;border-radius:19px!important;margin-top:10px!important}
+.optBtn{display:block;width:100%;min-height:44px!important;padding:10px 14px!important;margin-top:8px!important;font-size:.93rem!important;font-weight:650;line-height:1.45;text-align:left;border-radius:14px!important;background:#f2f8f4!important;border:1.5px solid #cfe3d6!important;color:#17211b!important;cursor:pointer;transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.optBtn:hover{background:#e4f2e9!important;border-color:#0a6b4a!important;transform:translateX(3px)}
+.mapGrid button{min-height:38px;padding:7px 4px;font-size:.85rem;border-radius:11px!important;transition:transform .2s ease,background .2s ease}
+.examBar{padding:12px!important;border-radius:16px!important;font-size:.9rem}
+/* Courses / About / Contact */
+.course,a.page,.soon,.item,.wa{border-radius:19px!important}
+.course{padding:18px!important}.course h3{font-size:1.08rem;line-height:1.35}
+.course p,.about p{font-size:.95rem;line-height:1.65}
+.course .badge{display:inline-block;padding:4px 11px;font-size:.76rem;font-weight:800;border-radius:999px}
+.about{padding:20px 18px!important;border-radius:20px!important}
+#contact a:not(.wa){display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:8px 15px;margin:4px 4px 4px 0;border-radius:999px;background:#f2f8f4;border:1px solid #cfe3d6;color:#0a6b4a!important;font-size:.9rem;font-weight:750;text-decoration:none;transition:transform .25s ease,background .25s ease}
+#contact a:not(.wa):hover{transform:translateY(-2px);background:#e4f2e9}
+/* Homepage: best article only, nothing added, no buttons */
+#home .heroBtns,#home .badges,#home .quick,#home .homeLinks,#home .homeGrid{display:none!important}
+.homeArticle{max-width:840px;margin:22px auto 0;padding:24px 22px!important;border-radius:22px!important}
+.homeArticle h2{font-size:clamp(1.45rem,4.5vw,2.2rem)!important;line-height:1.18}
+.homeArticle p{font-size:1rem!important;line-height:1.75}
+#home h1{font-size:clamp(2rem,7vw,3.6rem)!important;line-height:1.12}
+#home p.lead{font-size:1.05rem!important;line-height:1.7}
+footer{padding:22px 14px 30px!important;font-size:.9rem}
+@media(max-width:640px){
+ .wrap{padding:22px 14px 34px!important}
+ #apps,#practices,#courses,#about,#contact{padding-inline:14px}
+ h2.title{font-size:1.55rem!important;line-height:1.25}
+ .sub{font-size:.95rem;line-height:1.6}
+ .pracGrid{grid-template-columns:1fr}
+ .pracCard,.subCard{padding:15px 16px!important}
+ .dlBtn,.primary,.ghost,.backBtn,.btnGold,.join,.open,.wa{padding:9px 15px!important;font-size:.88rem!important;min-height:39px}
+ .drawer nav a{flex-basis:100%}
+ .homeArticle{padding:20px 16px!important}
+ .app{padding:18px 15px!important}
+ #home .trustStats{gap:10px!important}
+}
+@media(max-width:380px){.topbar .dl{padding:7px 12px!important;font-size:.82rem}.drawer nav a{font-size:.86rem!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+#contact a.wa,.wa{display:block!important;width:100%!important;max-width:100%;padding:16px 18px!important;text-align:left;border-radius:19px!important}
+.wa h3{font-size:1.06rem!important;line-height:1.3;margin:0 0 4px}
+.wa p,.wa small{font-size:.9rem!important;line-height:1.55}
