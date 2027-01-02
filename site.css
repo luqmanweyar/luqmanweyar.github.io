@@ -28,7 +28,7 @@ body{line-height:1.65}
 #home h1{background:none!important;-webkit-text-fill-color:var(--ink);color:var(--ink);font-family:Manrope,system-ui,sans-serif;letter-spacing:-.035em}
 #home p.lead{color:var(--muted);font-size:1.14rem;max-width:38em}
 #home p.lead b{color:var(--ink)}
-#home .heroBtns,#home .badges,#home .quick,#home .homeLinks{display:none!important}
+#home .heroBtns,#home .badges,#home .quick,#home .homeLinks,#home .homeGrid,#home .homeGuide a{display:none!important}
 #home .trustStats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin-top:34px;gap:18px}
 #home .trustStat{background:transparent!important;border:0!important;box-shadow:none!important;padding:0;text-align:left}
 #home .trustStat b{color:var(--ink)}
