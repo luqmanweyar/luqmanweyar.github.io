@@ -98,4 +98,27 @@ h2.title{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.03em;color:va
 footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 8px 34px;text-align:center;color:var(--muted)}
 footer p{margin:4px 0}
 footer b{color:var(--ink)}
+/* Final: white theme, text locked, clear premium buttons */
+html,body,*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text!important;user-select:text!important}
+.homeArticle{max-width:840px;margin:30px auto 0;text-align:left;background:#f7fbf9;border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:var(--shadow)}
+.homeArticle .kicker{color:var(--green);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.homeArticle h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:10px 0 14px;color:var(--ink)}
+.homeArticle h3{font-size:1.18rem;margin:24px 0 8px;color:var(--ink)}
+.homeArticle p{color:var(--muted);line-height:1.9;font-size:1.03rem;margin:0 0 14px}
+.pracCard,.subCard{background:linear-gradient(135deg,#075c3f,#0e8a5f)!important;color:#fff!important;border:0!important;box-shadow:0 14px 30px rgba(7,92,63,.28)}
+.pracCard h3,.subCard b{color:#fff!important}
+.pracCard p,.subCard span{color:#dff3e9!important}
+.pracCard .tag,.subCard .tag{background:#fff!important;color:#075c3f!important}
+.optBtn{background:#eef7f2!important;border:2px solid #a9d3bd!important;color:var(--ink)!important;font-weight:700}
+.optBtn:hover{border-color:var(--green)!important;background:#e0f2e8!important}
+.ghost,.backBtn{background:var(--green)!important;color:#fff!important;border:0!important;box-shadow:0 10px 22px rgba(10,107,74,.28)}
+.mapGrid button{background:#eef7f2;border:2px solid #a9d3bd;color:var(--ink);font-weight:800}
+.mapGrid button.done{background:var(--green);color:#fff;border-color:var(--green)}
+.course,a.page{background:#f4faf7!important;border:1.5px solid #bcdccb!important}
+.course .join,a.page .open{display:inline-block;background:var(--green);color:#fff!important;padding:9px 18px;border-radius:999px;font-weight:800;box-shadow:0 8px 18px rgba(10,107,74,.25)}
+.wa{background:#0f7a45!important;color:#fff!important;border:0!important;box-shadow:0 12px 26px rgba(15,122,69,.3)}
+.wa *{color:#fff!important}
+button{cursor:pointer}
+button:active,a:active{transform:scale(.98)}
 @media(max-width:480px){.wrap{padding:24px 16px 32px}.topbar .dl{padding:11px 16px}}
