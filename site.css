@@ -1,0 +1,101 @@
+/* Luqman Weyar - clean white look (replaces emerald/gold redesign) */
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#17211b;--muted:#5b6a61;--green:#0a6b4a;--deep:#0a6b4a;--gold:#0a6b4a;--gold2:#0a6b4a;--line:#e2e8e3;--soft:#f2f6f3;--danger:#b3261e;--shadow:0 10px 30px rgba(23,33,27,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#17211b;--muted:#5b6a61;--green:#0a6b4a;--deep:#0a6b4a;--gold:#0a6b4a;--gold2:#0a6b4a;--line:#e2e8e3;--soft:#f2f6f3}}
+html,body{background:#fff!important;color:var(--ink)}
+body{line-height:1.65}
+.page{animation:none!important}
+.topbar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.menuBtn{background:#fff;border:1px solid var(--line);box-shadow:none}
+.menuBtn span{background:var(--ink)}
+.topbar .dl{background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font-weight:800;box-shadow:0 8px 20px rgba(23,33,27,.18)}
+.topbar .dl:hover{background:var(--green)}
+/* Menu: few, premium buttons */
+.drawer{background:#fff!important;color:var(--ink);border-right:1px solid var(--line);box-shadow:24px 0 60px rgba(23,33,27,.14);padding:26px 20px}
+.drawer h2{font-family:Manrope,system-ui,sans-serif;font-size:1.45rem;letter-spacing:-.02em}
+.drawer p{color:var(--muted)}
+.drawer .close{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.drawer nav{margin-top:22px}
+.drawer nav a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 10px;font-weight:800;font-size:1.02rem;box-shadow:0 4px 14px rgba(23,33,27,.05);transition:background .15s,border-color .15s,transform .15s}
+.drawer nav a:hover,.drawer nav a:active{background:var(--soft);border-color:#c8d8cd;transform:translateX(3px)}
+.drawer nav a span{color:var(--green);font-weight:800}
+.drawer .foot{color:var(--muted);margin-top:22px}
+.scrim{background:rgba(23,33,27,.35)}
+.wrap{max-width:960px;padding:34px 18px 40px}
+/* Homepage: information only, no buttons, no cards */
+#home{background:transparent!important;color:var(--ink);border:0!important;box-shadow:none!important;border-radius:0;padding:18px 0 0}
+#home:after{display:none!important}
+#home .ps{color:var(--green);font-weight:800}
+#home h1{background:none!important;-webkit-text-fill-color:var(--ink);color:var(--ink);font-family:Manrope,system-ui,sans-serif;letter-spacing:-.035em}
+#home p.lead{color:var(--muted);font-size:1.14rem;max-width:38em}
+#home p.lead b{color:var(--ink)}
+#home .heroBtns,#home .badges,#home .quick,#home .homeLinks{display:none!important}
+#home .trustStats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin-top:34px;gap:18px}
+#home .trustStat{background:transparent!important;border:0!important;box-shadow:none!important;padding:0;text-align:left}
+#home .trustStat b{color:var(--ink)}
+#home .trustStat span{color:var(--muted)}
+#home .luqCard{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0;padding:8px 0 0;margin-top:28px}
+#home .luqCard:hover{transform:none;box-shadow:none}
+#home .luqCard h2{font-size:1.65rem;letter-spacing:-.02em;margin:26px 0 10px}
+#home .luqCard p{color:var(--muted);font-size:1.05rem;max-width:42em;margin:0 0 13px}
+#home .luqCard p b{color:var(--ink)}
+/* Section headings */
+.kicker{color:var(--green);letter-spacing:.14em}
+h2.title{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.sub{color:var(--muted)}
+/* My Apps: best, clear interface */
+.apps{gap:18px}
+@media(min-width:900px){.apps{grid-template-columns:repeat(3,1fr)}}
+.app{background:#fff!important;border:1px solid var(--line)!important;border-top:1px solid var(--line)!important;border-radius:24px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.app:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(23,33,27,.12)}
+.appIcon{width:92px;height:92px;border-radius:24px;border:1px solid var(--line);box-shadow:none}
+.app h3{letter-spacing:-.015em}
+.app .ver{color:var(--green)}
+.app p,.app ul{color:var(--muted)}
+.dlBtn{background:var(--green)!important;color:#fff!important;border-radius:999px;padding:16px 14px;font-weight:800;box-shadow:0 10px 22px rgba(10,107,74,.24)}
+.dlBtn:hover{background:#085a3e!important}
+.meta{color:var(--muted)}
+.steps3{gap:14px}
+.step{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--muted)}
+.step b{color:var(--ink)}
+/* Practices: clear white buttons */
+#practices .pracHero{background:var(--soft)!important;color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:24px}
+#practices .pracHero:after{content:''}
+#practices .pracHero p{color:var(--muted)}
+.pracGrid{gap:14px;margin-top:16px}
+.pracCard,.subCard{background:#fff!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;border-radius:20px;padding:22px;min-height:0;box-shadow:0 6px 18px rgba(23,33,27,.06);text-align:left;cursor:pointer}
+.pracCard:hover,.subCard:hover{border-color:var(--green)!important;transform:translateY(-2px)}
+.pracCard h3{font-size:1.28rem;margin:0 0 6px}
+.pracCard p,.subCard span{color:var(--muted)!important;font-weight:600}
+.pracCard .tag,.tag{background:var(--soft)!important;color:var(--green)!important;border-radius:999px;padding:6px 12px;font-weight:800}
+.subCard b{color:var(--ink)}
+.qCard,.card,.formCard{background:#fff!important;border:1px solid var(--line)!important;border-radius:22px;box-shadow:var(--shadow)}
+.formCard{padding:18px;margin-top:12px}
+.optBtn{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;min-height:56px;font-weight:700;color:var(--ink);margin-top:10px;cursor:pointer}
+.optBtn:hover{border-color:var(--green);background:var(--soft)}
+.optBtn.correct{background:#dcf2e5!important;border-color:#128c4b!important;color:#06351f!important}
+.optBtn.wrong{background:#fde3e1!important;border-color:#b3261e!important;color:#5f1410!important}
+.primary{background:var(--green)!important;color:#fff!important;border:0;border-radius:999px;padding:14px 24px;font-weight:800;cursor:pointer}
+.ghost{background:#fff!important;color:var(--green)!important;border:1.5px solid var(--line)!important;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer}
+.backBtn{background:var(--soft)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer;margin-bottom:16px}
+.btnGold{background:var(--green)!important;color:#fff!important;border-radius:999px}
+.explain{background:var(--soft);border-radius:16px}
+.prog{background:var(--soft)}.prog i{background:var(--green)}
+.examBar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px}
+.mapGrid button{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.mapGrid button.done{background:var(--green);color:#fff}
+.scoreBig{color:var(--green)}
+/* Other sections: previous white look */
+.course,a.page,.soon .item,.wa{background:#fff!important;color:var(--ink);border:1px solid var(--line)!important;border-top:1px solid var(--line)!important;border-radius:22px;box-shadow:0 6px 18px rgba(23,33,27,.05)}
+.course:hover,a.page:hover,.wa:hover{border-color:#c8d8cd!important;transform:translateY(-3px)}
+.course .badge{background:var(--soft);color:var(--green)}
+.course .join{color:var(--green);font-weight:800}
+.about{background:#fff!important;color:var(--ink);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.about h2{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.025em}
+.about p{color:var(--muted)}
+.about figcaption{color:var(--muted)}
+.wa small{color:var(--muted)}
+.downloadDock{display:none!important}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 8px 34px;text-align:center;color:var(--muted)}
+footer p{margin:4px 0}
+footer b{color:var(--ink)}
+@media(max-width:480px){.wrap{padding:24px 16px 32px}.topbar .dl{padding:11px 16px}}
