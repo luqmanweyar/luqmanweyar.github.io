@@ -236,3 +236,13 @@ footer{padding:22px 14px 30px!important;font-size:.9rem}
 @media(max-width:640px){#accounts,#soon{padding-inline:14px}}
 
 .app .dlBtn,.app a{justify-self:start!important;width:auto!important;max-width:100%}
+
+/* Menu fix: body.open is the menu state, not the .open button style */
+body.open,body.open:hover{display:block!important;width:auto!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--bg,#f3f7f4)!important;color:var(--ink,#12251c)!important;box-shadow:none!important;filter:none!important;transform:none!important;align-self:auto!important;font-size:inherit!important;overflow:hidden}
+.drawer{width:min(340px,92vw)!important;max-width:92vw!important;transform:translateX(-105%);transition:transform .38s cubic-bezier(.22,.61,.36,1),visibility .38s!important;visibility:hidden;will-change:transform}
+body.open .drawer{transform:translateX(0)!important;visibility:visible}
+.scrim{transition:opacity .38s ease!important}
+.drawer nav{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:8px!important}
+.drawer nav a{flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-height:44px!important;justify-content:flex-start!important;text-align:left!important;white-space:normal!important;overflow-wrap:break-word!important;line-height:1.35!important;padding:11px 14px!important}
+.drawer h2,.drawer p{white-space:normal!important;overflow-wrap:break-word!important}
+@media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none!important}}
