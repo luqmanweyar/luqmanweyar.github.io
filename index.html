@@ -376,7 +376,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="page" id="practices">
-<p class="kicker">Free Practice</p><h2 class="title">Kankor &amp; English Practices</h2>
+<p class="kicker">Free Practice</p><h2 class="title">English and Kankor Practice</h2>
 <p class="sub">Practice here free — sets of <b>10 questions</b>, score at the end, correct answer shown. English like my app, Kankor real forms like my Kankor app.</p>
 <div id="pracView"></div>
 </section>
@@ -419,7 +419,7 @@ html{scroll-behavior:smooth}
 </div>
 <script>
 var menuBtn=document.getElementById('menuBtn'),drawerNav=document.getElementById('drawerNav');
-var menuLinks=[['#home','Home'],['#apps','My Apps'],['#practices','Practices'],['#courses','Courses'],['#about','About Luqman'],['#contact','Contact']];
+var menuLinks=[['#home','Home'],['#apps','My Apps'],['#practices','English and Kankor Practice'],['#courses','Courses'],['#about','About Luqman'],['#contact','Contact']];
 function setMenu(open){
   document.body.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open?'true':'false');
   drawerNav.innerHTML='';var slot=document.getElementById('closeSlot');slot.innerHTML='';
@@ -437,7 +437,7 @@ function showPage(id){
  if(pages.indexOf(id)<0)id='home';
  pages.forEach(function(x){document.getElementById(x).classList.toggle('active',x===id);});if(id!=='practices'){try{speechSynthesis.cancel();}catch(e){}if(window.quiz&&quiz.timer)clearInterval(quiz.timer);if(window.exam&&exam.timer)clearInterval(exam.timer);}document.body.classList.remove('open');
  window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0);},60);
- document.title='Luqman Weyar — '+id.charAt(0).toUpperCase()+id.slice(1);
+ document.title='Luqman Weyar — '+(id==='practices'?'English and Kankor Practice':id.charAt(0).toUpperCase()+id.slice(1));
 }
 function route(){var h=(location.hash||'#home').slice(1);if(h==='adder')h='practices';showPage(h);}
 window.addEventListener('hashchange',route);route();
