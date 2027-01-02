@@ -234,3 +234,5 @@ footer{padding:22px 14px 30px!important;font-size:.9rem}
 #accounts a.page:hover{transform:translateY(-2px)}
 #soon .item{padding:16px 18px!important;border-radius:19px!important;margin:0 0 12px}
 @media(max-width:640px){#accounts,#soon{padding-inline:14px}}
+
+.app .dlBtn,.app a{justify-self:start!important;width:auto!important;max-width:100%}
