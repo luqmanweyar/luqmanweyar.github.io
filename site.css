@@ -227,3 +227,10 @@ footer{padding:22px 14px 30px!important;font-size:.9rem}
 .subCard:nth-child(8){background:linear-gradient(135deg,#c2410c,#7c2d12)!important}
 .subCard:nth-child(9){background:linear-gradient(135deg,#15803d,#14532d)!important}
 @media(max-width:640px){.dlBtn,.primary,.btnGold{max-width:100%}.drawer nav a{min-height:44px!important}}
+
+.drawer nav a:nth-child(3){flex:1 1 100%}
+#accounts,#soon{max-width:1020px;margin-inline:auto;padding-inline:18px;width:100%}
+#accounts a.page{display:block;padding:16px 18px!important;margin:0 0 12px;border-radius:19px!important;transition:transform .25s ease,box-shadow .25s ease}
+#accounts a.page:hover{transform:translateY(-2px)}
+#soon .item{padding:16px 18px!important;border-radius:19px!important;margin:0 0 12px}
+@media(max-width:640px){#accounts,#soon{padding-inline:14px}}
